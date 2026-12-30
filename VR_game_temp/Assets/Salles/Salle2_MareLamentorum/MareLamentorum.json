@@ -1,0 +1,5349 @@
+{
+ "scene": "MareLamentorum",
+ "source": "C:\\Users\\valen\\VR_game\\Assets\\Scenes\\MareLamentorum.fbx",
+ "triangles": 65877,
+ "caches": [],
+ "objets": [
+  {
+   "nom": "S2_Brand_0_Boucle_0",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Boucle_1",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Coeur_0",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Coeur_1",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Coeur_2",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Eclat",
+   "materiaux": [
+    "S2_FX_Brand_Eclat"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Gaine_0",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Gaine_1",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Gaine_2",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Gaine_3",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Ruban",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Ruban.001",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Ruban.002",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Voile_0",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Voile_1",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_0_Voile_2",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Boucle_0",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Boucle_1",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Coeur_0",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Coeur_1",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Coeur_2",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Eclat",
+   "materiaux": [
+    "S2_FX_Brand_Eclat"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Gaine_0",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Gaine_1",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Gaine_2",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Gaine_3",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Ruban",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Ruban.001",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Ruban.002",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Voile_0",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Voile_1",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_1_Voile_2",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Boucle_0",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Boucle_1",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Coeur_0",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Coeur_1",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Coeur_2",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Eclat",
+   "materiaux": [
+    "S2_FX_Brand_Eclat"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Gaine_0",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Gaine_1",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Gaine_2",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Gaine_3",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Ruban",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Ruban.001",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Ruban.002",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Voile_0",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Voile_1",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_2_Voile_2",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Boucle_0",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Boucle_1",
+   "materiaux": [
+    "S2_FX_Brand_Boucle"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Coeur_0",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Coeur_1",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Coeur_2",
+   "materiaux": [
+    "S2_FX_Brand_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Eclat",
+   "materiaux": [
+    "S2_FX_Brand_Eclat"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Gaine_0",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Gaine_1",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Gaine_2",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Gaine_3",
+   "materiaux": [
+    "S2_FX_Brand_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Ruban",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Ruban.001",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Ruban.002",
+   "materiaux": [
+    "S2_FX_Brand_Ruban"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Voile_0",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Voile_1",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Brand_3_Voile_2",
+   "materiaux": [
+    "S2_FX_Brand_Voile"
+   ]
+  },
+  {
+   "nom": "S2_Caillou",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.001",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.002",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.003",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.004",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.005",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.006",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.007",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.008",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.009",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.010",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.011",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.012",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.013",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.014",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.015",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.016",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.017",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.018",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.019",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.020",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.021",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.022",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.023",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.024",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.025",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.026",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.027",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.028",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.029",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.030",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.031",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.032",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.033",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.034",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.035",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.036",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.037",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.038",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.039",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.040",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.041",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.042",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.043",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.044",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.045",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.046",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.047",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.048",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.049",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.050",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.051",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.052",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.053",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.054",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.055",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.056",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.057",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.058",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.059",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.060",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.061",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.062",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.063",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.064",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.065",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.066",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.067",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.070",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.072",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.073",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.074",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.075",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.076",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.077",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.078",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.079",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.080",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.081",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.082",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.083",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.084",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.085",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.086",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.087",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.088",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.089",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.090",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.091",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.092",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.093",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.094",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.095",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.096",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.097",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.098",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.099",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.100",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.101",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.102",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.103",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.104",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.105",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.106",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.107",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.108",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.109",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.110",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.111",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.112",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.113",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.114",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.115",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.116",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.117",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.118",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.119",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.120",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.121",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.122",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.123",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.124",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.125",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.126",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.127",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.128",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.129",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.130",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.131",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.132",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.133",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.134",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.135",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.136",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.137",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.138",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.139",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.140",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.141",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.142",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.143",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.144",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.145",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.147",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.148",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.149",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.150",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.151",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.152",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.153",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.154",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.155",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.156",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.157",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.158",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.159",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.160",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.161",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.162",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.163",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.164",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.165",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.166",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.167",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.168",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.169",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.170",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.171",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.172",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.173",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.174",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.175",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.176",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.178",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.179",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.180",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Caillou.181",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_Cristal_Tournant_S2_Etheryte_Cristal",
+   "materiaux": [
+    "S2_Etheryte_Cristal"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Blanc",
+   "materiaux": [
+    "S2_Etheryte_Blanc"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Cristal",
+   "materiaux": [
+    "S2_Etheryte_Cristal"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Dalles",
+   "materiaux": [
+    "S2_Etheryte_Dalles"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Eau",
+   "materiaux": [
+    "S2_Etheryte_Eau"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Or",
+   "materiaux": [
+    "S2_Etheryte_Or"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Or_Sombre",
+   "materiaux": [
+    "S2_Etheryte_Or_Sombre"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Pierre",
+   "materiaux": [
+    "S2_Etheryte_Pierre"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Sol",
+   "materiaux": [
+    "S2_Etheryte_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Etheryte_S2_Etheryte_Sombre",
+   "materiaux": [
+    "S2_Etheryte_Sombre"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.001",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.002",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.003",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.004",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.005",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.006",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.007",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.008",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.009",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.010",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.011",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.012",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_Gravat.013",
+   "materiaux": [
+    "S2_Mousse_Lunaire"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_S2_Heimdall_Bleu",
+   "materiaux": [
+    "S2_Heimdall_Bleu"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_S2_Heimdall_Cadre",
+   "materiaux": [
+    "S2_Heimdall_Cadre"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_S2_Heimdall_Coque",
+   "materiaux": [
+    "S2_Heimdall_Coque"
+   ]
+  },
+  {
+   "nom": "S2_Heimdall_S2_Heimdall_Noir",
+   "materiaux": [
+    "S2_Heimdall_Noir"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_0_Coeur_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_0_Coeur_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_0_Gaine_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_0_Gaine_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_0_Gaine_2",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_1_Coeur_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_1_Coeur_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_1_Gaine_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_1_Gaine_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_1_Gaine_2",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_2_Coeur_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_2_Coeur_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_2_Gaine_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_2_Gaine_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_2_Gaine_2",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_3_Coeur_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_3_Coeur_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_3_Gaine_0",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_3_Gaine_1",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Faisceau_3_Gaine_2",
+   "materiaux": [
+    "S2_FX_Faisceau_Gaine"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Garde_Escalier",
+   "materiaux": [
+    "S2_Pierre_Palais_Sombre"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Garde_Escalier.001",
+   "materiaux": [
+    "S2_Pierre_Palais_Sombre"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.001",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.002",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.003",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.004",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.005",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.006",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.007",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.008",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Marche.009",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Pointe",
+   "materiaux": [
+    "S2_Or"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Pointe.001",
+   "materiaux": [
+    "S2_Or"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Dalle_Terrasse",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Palais_Contour",
+   "materiaux": [
+    "S2_Palais_Contour"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Palais_Or",
+   "materiaux": [
+    "S2_Palais_Or"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Palais_Or_Sombre",
+   "materiaux": [
+    "S2_Palais_Or_Sombre"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Palais_Orbe",
+   "materiaux": [
+    "S2_Palais_Orbe"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Palais_Pierre",
+   "materiaux": [
+    "S2_Palais_Pierre"
+   ]
+  },
+  {
+   "nom": "S2_Palais_S2_Palais_Vitre",
+   "materiaux": [
+    "S2_Palais_Vitre"
+   ]
+  },
+  {
+   "nom": "S2_Palais_Terrasse",
+   "materiaux": [
+    "S2_Dalle_Terrasse"
+   ]
+  },
+  {
+   "nom": "S2_Roche",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.001",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.002",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.003",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.004",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.005",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.006",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.007",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.008",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.009",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.010",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.011",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.012",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.013",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.014",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.015",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.016",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.017",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.018",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.019",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.020",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.021",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.022",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.023",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.024",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.025",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.026",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.027",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.028",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.029",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.030",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.031",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.032",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.033",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.034",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.035",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.036",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.037",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.038",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.039",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.040",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.041",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.042",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.043",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.044",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.045",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.046",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.047",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.048",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.049",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.050",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.051",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.052",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.053",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.054",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.055",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.056",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.057",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.058",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.059",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.060",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.061",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.062",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.063",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.064",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.065",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.066",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.067",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.068",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Roche.069",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_Sol",
+   "materiaux": [
+    "S2_Regolithe"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Anneaux",
+   "materiaux": [
+    "S2_TpA_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Coeur",
+   "materiaux": [
+    "S2_TpA_Aura_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Colonne",
+   "materiaux": [
+    "S2_TpA_Aura_Colonne"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Halo",
+   "materiaux": [
+    "S2_TpA_Aura_Halo"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.001",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.002",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.003",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.004",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.005",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.006",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.007",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.008",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.009",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.010",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.011",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.012",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.013",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.014",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.015",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.016",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.017",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.018",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.019",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.020",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.021",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.022",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.023",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.024",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.025",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.026",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.027",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.028",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.029",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.030",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.031",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.032",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.033",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.034",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Aura_Particule.035",
+   "materiaux": [
+    "S2_TpA_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.001",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.002",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.003",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.004",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.005",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.006",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.007",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage.008",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cage_Lueur",
+   "materiaux": [
+    "S2_TpA_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Coeur_Disque",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cristal_Bas",
+   "materiaux": [
+    "S2_TpA_Allag_Cristal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Cristal_Haut",
+   "materiaux": [
+    "S2_TpA_Allag_Cristal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Dalle",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Joints",
+   "materiaux": [
+    "S2_TpA_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.001",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.002",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.003",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.004",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.005",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.006",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Panneau.007",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pupitre_Holo",
+   "materiaux": [
+    "S2_TpA_Allag_Holo"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pupitre_Pied",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pupitre_Tete",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Collier",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Collier.001",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Collier.002",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Collier.003",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fente",
+   "materiaux": [
+    "S2_TpA_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fente.001",
+   "materiaux": [
+    "S2_TpA_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fente.002",
+   "materiaux": [
+    "S2_TpA_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fente.003",
+   "materiaux": [
+    "S2_TpA_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fut",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fut.001",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fut.002",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Fut.003",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Halo",
+   "materiaux": [
+    "S2_TpA_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Halo.001",
+   "materiaux": [
+    "S2_TpA_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Halo.002",
+   "materiaux": [
+    "S2_TpA_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Halo.003",
+   "materiaux": [
+    "S2_TpA_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe.001",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe.002",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe.003",
+   "materiaux": [
+    "S2_TpA_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe_Bas",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe_Bas.001",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe_Bas.002",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Pointe_Bas.003",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Socle",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Socle.001",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Socle.002",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpA_Pylone_Socle.003",
+   "materiaux": [
+    "S2_TpA_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Anneaux",
+   "materiaux": [
+    "S2_TpB_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Coeur",
+   "materiaux": [
+    "S2_TpB_Aura_Coeur"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Colonne",
+   "materiaux": [
+    "S2_TpB_Aura_Colonne"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Halo",
+   "materiaux": [
+    "S2_TpB_Aura_Halo"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.001",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.002",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.003",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.004",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.005",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.006",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.007",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.008",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.009",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.010",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.011",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.012",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.013",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.014",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.015",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.016",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.017",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.018",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.019",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.020",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.021",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.022",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.023",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.024",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.025",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.026",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.027",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.028",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.029",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.030",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.031",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.032",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.033",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.034",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Aura_Particule.035",
+   "materiaux": [
+    "S2_TpB_Aura_Particules"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.001",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.002",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.003",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.004",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.005",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.006",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.007",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage.008",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cage_Lueur",
+   "materiaux": [
+    "S2_TpB_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Coeur_Disque",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cristal_Bas",
+   "materiaux": [
+    "S2_TpB_Allag_Cristal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Cristal_Haut",
+   "materiaux": [
+    "S2_TpB_Allag_Cristal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Dalle",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Joints",
+   "materiaux": [
+    "S2_TpB_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.001",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.002",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.003",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.004",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.005",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.006",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Panneau.007",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pupitre_Holo",
+   "materiaux": [
+    "S2_TpB_Allag_Holo"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pupitre_Pied",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pupitre_Tete",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Collier",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Collier.001",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Collier.002",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Collier.003",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fente",
+   "materiaux": [
+    "S2_TpB_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fente.001",
+   "materiaux": [
+    "S2_TpB_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fente.002",
+   "materiaux": [
+    "S2_TpB_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fente.003",
+   "materiaux": [
+    "S2_TpB_Allag_Lignes"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fut",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fut.001",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fut.002",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Fut.003",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Halo",
+   "materiaux": [
+    "S2_TpB_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Halo.001",
+   "materiaux": [
+    "S2_TpB_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Halo.002",
+   "materiaux": [
+    "S2_TpB_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Halo.003",
+   "materiaux": [
+    "S2_TpB_Allag_Lueur_Rouge"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe.001",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe.002",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe.003",
+   "materiaux": [
+    "S2_TpB_Allag_Circuits"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe_Bas",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe_Bas.001",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe_Bas.002",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Pointe_Bas.003",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Socle",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Socle.001",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Socle.002",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_TpB_Pylone_Socle.003",
+   "materiaux": [
+    "S2_TpB_Allag_Metal"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Arc_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Cercle_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Cercle_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Cercle_2",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Cercle_3",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Cercle_4",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Cercle_5",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_0_0",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_0_1",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_1_0",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_1_1",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_2_0",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_2_1",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_3_0",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_3_1",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_4_0",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_4_1",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_5_0",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Filet_5_1",
+   "materiaux": [
+    "S2_FX_Filet_Cyan"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_0_1_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_0_1_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_0_2_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_0_2_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_1_3_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_1_3_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_2_3_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_2_3_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_2_5_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_2_5_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_3_4_0",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Lien_3_4_1",
+   "materiaux": [
+    "S2_FX_Trace_Sol"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_0",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_1",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_2",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_3",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_4",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_5",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_Pointe_0",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_Pointe_1",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_Pointe_2",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_Pointe_3",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_Pointe_4",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  },
+  {
+   "nom": "S2_Trace_Obelisque_Pointe_5",
+   "materiaux": [
+    "S2_Obelisque"
+   ]
+  }
+ ],
+ "materiaux": [
+  {
+   "nom": "S2_Dalle_Terrasse",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\slab_tiles\\slab_tiles_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\slab_tiles\\slab_tiles_nor_gl_2k.jpg",
+   "echelle": [
+    0.4,
+    0.4
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.8,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Blanc",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.85,
+    0.88,
+    0.9
+   ],
+   "metal": 0.0,
+   "rugosite": 0.35,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Cristal",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.06,
+    0.22,
+    0.65
+   ],
+   "metal": 0.0,
+   "rugosite": 0.1,
+   "emission": [
+    0.15,
+    0.5,
+    1.0
+   ],
+   "emission_force": 1.8,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Dalles",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.05,
+    0.08,
+    0.24
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Eau",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.05,
+    0.65,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.02,
+    0.6,
+    1.0
+   ],
+   "emission_force": 2.5,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Or",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.62,
+    0.32,
+    0.1
+   ],
+   "metal": 0.6,
+   "rugosite": 0.3,
+   "emission": [
+    0.55,
+    0.26,
+    0.06
+   ],
+   "emission_force": 0.12,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Or_Sombre",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.3,
+    0.15,
+    0.05
+   ],
+   "metal": 0.5,
+   "rugosite": 0.4,
+   "emission": [
+    0.25,
+    0.12,
+    0.03
+   ],
+   "emission_force": 0.05,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Pierre",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.62,
+    0.65,
+    0.7
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Sol",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.56,
+    0.6,
+    0.66
+   ],
+   "metal": 0.0,
+   "rugosite": 0.7,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Etheryte_Sombre",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.16,
+    0.17,
+    0.2
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Brand_Boucle",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    1.0,
+    0.68,
+    0.45
+   ],
+   "emission_force": 5.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Brand_Coeur",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    1.0,
+    0.92,
+    0.95
+   ],
+   "emission_force": 40.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Brand_Eclat",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    1.0,
+    0.95,
+    0.95
+   ],
+   "emission_force": 25.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Brand_Gaine",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    1.0,
+    0.28,
+    0.22
+   ],
+   "emission_force": 14.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Brand_Ruban",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    1.0,
+    0.85,
+    0.6
+   ],
+   "emission_force": 18.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Brand_Voile",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    0.85,
+    0.1,
+    0.3
+   ],
+   "emission_force": 4.5,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Faisceau_Coeur",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "emission_force": 25.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Faisceau_Gaine",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    0.2,
+    0.5,
+    1.0
+   ],
+   "emission_force": 3.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Filet_Cyan",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    0.85,
+    0.97,
+    1.0
+   ],
+   "emission_force": 4.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_FX_Trace_Sol",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0,
+    0,
+    0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.4,
+   "emission": [
+    0.65,
+    0.92,
+    1.0
+   ],
+   "emission_force": 1.6,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Heimdall_Bleu",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.35,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.0,
+    0.32,
+    1.0
+   ],
+   "emission_force": 2.2,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Heimdall_Cadre",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_nor_gl_2k.jpg",
+   "echelle": [
+    0.5,
+    0.5
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.45,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Heimdall_Coque",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_nor_gl_2k.jpg",
+   "echelle": [
+    0.5,
+    0.5
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.45,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Heimdall_Noir",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.03,
+    0.035,
+    0.045
+   ],
+   "metal": 0.7,
+   "rugosite": 0.35,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Mousse_Lunaire",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\mossy_rock\\mossy_rock_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\mossy_rock\\mossy_rock_nor_gl_2k.jpg",
+   "echelle": [
+    0.5,
+    0.5
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.8,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Obelisque",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.012,
+    0.022,
+    0.045
+   ],
+   "metal": 0.6,
+   "rugosite": 0.35,
+   "emission": [
+    0.1,
+    0.4,
+    1.0
+   ],
+   "emission_force": 0.03,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Or",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_nor_gl_2k.jpg",
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 1.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Palais_Contour",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\marble_01\\marble_01_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\marble_01\\marble_01_nor_gl_2k.jpg",
+   "echelle": [
+    0.25,
+    0.25
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Palais_Or",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    0.7,
+    0.18
+   ],
+   "metal": 0.5,
+   "rugosite": 0.3,
+   "emission": [
+    1.0,
+    0.68,
+    0.18
+   ],
+   "emission_force": 0.35,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Palais_Or_Sombre",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.55,
+    0.36,
+    0.08
+   ],
+   "metal": 0.5,
+   "rugosite": 0.45,
+   "emission": [
+    0.6,
+    0.38,
+    0.08
+   ],
+   "emission_force": 0.12,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Palais_Orbe",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.7,
+    0.95,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.55,
+    0.9,
+    1.0
+   ],
+   "emission_force": 10.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Palais_Pierre",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\marble_01\\marble_01_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\marble_01\\marble_01_nor_gl_2k.jpg",
+   "echelle": [
+    0.25,
+    0.25
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Palais_Vitre",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    0.78,
+    0.32
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    0.72,
+    0.28
+   ],
+   "emission_force": 7.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Pierre_Palais_Sombre",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\concrete_slab_wall\\concrete_slab_wall_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\concrete_slab_wall\\concrete_slab_wall_nor_gl_2k.jpg",
+   "echelle": [
+    0.3333,
+    0.3333
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.8,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_Regolithe",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.535,
+    0.535,
+    0.56
+   ],
+   "metal": 0.0,
+   "rugosite": 0.93,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Allag_Circuits",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\Allag_fun_b0_m1219_0a_d.png",
+   "normale": null,
+   "echelle": [
+    0.5,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.65,
+   "rugosite": 0.42,
+   "emission": [
+    1.0,
+    0.16,
+    0.08
+   ],
+   "emission_force": 0.375,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": true
+  },
+  {
+   "nom": "S2_TpA_Allag_Cristal",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\SalleVR_1\\textures\\crystal_texture_diff.png",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\SalleVR_1\\textures\\crystal_texture_nor.png",
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.05,
+   "emission": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "emission_force": 4.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Allag_Holo",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 3.0,
+   "alpha": 0.6,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Allag_Lignes",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 7.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Allag_Lueur_Rouge",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    0.12,
+    0.06
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    0.12,
+    0.05
+   ],
+   "emission_force": 6.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Allag_Metal",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_nor_gl_2k.jpg",
+   "echelle": [
+    0.8333,
+    0.8333
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.09,
+    0.09,
+    0.11
+   ],
+   "metal": 0.85,
+   "rugosite": 0.8,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Aura_Coeur",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    0.6,
+    0.92,
+    1.0
+   ],
+   "emission_force": 8.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Aura_Colonne",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 5.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Aura_Halo",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 0.7,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpA_Aura_Particules",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.7,
+    0.92,
+    1.0
+   ],
+   "emission_force": 12.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Allag_Circuits",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\Allag_fun_b0_m1219_0a_d.png",
+   "normale": null,
+   "echelle": [
+    0.5,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.65,
+   "rugosite": 0.42,
+   "emission": [
+    1.0,
+    0.16,
+    0.08
+   ],
+   "emission_force": 0.375,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": true
+  },
+  {
+   "nom": "S2_TpB_Allag_Cristal",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\SalleVR_1\\textures\\crystal_texture_diff.png",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\SalleVR_1\\textures\\crystal_texture_nor.png",
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.05,
+   "emission": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "emission_force": 4.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Allag_Holo",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 3.0,
+   "alpha": 0.6,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Allag_Lignes",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 7.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Allag_Lueur_Rouge",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    1.0,
+    0.12,
+    0.06
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    1.0,
+    0.12,
+    0.05
+   ],
+   "emission_force": 6.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Allag_Metal",
+   "texture": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_diff_2k.jpg",
+   "normale": "C:\\Users\\valen\\Documents\\JeuVR\\textures\\metal_plate\\metal_plate_nor_gl_2k.jpg",
+   "echelle": [
+    0.8333,
+    0.8333
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.09,
+    0.09,
+    0.11
+   ],
+   "metal": 0.85,
+   "rugosite": 0.8,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_force": 0.0,
+   "alpha": 1.0,
+   "transparent": false,
+   "additif": false,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Aura_Coeur",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    0.6,
+    0.92,
+    1.0
+   ],
+   "emission_force": 8.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Aura_Colonne",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 5.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Aura_Halo",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.6,
+   "emission": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "emission_force": 0.7,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  },
+  {
+   "nom": "S2_TpB_Aura_Particules",
+   "texture": null,
+   "normale": null,
+   "echelle": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0,
+   "couleur": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "metal": 0.0,
+   "rugosite": 0.5,
+   "emission": [
+    0.7,
+    0.92,
+    1.0
+   ],
+   "emission_force": 12.0,
+   "alpha": 1.0,
+   "transparent": true,
+   "additif": true,
+   "invisible": false,
+   "motif": false
+  }
+ ],
+ "lumieres": [
+  {
+   "nom": "S2_Soleil",
+   "type": "SUN",
+   "pos": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "dir": [
+    0.6548,
+    0.6359,
+    -0.4085
+   ],
+   "haut": [
+    0.293,
+    0.2846,
+    0.9128
+   ],
+   "couleur": [
+    1.0,
+    0.98,
+    0.95
+   ],
+   "energie": 6.0,
+   "rayon": 0.0,
+   "ombre": true,
+   "temps_reel": false,
+   "angle": 0.286
+  },
+  {
+   "nom": "S2_Clair_Planete",
+   "type": "SUN",
+   "pos": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "dir": [
+    0.1187,
+    0.833,
+    -0.5403
+   ],
+   "haut": [
+    -0.0762,
+    -0.5349,
+    -0.8415
+   ],
+   "couleur": [
+    0.4,
+    0.6,
+    1.0
+   ],
+   "energie": 0.6,
+   "rayon": 0.0,
+   "ombre": true,
+   "temps_reel": false,
+   "angle": 0.526
+  }
+ ],
+ "reperes": [],
+ "sondes": [],
+ "light_probes": [],
+ "zones": [
+  {
+   "nom": "Arrivee",
+   "centre": [
+    0.1,
+    7.95
+   ],
+   "rot_z": 0.0,
+   "sol": 0.06,
+   "taille": [
+    10.0,
+    12.5
+   ]
+  },
+  {
+   "nom": "Sortie",
+   "centre": [
+    57.5,
+    62.5
+   ],
+   "rot_z": 4.71238898038469,
+   "sol": 2.46,
+   "taille": [
+    10.0,
+    12.5
+   ]
+  }
+ ],
+ "sortie": {
+  "pos": [
+   60.1,
+   64.8,
+   2.46
+  ],
+  "rayon": 1.0
+ },
+ "monde": {
+  "ciel": [
+   {
+    "pos": 0.5,
+    "couleur": [
+     0.01,
+     0.015,
+     0.03
+    ]
+   },
+   {
+    "pos": 0.8,
+    "couleur": [
+     0.0,
+     0.0,
+     0.005
+    ]
+   }
+  ],
+  "force": 1.0,
+  "etoiles": true
+ }
+}

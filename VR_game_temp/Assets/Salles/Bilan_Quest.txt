@@ -1,0 +1,37 @@
+Bilan Quest 2 des salles VR (2026-12-09 11:25) : budget 70000 triangles, 2 lumières temps réel au plus.
+
+== Salle1_Temple  (Assets/Scenes/SallesVR/Salle1_Temple.unity)
+  triangles affichés : 64274 OK (Blender : 63954)
+  objets rendus : 27, appels de rendu avant regroupement statique : 27, matériaux : 27
+  lumières : 2 temps réel (S1_Rai_Soleil_TempsReel, S1_Tp_Lueur_TempsReel), 17 précalculées
+  sondes de réflexion : 3, light probes : 196, lightmaps : 8 texels/m (0 très grands objets à résolution réduite), distance de vue 98 m
+  zones de jeu : Zone_Parvis -> Zone_Cella
+  sols mesurés : Zone_Parvis À VÉRIFIER (120/120 points touchés, écart max 1,06 m, gênent : S1_S1_Marbre (x -0,5 m, z 4,5 m, h 1,06 m), S1_S1_Marbre (x -0,5 m, z 5,5 m, h 1,06 m), S1_S1_Marbre (x 0,5 m, z 4,5 m, h 1,06 m), S1_S1_Marbre (x 0,5 m, z 5,5 m, h 1,06 m)) ; Zone_Cella À VÉRIFIER (120/120 points touchés, écart max 1,33 m, gênent : S1_S1_Tp_Allag_Metal (x -2,5 m, z 0,5 m, h 1,33 m), S1_S1_Tp_Allag_Metal (x -2,5 m, z 4,5 m, h 0,3 m), S1_S1_Tp_Allag_Metal (x 2,5 m, z 0,5 m, h 1,33 m), S1_S1_Tp_Allag_Metal (x 2,5 m, z 4,5 m, h 0,3 m))
+  murs invisibles : 8, objets masqués : 2, matériaux réattribués : 0
+
+== Salle2_MareLamentorum  (Assets/Scenes/SallesVR/Salle2_MareLamentorum.unity)
+  triangles affichés : 60562 OK (Blender : 65877)
+  objets rendus : 615, appels de rendu avant regroupement statique : 615, matériaux : 57
+  lumières : 0 temps réel (), 2 précalculées
+  sondes de réflexion : 2, light probes : 180, lightmaps : 8 texels/m (1 très grands objets à résolution réduite), distance de vue 3000 m
+  zones de jeu : Zone_Arrivee -> Zone_Sortie
+  sols mesurés : Zone_Arrivee À VÉRIFIER (120/120 points touchés, écart max 1,53 m, gênent : S2_TpA_Pylone_Collier.003 (x -2,5 m, z 0,5 m, h 1,19 m), S2_TpA_Pylone_Collier.002 (x -2,5 m, z 4,5 m, h 1,27 m), S2_TpA_Aura_Colonne (x 0,5 m, z 4,5 m, h 1,53 m), S2_TpA_Pylone_Socle (x 2,5 m, z 0,5 m, h 0,24 m), S2_TpA_Pylone_Socle.001 (x 2,5 m, z 4,5 m, h 0,24 m), S2_TpA_Pupitre_Tete (x 2,5 m, z 5,5 m, h 1,01 m)) ; Zone_Sortie À VÉRIFIER (120/120 points touchés, écart max 1,27 m, gênent : S2_TpB_Pylone_Collier.002 (x -4,5 m, z 0,5 m, h 1,27 m), S2_TpB_Pylone_Collier.001 (x -4,5 m, z 4,5 m, h 1,27 m), S2_TpB_Pylone_Socle.003 (x 0,5 m, z 0,5 m, h 0,24 m), S2_TpB_Pylone_Socle (x 0,5 m, z 4,5 m, h 0,24 m))
+  murs invisibles : 0, objets masqués : 2, matériaux réattribués : 251
+
+== Salle4_Amaurot  (Assets/Scenes/SallesVR/Salle4_Amaurot.unity)
+  triangles affichés : 68107 OK (Blender : 67787)
+  objets rendus : 88, appels de rendu avant regroupement statique : 88, matériaux : 29
+  lumières : 0 temps réel (), 93 précalculées
+  sondes de réflexion : 2, light probes : 180, lightmaps : 3,78 texels/m (1 très grands objets à résolution réduite), distance de vue 775 m
+  zones de jeu : Zone_Depart -> Zone_Sortie
+  sols mesurés : Zone_Depart OK (120/120 points touchés, écart max 0,00 m) ; Zone_Sortie OK (120/120 points touchés, écart max 0,00 m)
+  murs invisibles : 8, objets masqués : 2, matériaux réattribués : 0
+
+== Salle6_ColonnesLances  (Assets/Scenes/SallesVR/Salle6_ColonnesLances.unity)
+  triangles affichés : 14954 OK (Blender : 14794)
+  objets rendus : 31, appels de rendu avant regroupement statique : 31, matériaux : 9
+  lumières : 0 temps réel (), 1 précalculées
+  sondes de réflexion : 4, light probes : 117, lightmaps : 8 texels/m (4 très grands objets à résolution réduite), distance de vue 2189 m
+  zones de jeu : Zone_PlayArea_10x12m  | ignorées : PlayArea_Zone01_3.6m (3,6 x 3,6 m, plus petite que l'aire de 10 x 12 m)
+  sols mesurés : Zone_PlayArea_10x12m À VÉRIFIER (120/120 points touchés, écart max 1,93 m, gênent : Floor_Slabs (x -4,5 m, z -0,5 m, h 0,78 m), Floor_Slabs (x -4,5 m, z 0,5 m, h 0,77 m), Floor_Slabs (x -4,5 m, z 1,5 m, h 0,79 m), Floor_Slabs (x -4,5 m, z 2,5 m, h 0,77 m), Rubble (x -4,5 m, z 3,5 m, h 0,83 m), Floor_Base (x -4,5 m, z 4,5 m, h 0,71 m))
+  murs invisibles : 0, objets masqués : 2, matériaux réattribués : 0
