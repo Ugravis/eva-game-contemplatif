@@ -1,4 +1,4 @@
-# Textures peintes des scenes 2, 3 et 4. Usage : python3 textures.py [s2|s3|s4 ...]
+# Textures peintes des scenes 2, 3 et 4. Usage : python3 textures.py [capsule|commun|vaisseaux|s2|s3|s4 ...]
 import sys, math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -81,6 +81,66 @@ def ground(w, h, col, seed, amp=.16):
     return to_img(a[..., None] * np.array(col))
 
 # --------------------------------------------------------------- COMMUN : cascade, passants, vues des deux portails
+def capsule():
+    """atlas de l'interieur de la capsule (scene 1), grille de 4 x 4 cases de 256. Objets humains, lettres latines"""
+    from PIL import ImageFont
+    F = lambda t: ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", t)
+    def fond(w, h, c, seed, a=.10):
+        g = 1 + (noise(1024, 2.4, seed)[:h, :w] - .5) * a * 4; return to_img(np.stack([g * k for k in c], -1))
+    im = Image.new("RGB", (1024, 1024)); og = (240, 140, 60); bl = (228, 224, 212); no = (28, 28, 32); g = np.random.default_rng(3)
+    def mid(d, x, y, t, s, c): d.text((x, y), t, font=F(s), fill=c, anchor="mm")
+    p = fond(512, 256, (.17, .17, .19), 1); d = ImageDraw.Draw(p)      # clavier
+    d.rounded_rectangle([10, 10, 501, 245], 14, outline=(70, 70, 76), width=4)
+    for r in range(5):
+        for k in range(14):
+            if r == 4 and 3 < k < 9: continue
+            x = 24 + k * 33.4; y = 24 + r * 43; c = og if (r, k) in ((0, 0), (2, 13), (4, 13)) else (214, 210, 198) if k > 10 else (92, 92, 100)
+            d.rounded_rectangle([x, y + 3, x + 28, y + 38], 5, fill=tuple(v // 3 for v in c)); d.rounded_rectangle([x + 1, y, x + 27, y + 32], 5, fill=c); d.rectangle([x + 8, y + 9, x + 8 + int(g.integers(4, 11)), y + 13], fill=no if k > 10 else (190, 190, 190))
+    d.rounded_rectangle([24 + 4 * 33.4, 196, 24 + 9 * 33.4 - 6, 228], 5, fill=(110, 110, 118)); im.paste(p, (0, 0))
+    p = fond(512, 256, (.40, .40, .43), 2); d = ImageDraw.Draw(p)      # panneau de commutateurs
+    for x0, x1, t in ((8, 170, "AIR"), (178, 340, "CAP"), (348, 504, "TEMPS")):
+        d.rounded_rectangle([x0, 8, x1, 247], 10, outline=(215, 210, 198), width=3); d.rectangle([x0 + 30, 0, x1 - 30, 24], fill=(102, 102, 110)); mid(d, (x0 + x1) / 2, 14, t, 20, bl)
+        for r in range(3):
+            for k in range(4):
+                x = x0 + 24 + k * 36; y = 52 + r * 64; d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=no); c = [(70, 60, 50), og, (190, 40, 30), (240, 200, 90)][int(g.integers(0, 4))]; d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=c); d.rectangle([x - 10, y + 16, x + 10, y + 20], fill=bl); d.rectangle([x - 6, y + 25, x + 6, y + 28], fill=(150, 148, 140))
+    im.paste(p, (512, 0))
+    for q, (t, a, n) in enumerate((("BAR", 205, 8), ("AN", 330, 12))):      # cadrans
+        p = fond(256, 256, (.22, .22, .24), 4 + q); d = ImageDraw.Draw(p); d.ellipse([10, 10, 246, 246], fill=(120, 118, 114)); d.ellipse([22, 22, 234, 234], fill=(236, 230, 210))
+        d.arc([44, 44, 212, 212], 330, 45, fill=(200, 50, 30), width=14)
+        for k in range(n * 2 + 1):
+            b = math.radians(135 + 270 * k / n / 2); r0 = 78 if k % 2 == 0 else 90; d.line([128 + r0 * math.cos(b), 128 + r0 * math.sin(b), 128 + 100 * math.cos(b), 128 + 100 * math.sin(b)], fill=no, width=5 if k % 2 == 0 else 3)
+        mid(d, 128, 178, t, 30, no); b = math.radians(a); d.line([128 - 20 * math.cos(b), 128 - 20 * math.sin(b), 128 + 82 * math.cos(b), 128 + 82 * math.sin(b)], fill=(200, 50, 30), width=8); d.ellipse([114, 114, 142, 142], fill=no); im.paste(p, (q * 256, 256))
+    p = fond(256, 256, (.36, .36, .39), 7); d = ImageDraw.Draw(p); d.rounded_rectangle([12, 12, 243, 243], 10, outline=(150, 148, 144), width=5)      # grille d'aeration
+    for k in range(9): d.rounded_rectangle([30, 32 + k * 22, 225, 44 + k * 22], 5, fill=(16, 16, 18)); d.line([32, 46 + k * 22, 223, 46 + k * 22], fill=(140, 140, 144), width=2)
+    for x in (22, 233):
+        for y in (22, 233): d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(190, 186, 176))
+    im.paste(p, (512, 256))
+    a = np.asarray(fond(256, 256, (.80, .78, .74), 8, .06)) / 255.; yy, xx = np.mgrid[0:256, 0:256]; a = a * (1 - .10 * ((xx // 4 + yy // 4) % 2))[..., None]      # toile du siege, coutures
+    p = to_img(a); d = ImageDraw.Draw(p)
+    for y in (0, 64, 128, 192): d.rectangle([0, y, 255, y + 5], fill=(120, 116, 110)); [d.line([x, y + 11, x + 9, y + 11], fill=(236, 232, 222), width=2) for x in range(3, 256, 16)]
+    im.paste(p, (768, 256))
+    p = fond(256, 256, (.93, .90, .80), 9); d = ImageDraw.Draw(p); d.rectangle([0, 0, 255, 40], fill=(210, 90, 50)); mid(d, 128, 20, "AVANT DÉPART", 26, bl)      # liste
+    for k, t in enumerate(("sas fermé", "air", "siège bloqué", "cap", "année", "retour ?")):
+        y = 66 + k * 32; d.rectangle([18, y - 9, 36, y + 9], outline=no, width=3); d.text((48, y - 11), t, font=F(19), fill=no)
+        if k < 5: d.line([20, y, 27, y + 8, 42, y - 13], fill=(40, 90, 170), width=4)
+    im.paste(p, (0, 512))
+    p = Image.new("RGB", (256, 256), (240, 236, 224)); d = ImageDraw.Draw(p)      # photographie : une maison pres d'un lac
+    d.rectangle([14, 14, 241, 200], fill=(150, 190, 215)); d.ellipse([170, 30, 210, 70], fill=(250, 225, 160)); d.polygon([(14, 130), (80, 60), (140, 125), (180, 85), (241, 130)], fill=(110, 130, 150)); d.rectangle([14, 130, 241, 200], fill=(90, 140, 160)); d.polygon([(14, 150), (130, 140), (170, 200), (14, 200)], fill=(110, 150, 90))
+    d.rectangle([56, 118, 104, 158], fill=(225, 205, 175)); d.polygon([(48, 120), (80, 92), (112, 120)], fill=(180, 80, 55)); d.rectangle([74, 134, 86, 158], fill=(110, 70, 50)); mid(d, 128, 226, "à bientôt", 28, (60, 60, 90)); im.paste(p, (256, 512))
+    p = fond(256, 256, (.93, .92, .89), 11, .05); d = ImageDraw.Draw(p); d.rounded_rectangle([14, 14, 241, 241], 16, outline=(190, 186, 178), width=4); d.rectangle([104, 50, 152, 178], fill=(200, 50, 36)); d.rectangle([64, 90, 192, 138], fill=(200, 50, 36)); mid(d, 128, 210, "SECOURS", 32, (200, 50, 36)); im.paste(p, (512, 512))
+    p = fond(256, 256, (.80, .20, .13), 12, .06); d = ImageDraw.Draw(p); d.rectangle([0, 70, 255, 190], fill=bl); mid(d, 128, 106, "EXTINCTEUR", 34, no); mid(d, 128, 150, "tirer, viser, presser", 21, no); im.paste(p, (768, 512))
+    p = fond(512, 128, (.93, .55, .22), 13); d = ImageDraw.Draw(p)      # bande de danger
+    for k in range(-1, 9): d.polygon([(k * 64, 128), (k * 64 + 32, 128), (k * 64 + 96, 0), (k * 64 + 64, 0)], fill=(34, 34, 38))
+    im.paste(p, (0, 768))
+    p = fond(512, 128, (.30, .46, .62), 14, .06); d = ImageDraw.Draw(p); d.rectangle([0, 0, 511, 12], fill=bl); d.rectangle([0, 115, 511, 127], fill=bl); mid(d, 256, 64, "O2  RESPIRATION", 44, bl); im.paste(p, (0, 896))
+    for q, t in enumerate(("VIVRES", "OUTILS")):      # portes de casiers
+        p = fond(256, 256, (.86, .85, .81), 15 + q); d = ImageDraw.Draw(p); d.rounded_rectangle([8, 8, 247, 247], 18, outline=(120, 118, 114), width=5); d.rounded_rectangle([22, 22, 233, 233], 12, outline=(170, 168, 162), width=3); d.rounded_rectangle([70, 168, 186, 206], 10, fill=(40, 40, 44)); d.rounded_rectangle([82, 176, 174, 190], 6, fill=(170, 168, 162)); mid(d, 128, 84, t, 40, (70, 70, 76)); d.rectangle([60, 112, 196, 120], fill=og)
+        for x in (24, 231):
+            for y in (24, 231): d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(130, 128, 122))
+        for k in range(14): x, y = g.integers(20, 230, 2); d.line([int(x), int(y), int(x + g.integers(-18, 18)), int(y + g.integers(-8, 8))], fill=(196, 194, 188), width=1)
+        im.paste(p, (512 + q * 256, 768))
+    im.save(os.path.join(OUT, "S1_Capsule.png"), optimize=True); print("S1_Capsule")
+
 def commun():
     n = 512; a = noise(n, 2.7, 401, 1, 16); b = noise(n, 2.3, 402, 1, 11); c = noise(n, 3.0, 403, 1, 5); v = np.round((a * .5 + b * .3 + c * .4) / 1.2 * 9) / 9; f = ss(.30, .58, v)
     save("Commun_Cascade", np.array([.60, .70, .88]) * (1 - f[..., None]) + np.array([.97, .99, 1.]) * f[..., None])
@@ -223,6 +283,36 @@ def s2():
     im.save(os.path.join(OUT, "S2_Details.png"), optimize=True); print("S2_Details")
 
 # --------------------------------------------------------------- SCENE 3
+def vaisseaux():
+    """tole des vaisseaux de la cite : 8 bandes raccordables en U, avec hublots allumes (carte d'emission)"""
+    W, H, n = 1024, 128, 8; im = Image.new("RGB", (W, H * n)); em = Image.new("RGB", (W, H * n)); g = np.random.default_rng(17); og = (206, 152, 78); dk = (52, 46, 54); chaud = (255, 176, 84)
+    def fond(c, seed, a=.10):
+        z = 1 + (noise(1024, 2.6, seed)[:H, :] - .5) * a * 5 + (noise(1024, 2.0, seed + 9, .2, 3)[:H, :] - .5) * a * 2; return to_img(np.stack([z * k for k in c], -1))
+    def plaques(d, c, pas, y0=0, y1=127, riv=True):
+        x = 0
+        while x < W:
+            w = int(g.choice(pas)); w = min(w, W - x); d.line([x, y0, x, y1], fill=c, width=3); d.line([x + 3, y0, x + 3, y1], fill=tuple(min(255, int(v * 1.9 + 40)) for v in c), width=1)
+            if riv: [d.ellipse([x + 9, y, x + 13, y + 4], fill=c) for y in range(y0 + 8, y1 - 6, 18)]
+            x += w
+    p = fond((.86, .79, .68), 1); d = ImageDraw.Draw(p); plaques(d, (120, 104, 88), (128, 192, 96)); d.line([0, 64, W, 64], fill=(150, 132, 112), width=3); [d.rectangle([x, 84, x + 40, 104], outline=(130, 112, 96), width=3) for x in range(60, W, 256)]; im.paste(p, (0, 0))      # 0 coque ivoire
+    p = fond((.84, .77, .66), 2); e = Image.new("RGB", (W, H)); d = ImageDraw.Draw(p); de = ImageDraw.Draw(e); plaques(d, (120, 104, 88), (256,), 0, 127, False); d.rectangle([0, 14, W, 22], fill=og); d.rectangle([0, 106, W, 114], fill=og)
+    for i in range(16):
+        x = i * 64 + 14; d.rounded_rectangle([x - 5, 30, x + 41, 98], 20, fill=(150, 118, 78)); d.rounded_rectangle([x, 35, x + 36, 93], 17, fill=(44, 52, 72))
+        if g.random() < .7: c = tuple(int(v * g.uniform(.75, 1)) for v in chaud); d.rounded_rectangle([x, 35, x + 36, 93], 17, fill=c); de.rounded_rectangle([x, 35, x + 36, 93], 17, fill=c)
+        d.line([x + 18, 35, x + 18, 93], fill=(120, 92, 62), width=3); de.line([x + 18, 35, x + 18, 93], fill=0, width=3)
+    im.paste(p, (0, H)); em.paste(e, (0, H))      # 1 rangee de fenetres
+    p = fond((.34, .54, .49), 3, .16); d = ImageDraw.Draw(p); plaques(d, (44, 74, 68), (64, 64, 128)); [d.line([0, y, W, y], fill=(50, 82, 76), width=2) for y in (32, 64, 96)]; im.paste(p, (0, 2 * H))      # 2 cuivre patine, ecailles
+    p = fond((.25, .22, .27), 4, .16); d = ImageDraw.Draw(p); [(d.rectangle([x, 0, x + 12, 127], fill=(84, 74, 82)), d.line([x + 13, 0, x + 13, 127], fill=(24, 20, 26), width=3)) for x in range(0, W, 64)]; d.rectangle([0, 58, W, 68], fill=(74, 64, 72)); im.paste(p, (0, 3 * H))      # 3 ventre nervure
+    p = fond((.78, .57, .29), 5, .12); d = ImageDraw.Draw(p); [d.line([0, y, W, y], fill=(120, 80, 40), width=4) for y in (14, 113)]
+    for i in range(16): glyph(d, i * 64 + 32, 64, 19, 700 + i, (104, 68, 36), 6)
+    im.paste(p, (0, 4 * H))      # 4 bandeau d'or grave
+    p = fond((.52, .35, .23), 6, .16); d = ImageDraw.Draw(p); [d.line([0, y, W, y], fill=(70, 44, 30), width=3) for y in range(0, 128, 16)]; [d.line([int(x), y, int(x), y + 16], fill=(70, 44, 30), width=3) for y in range(0, 128, 16) for x in g.integers(0, W, 6)]; im.paste(p, (0, 5 * H))      # 5 pont en bois
+    p = fond((.20, .27, .40), 7, .20); d = ImageDraw.Draw(p); [d.line([x, 0, x + 70, 127], fill=(120, 150, 186), width=9) for x in range(40, W, 340)]; [d.line([x, 0, x, 127], fill=(196, 148, 80), width=10) for x in range(0, W, 128)]; d.rectangle([0, 0, W, 7], fill=(196, 148, 80)); d.rectangle([0, 120, W, 127], fill=(196, 148, 80)); im.paste(p, (0, 6 * H))      # 6 verriere
+    p = Image.new("RGB", (W, H), (26, 20, 34)); e = Image.new("RGB", (W, H)); d = ImageDraw.Draw(p); de = ImageDraw.Draw(e)
+    for x in range(0, W, 32): d.rectangle([x + 8, 10, x + 23, 117], fill=(150, 92, 255)); de.rectangle([x + 8, 10, x + 23, 117], fill=(140, 72, 255))
+    im.paste(p, (0, 7 * H)); em.paste(e.filter(ImageFilter.GaussianBlur(2)), (0, 7 * H))      # 7 grille d'energie violette
+    im.save(os.path.join(OUT, "S2_Vaisseaux.png"), optimize=True); em.save(os.path.join(OUT, "S2_Vaisseaux_E.png"), optimize=True); print("S2_Vaisseaux")
+
 def s3():
     # regolithe
     P = paint(N, 111, .012); h = noise(N, 2.2, 112) * .8; g = np.random.default_rng(5); yy, xx = np.mgrid[0:N, 0:N]

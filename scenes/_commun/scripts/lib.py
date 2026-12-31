@@ -2,7 +2,7 @@
 import bpy, bmesh, math, random, os
 from mathutils import Matrix, Vector, noise as mn
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-TEX = os.path.join(ROOT, "_commun", "textures"); S1 = os.path.join(ROOT, "temple-terre_scene-1", "temple-terre_v7.blend")
+TEX = os.path.join(ROOT, "_commun", "textures"); S1 = os.path.join(ROOT, "temple-terre_scene-1", "temple-terre_v8.blend")
 pi = math.pi; TAU = 2 * pi
 VIO = (.55, .25, 1.0)
 def T(x=0, y=0, z=0, rz=0, rx=0, ry=0, s=1):
@@ -123,7 +123,7 @@ class Scene:
 
 class Part:
     """accumule de la geometrie (couleur, materiau, UV par face) puis cree un objet"""
-    def __init__(s, sc, name, col, uv=.5): s.sc = sc; s.name = sc.pre + "_" + name; s.colr = col; s.uv = uv; s.V = []; s.F = []; s.C = []; s.M = []; s.U = []; s.K = []; s.jit = 0; s.rnd = random.Random(name)
+    def __init__(s, sc, name, col, uv=.5): s.sc = sc; s.name = sc.pre + "_" + name; s.colr = col; s.uv = uv; s.V = []; s.F = []; s.C = []; s.M = []; s.U = []; s.K = []; s.jit = 0; s.bev = 0; s.rnd = random.Random(name)
     def add(s, vs, fs, col, mat, M=None, uv=None, keep=False, jit=None):
         """col : couleur, ou fonction (centre, normale) -> couleur ; uv : liste par face, ou None = projection cubique"""
         b = len(s.V); vs = [Vector(v) for v in vs]; vs = [M @ v for v in vs] if M else vs; s.V += vs; j = s.jit if jit is None else jit
@@ -140,9 +140,44 @@ class Part:
     def box(s, x, y, z, sx, sy, sz, col, mat, rz=0, top=1., M=None, bottom=True, rx=0, ry=0, jit=None):
         """pose sur z ; top : retrecissement du sommet (nombre ou couple)"""
         a, b = sx / 2, sy / 2; tx, ty = top if hasattr(top, '__len__') else (top, top)
+        if s.bev and bottom and min(sx, sy, sz) > 2.6 * s.bev: return s.chanfrein(T(x, y, z, rz, rx, ry) if M is None else M @ T(x, y, z, rz, rx, ry), sx, sy, sz, tx, ty, col, mat, jit)
         vs = [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0), (-a * tx, -b * ty, sz), (a * tx, -b * ty, sz), (a * tx, b * ty, sz), (-a * tx, b * ty, sz)]
         fs = [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)] + ([(3, 2, 1, 0)] if bottom else [])
         m = T(x, y, z, rz, rx, ry); return s.add(vs, fs, col, mat, M @ m if M else m, jit=jit, keep=True)
+    def chanfrein(s, m, sx, sy, sz, tx, ty, col, mat, jit=None):
+        """boite aux aretes abattues (44 triangles) : pour ce que le joueur voit de pres. s.bev = largeur du chanfrein"""
+        e = s.bev; vs = []; ix = {}
+        for i, X in enumerate((-1, 1)):
+            for j, Y in enumerate((-1, 1)):
+                for k in (0, 1):
+                    f, g = (tx, ty) if k else (1, 1); x, y, z = X * sx / 2 * f, Y * sy / 2 * g, sz * k; a, b, c = X * e, Y * e, e if k == 0 else -e
+                    for ax, q in enumerate(((x, y - b, z + c), (x - a, y, z + c), (x - a, y - b, z))): ix[i, j, k, ax] = len(vs); vs.append(q)
+        def face(ids):      # sens de rotation vers l'exterieur
+            p = [Vector(vs[i]) for i in ids]; c = sum(p, Vector()) / len(p) - Vector((0, 0, sz / 2)); return tuple(ids) if (p[1] - p[0]).cross(p[2] - p[0]).dot(c) > 0 else tuple(ids[::-1])
+        Q = ((0, 0), (1, 0), (1, 1), (0, 1)); fs = []
+        for v in (0, 1): fs += [face([ix[v, a, b, 0] for a, b in Q]), face([ix[a, v, b, 1] for a, b in Q]), face([ix[a, b, v, 2] for a, b in Q])]
+        for a in (0, 1):
+            for b in (0, 1): fs += [face([ix[a, b, 0, 0], ix[a, b, 1, 0], ix[a, b, 1, 1], ix[a, b, 0, 1]]), face([ix[a, 0, b, 0], ix[a, 1, b, 0], ix[a, 1, b, 2], ix[a, 0, b, 2]]), face([ix[0, a, b, 1], ix[1, a, b, 1], ix[1, a, b, 2], ix[0, a, b, 2]])]
+        fs += [face([ix[a, b, c, q] for q in range(3)]) for a in (0, 1) for b in (0, 1) for c in (0, 1)]
+        return s.add(vs, fs, col, mat, m, keep=True, jit=jit)
+    def dalle(s, poly, z, h, col, mat, M=None, wear=.5, g=None):
+        """dalle usee : contour irregulier, coins ebreches, arete emoussee, dessus legerement creuse. z = dessus. wear : corrosion, 0 a 1"""
+        g = g or s.rnd; P = [Vector((x, y)) for x, y in poly]; n = len(P)
+        if sum(P[i].x * P[(i + 1) % n].y - P[(i + 1) % n].x * P[i].y for i in range(n)) < 0: P = P[::-1]
+        c = sum(P, Vector((0, 0))) / n; O = []; w = wear
+        for i in range(n):
+            a, b, d = P[i - 1], P[i], P[(i + 1) % n]; l0, l1 = (a - b).length, (d - b).length
+            if g.random() < .15 + .75 * w: k = g.uniform(.05, .10 + .20 * w); O += [b.lerp(a, min(.35, k / l0 * g.uniform(.6, 1.4))), b.lerp(d, min(.35, k / l1 * g.uniform(.6, 1.4)))]      # coin ebreche
+            else: O.append(b.lerp(c, .02 * w))
+            if l1 > .55: m = b.lerp(d, g.uniform(.38, .62)); O.append(m + (c - m).normalized() * g.uniform(.0, .02 + .07 * w))
+        k = len(O); e = .012 + .022 * w; vs = [(*q, z - h) for q in O] + [(*q, z - e * g.uniform(.6, 1.5)) for q in O] + [(*(q + (c - q).normalized() * e * g.uniform(.8, 1.8)), z - g.uniform(0, .012) * w) for q in O] + [(*c, z - .010 * w)]
+        b = len(s.F); s.add(vs, [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)] + [(k + i, k + (i + 1) % k, 2 * k + (i + 1) % k, 2 * k + i) for i in range(k)] + [(2 * k + i, 2 * k + (i + 1) % k, 3 * k) for i in range(k)], col, mat, M, keep=True)
+        for i in range(k): s.C[b + k + i] = mul(s.C[b + k + i], 1.10)      # arete usee, plus claire
+        return s
+    def coussin(s, M, w, l, h, col, mat, n=8, gonfle=1.):
+        """coussin ou piece moulee aux bords ronds, pose sur z = 0, longueur selon Y"""
+        S_ = [(-.5, .80, .55), (-.44, .97, .90), (0, 1, gonfle), (.44, .97, .90), (.5, .80, .55)]
+        return s.loft([((0, t * l, h / 2), (a * w / 2 / math.cos(pi / n), 0, 0), (0, 0, b * h / 2 / math.cos(pi / n))) for t, a, b in S_], n, col, mat, M)
     def lathe(s, prof, n, col, mat, M=None, a0=0, a1=TAU, cap=True, u=None, phase=0, cols=None, flip=False):
         """profil [(r, z)] : monte par l'exterieur puis rentre ; flip pour une paroi vue de l'interieur"""
         full = abs(a1 - a0 - TAU) < 1e-6; k = n if full else n + 1; vs = []; fs = []; uv = []; cc = []; L = 0; rm = max(p[0] for p in prof); per = u if u else max(1, round(rm * (a1 - a0) * s.uv))
@@ -265,6 +300,7 @@ class Part:
                 s.add([c(q, b, r, x0), c(q, b, r, x1), c(p, a, o, x1), c(p, a, o, x0)], [(0, 1, 2, 3)], col, mat, None, [[((x0 + .5) * max(1, round(w / tile)), -l1 / tile), ((x1 + .5) * max(1, round(w / tile)), -l1 / tile), ((x1 + .5) * max(1, round(w / tile)), -l0 / tile), ((x0 + .5) * max(1, round(w / tile)), -l0 / tile)]], keep=True)
         return s
     def done(s, recalc=True):
+        if os.environ.get("TRIS"): print("TRIS", s.name, sum(len(f) - 2 for f in s.F))
         me = bpy.data.meshes.new(s.name); me.from_pydata(s.V, [], s.F); used = [m for m in dict.fromkeys(s.M) if m]
         for k in used: me.materials.append(s.sc.mats[k])
         uv = me.uv_layers.new(name="UVMap"); ca = me.color_attributes.new("Col", 'BYTE_COLOR', 'CORNER')
@@ -299,3 +335,36 @@ def cdt_terrain(p, f, pts, col, mat):
 def pivot(o, c):
     """place l'origine de l'objet en c (rotation dans Unity) sans bouger la geometrie"""
     c = Vector(c); o.data.transform(Matrix.Translation(-c)); o.location = c; return o
+
+def sol(p, autre=None):
+    """hauteur du maillage reel (et non de la formule qui l'a genere) : sans quoi les objets flottent ou s'enfoncent"""
+    from mathutils.bvhtree import BVHTree
+    t = BVHTree.FromPolygons(p.V, p.F)
+    def z(x, y):
+        h = t.ray_cast(Vector((x, y, 500)), Vector((0, 0, -1)))[0]; return h.z if h else (autre(x, y) if autre else 0.)
+    return z
+def pose(z, pts, rz=0):
+    """assise d'un objet sur un sol z(x, y) : (hauteur, matrice) du plan moyen passant par les appuis pts (monde)"""
+    import numpy as np
+    A = np.array([[x, y, 1] for x, y in pts]); a, b, c = np.linalg.lstsq(A, np.array([z(x, y) for x, y in pts]), rcond=None)[0]; x, y = A[:, 0].mean(), A[:, 1].mean(); n = Vector((-a, -b, 1)).normalized()
+    return Matrix.Translation((x, y, a * x + b * y + c)) @ Vector((0, 0, 1)).rotation_difference(n).to_matrix().to_4x4() @ Matrix.Rotation(rz, 4, 'Z')
+def ebrecher(o, prob=.3, taille=(.03, .12), seed=1, filtre=None):
+    """eclats aux coins et aretes brisees d'un objet deja construit : chaque pierre devient differente. UV et couleurs conserves"""
+    g = random.Random(seed); bm = bmesh.new(); bm.from_mesh(o.data); M = o.matrix_world
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); L = [e for e in bm.edges if e.calc_length() > .9 and len(e.link_faces) == 2 and e.calc_face_angle(0) > .8 and g.random() < prob and (not filtre or filtre(M @ e.verts[0].co))]
+    for e in L:
+        if not e.is_valid: continue
+        c = sum((f.calc_center_median() for f in e.link_faces), Vector()) / 2; _, v = bmesh.utils.edge_split(e, e.verts[0], g.uniform(.25, .75)); v.co += (c - v.co).normalized() * g.uniform(*taille) * .5
+    V = [v for v in bm.verts if len(v.link_edges) == 3 and g.random() < prob and min(e.calc_length() for e in v.link_edges) > taille[1] * 1.5 and (not filtre or filtre(M @ v.co))]
+    for v in V:
+        if v.is_valid: bmesh.ops.bevel(bm, geom=[v], offset=g.uniform(*taille), segments=1, affect='VERTICES', clamp_overlap=True)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); bm.to_mesh(o.data); bm.free(); return o
+def teinter(o, table, uv=1.):
+    """adapte un modele commun a la matiere d'une scene : table = {materiau: (sombre, clair)}, selon la clarte d'origine"""
+    me = o.data; ca = me.color_attributes["Col"].data; u = me.uv_layers.active.data
+    for p in me.polygons:
+        nm = me.materials[p.material_index].name.split('.')[0]; k = next((v for q, v in table.items() if nm.endswith(q)), None)
+        if not k: continue
+        for l in p.loop_indices:
+            c = ca[l].color_srgb; t = min(1, max(0, (.3 * c[0] + .59 * c[1] + .11 * c[2] - .30) / .55)); ca[l].color_srgb = (*lerp(k[0], k[1], t), 1); u[l].uv *= uv
+    return o

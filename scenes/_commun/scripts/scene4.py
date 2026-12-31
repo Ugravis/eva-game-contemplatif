@@ -121,7 +121,7 @@ p = Part(S, "Temple_Ruines", cq)
 def drum(p, M, r, l): p.lathe([(r, 0), (r * .97, l)], 10, IV, "Cannelures", M @ T(0, 0, r * .95, 0, pi / 2), u=5)
 drum(p, O @ T(7.6, 23.6, 0, .9), .80, 2.1); drum(p, O @ T(-10.4, 16.8, 0, 1.9), .88, 3.0); drum(p, O @ T(10.0, 6.4, 0, 1.2), .85, 3.6); drum(p, O @ T(-10.4, -4.2, 0, .1), .85, 3.0)
 for i, (x, y, s) in enumerate(((4.7, 18.6, .6), (6.4, -3.2, .42), (-6.9, 4.9, .55), (-4.6, 19.6, .5), (-6.8, 9.6, .7), (6.9, 1.6, .35), (-6.6, -9.2, .6))): p.box(x, y, -.02, s * 1.6, s * 1.1, s * .8, (IV, CR, WA)[i % 3], "Marbre", M=O, rz=i * 1.3, top=.85, rx=.09 * (i % 3 - 1))
-p.done()
+ebrecher(p.done(), .5, (.05, .16), 4)
 p = Part(S, "Temple_Medaillon", cq); p.disc(O @ T(0, 24.8, .012), 1.8, (.25, .75, .2485), "Details"); p.done(False)
 def brazier(p, pl, M, h=1.25): p.lathe([(.30, 0), (.30, .12), (.09, .25), (.08, h - .2), (.36, h), (.40, h + .1), (.32, h + .1), (0, h + .02)], 8, BR, "Metal", M, cap=False); pl.lathe([(0, h + .06), (.20, h + .22), (.0, h + .62)], 6, (1., .84, .56), "Lampe", M, cap=False)
 p = Part(S, "Temple_Mobilier", cq); pl = Part(S, "Temple_Lueurs", cq)
@@ -168,7 +168,7 @@ for k in range(3):
 # ------------------------------------------------------------------ le chemin suspendu et le choix final
 p = Part(S, "Chemin_Suspendu", cq, uv=.25); g = random.Random(3)      # avancee praticable : 2,8 m de large, 7 m au-dela du temple (16 % de la zone)
 y = 29.08
-for i in range(5): d = 1.36 + .06 * (i % 2); xs_ = -1.4 + (.9, 1.75, 1.2, 1.9, 1.0)[i]; [p.box((x0 + x1) / 2, y + d / 2, -.42, x1 - x0, d - .06, .42, mul(IV if (i + k) % 2 else CR, g.uniform(.94, 1.04)), "Marbre", M=O) for k, (x0, x1) in enumerate(((-1.4, xs_ - .03), (xs_ + .03, 1.4)))]; y += d + .02
+for i in range(5): d = 1.36 + .06 * (i % 2); xs_ = -1.4 + (.9, 1.75, 1.2, 1.9, 1.0)[i]; [p.dalle([(x0, y + .03), (x1, y + .03), (x1, y + d - .03), (x0, y + d - .03)], .002, .42, mul(IV if (i + k) % 2 else CR, g.uniform(.94, 1.04)), "Marbre", O, g.uniform(.2, .6), g) for k, (x0, x1) in enumerate(((-1.4, xs_ - .03), (xs_ + .03, 1.4)))]; y += d + .02
 p.box(0, 32.4, -1.35, 2.2, 6.4, .92, WA, "Pierre", M=O, top=(1.15, 1.04))
 for yy in (29.5, 32.4, 35.6):
     for s in (-1, 1): p.box(s * 1.55, yy, -.35, .34, .42, .95, IV, "Marbre", M=O, top=.85); p.box(s * 1.55, yy, .60, .40, .48, .08, GO, "Metal", M=O)      # bornes basses : on sent le bord
@@ -179,33 +179,37 @@ p.done()
 p = Part(S, "Promontoire_Dalles", ce, uv=.25); r2 = random.Random(9); gx = [-5.8, -3.8, -1.8, .3, 2.4, 4.25]; gy = [-9.2 + 1.87 * i for i in range(10)]; J = {(i, j): (gx[i] + r2.uniform(-.25, .25), gy[j] + r2.uniform(-.25, .25)) for i in range(6) for j in range(10)}
 for i in range(5):
     for j in range(9):
-        q = [J[i, j], J[i + 1, j], J[i + 1, j + 1], J[i, j + 1]]; c = (sum(v[0] for v in q) / 4, sum(v[1] for v in q) / 4); ed = i in (0, 4) or j in (0, 8)
+        q = [J[i, j], J[i + 1, j], J[i + 1, j + 1], J[i, j + 1]]; c = (sum(v[0] for v in q) / 4, sum(v[1] for v in q) / 4); ed = (i in (0, 4) or j in (0, 8)) and math.hypot(c[0] + 2.5, c[1] - 6.3) > 1.9      # dalles saines sous le teleporteur
         if ed and r2.random() < .28: continue
-        q = [(c[0] + (x - c[0]) * .972, c[1] + (y - c[1]) * .972) for x, y in q]; M = T(c[0], c[1], -.02 - r2.random() * .07, 0, r2.uniform(-.03, .03), r2.uniform(-.03, .03)) @ T(-c[0], -c[1], 0) if ed else None; p.slab(q, -.3, .3, mul(CR, r2.uniform(.9, 1.06)), "Marbre", M)
+        q = [(c[0] + (x - c[0]) * .972, c[1] + (y - c[1]) * .972) for x, y in q]; M = T(c[0], c[1], -.015 - r2.random() * .05, 0, r2.uniform(-.03, .03), r2.uniform(-.03, .03)) @ T(-c[0], -c[1], 0) if ed else None; p.dalle(q, .002, .3, mul(CR, r2.uniform(.9, 1.06)), "Marbre", M, r2.uniform(.6, 1.) if ed else r2.uniform(.15, .55), r2)
+def roc(x, y): h = RP["Pic_Promontoire"].ray_cast(Vector((-y, x, 50)), Vector((0, 0, -1)))[0]; return h.z if h else -.15      # plateau : le promontoire est tourne d'un quart de tour a la fin
+zs = sol(p, roc)
+def Z(x, y, e=.1): return min(zs(x + e * a, y + e * b) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)))
 p.done()      # repere local du promontoire : +X regarde le temple
 p = Part(S, "Promontoire_Ruines", ce)
-for x, y, h, c in ((-5.6, 7.4, 7.2, 1.1), (3.0, 9.0, 8.4, -1.1), (-6.0, -1.4, 2.2, .8), (-5.6, -7.6, 6.4, 1), (2.8, -9.0, 5.4, -1.0)): column(p, T(x, y, -.1), .62, h, c)      # le grand cote est degage
-drum(p, T(-5.6, 2.6, 0, 1.4), .58, 2.2); drum(p, T(-.6, -8.6, 0, .1), .58, 1.3)
-for i, (x, y, l, rz) in enumerate(((-6.1, .8, 2.0, pi / 2 + .1), (-6.0, -4.6, 3.0, pi / 2), (-.6, 8.9, 3.6, .04), (-3.2, -9.0, 2.6, .03))): p.box(x, y, -.05, l, .6, .62, (IV, CR)[i % 2], "Marbre", rz=rz, top=(.98, .92))
-for i, (y, l) in enumerate(((-6.4, 1.6), (6.5, 1.5))): p.box(4.28, y, -.06, .34, l, .26, (IV, CR)[i % 2], "Marbre", rz=.04 * (-1) ** i, top=(.9, .97))      # rebord bas : il marque la limite sans cacher la vue
-for i, (x, y, s) in enumerate(((-4.6, -7.0, .5), (-5.0, 4.9, .4), (1.4, 8.4, .36), (.9, -8.2, .3))): p.box(x, y, 0, s * 1.5, s, s * .8, (IV, WA)[i % 2], "Marbre", rz=i * 1.4, top=.84)
-m = T(-3.9, -.6, 0, pi / 2 + .1); p.box(0, 0, .38, 2.3, .55, .13, IV, "Marbre", M=m); [p.box(s * .78, 0, 0, .32, .42, .38, CR, "Marbre", M=m) for s in (-1, 1)]
-m = T(-3.9, -4.0, 0, pi / 2 - .2); p.box(0, 0, 0, 1.7, .5, .22, CR, "Marbre", M=m); p.box(0, 0, .22, 1.55, .22, .92, IV, "Marbre", M=m); p.quad(m @ T(0, -.114, .3), 1.42, .71, (.5, .75, 1, 1), "Details"); p.done()
+for x, y, h, c in ((-5.6, 7.4, 7.2, 1.1), (3.0, 9.0, 8.4, -1.1), (-6.0, -1.4, 2.2, .8), (-5.6, -7.6, 6.4, 1), (2.8, -9.0, 5.4, -1.0)): column(p, T(x, y, Z(x, y, .95) - .01), .62, h, c)      # le grand cote est degage
+drum(p, T(-5.6, 2.6, Z(-5.6, 3.2, .5), 1.4), .58, 2.2); drum(p, T(-.6, -8.6, Z(0, -8.6, .4), .1), .58, 1.3)
+for i, (x, y, l, rz) in enumerate(((-6.1, .8, 2.0, pi / 2 + .1), (-6.0, -4.6, 3.0, pi / 2), (-.6, 8.9, 3.6, .04), (-3.2, -9.0, 2.6, .03))): p.box(x, y, min(Z(x + u * l * math.cos(rz), y + u * l * math.sin(rz), .28) for u in (-.45, 0, .45)) - .01, l, .6, .62, (IV, CR)[i % 2], "Marbre", rz=rz, top=(.98, .92))
+for i, (y, l) in enumerate(((-6.4, 1.6), (6.5, 1.5))): p.box(4.28, y, min(Z(4.28, y + u * l, .16) for u in (-.45, 0, .45)) - .01, .34, l, .30, (IV, CR)[i % 2], "Marbre", rz=.04 * (-1) ** i, top=(.9, .97))      # rebord bas : il marque la limite sans cacher la vue
+for i, (x, y, s) in enumerate(((-4.6, -7.0, .5), (-5.0, 4.9, .4), (1.4, 8.4, .36), (.9, -8.2, .3))): p.box(x, y, Z(x, y, s * .6) - .01, s * 1.5, s, s * .8, (IV, WA)[i % 2], "Marbre", rz=i * 1.4, top=.84)
+m = T(-3.9, -.6, Z(-3.9, -.6, .8), pi / 2 + .1); p.box(0, 0, .38, 2.3, .55, .13, IV, "Marbre", M=m); [p.box(s * .78, 0, 0, .32, .42, .38, CR, "Marbre", M=m) for s in (-1, 1)]
+m = T(-3.9, -4.0, Z(-3.9, -4.0, .7), pi / 2 - .2); p.box(0, 0, 0, 1.7, .5, .22, CR, "Marbre", M=m); p.box(0, 0, .22, 1.55, .22, .92, IV, "Marbre", M=m); p.quad(m @ T(0, -.114, .3), 1.42, .71, (.5, .75, 1, 1), "Details"); ebrecher(p.done(), .5, (.04, .15), 7, lambda c: c.z < 1.2)
 p = Part(S, "Promontoire_Statues", ce)
 g = random.Random(8); pl = Part(S, "Promontoire_Statues_Lanternes", ce)      # ils regardent le temple, se prosternent ou s'engagent sur le chemin
-for x, y, a, k in ((3.6, 6.9, .0, 'pray'), (3.7, 5.3, -.05, 'bow'), (3.6, -7.0, .1, 'bow'), (-4.8, 1.0, -.1, 'offer'), (-5.0, -5.8, .1, 'lantern'), (-3.9, 7.4, -.1, 'walk')): crowd(p, pl, T(x, y, 0, pi / 2 + a), 1.8, g, k, 8)
+for x, y, a, k in ((3.6, 6.9, .0, 'pray'), (3.7, 5.3, -.05, 'bow'), (3.6, -7.0, .1, 'bow'), (-4.8, 1.0, -.1, 'offer'), (-5.0, -5.8, .1, 'lantern'), (-3.9, 7.4, -.1, 'walk')): crowd(p, pl, T(x, y, Z(x, y, .25), pi / 2 + a), 1.8, g, k, 8)
 pl.done()
 p.done()
-p = Part(S, "Promontoire_Mobilier", ce); pl = Part(S, "Promontoire_Lueurs", ce); brazier(p, pl, T(-4.4, 3.4, 0)); brazier(p, pl, T(1.6, -7.6, 0)); p.done(); pl.done()
+p = Part(S, "Promontoire_Mobilier", ce); pl = Part(S, "Promontoire_Lueurs", ce); brazier(p, pl, T(-4.4, 3.4, Z(-4.4, 3.4, .3))); brazier(p, pl, T(1.6, -7.6, Z(1.6, -7.6, .3))); p.done(); pl.done()
 p = Part(S, "Herbes", ce); g = random.Random(2)
 def tuft(x, y, z, s):
     for i in range(6): a = TAU * i / 6 + g.random(); c, sn = math.cos(a), math.sin(a); b = .07 * s; h = s * g.uniform(.6, 1); p.add([(x - sn * b, y + c * b, z), (x + sn * b, y - c * b, z), (x + c * .4 * h, y + sn * .4 * h, z + h), (x + c * .05, y + sn * .05, z)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], mul(GRN, g.uniform(.8, 1.25)), "Pierre")
-for x, y in ((-5.2, 5.8), (-3.0, 8.4), (-5.0, -.2), (-4.9, -2.8), (-4.3, -8.0), (2.4, -8.0), (3.9, 7.9), (4.0, -5.0), (.4, 8.2), (-6.4, 3.8)): tuft(x, y, -.02, g.uniform(.3, .55))
+for x, y in ((-5.2, 5.8), (-3.0, 8.4), (-5.0, -.2), (-4.9, -2.8), (-4.3, -8.0), (2.4, -8.0), (3.1, 7.7), (4.0, -5.0), (.4, 8.2), (-6.4, 3.8)): tuft(x, y, Z(x, y, .12) - .01, g.uniform(.3, .55))
 for x, y in ((-4.3, 19.2), (4.9, 20.4), (-5.2, 22.8), (5.0, 24.9), (5.4, 28.2), (-7.6, 27.0), (-7.2, 18.0), (7.3, 21.4), (3.6, 18.4), (-9.5, 24)): tuft(x, PY + y, PZ - .02, g.uniform(.3, .55))
 p.done()
 
 # ------------------------------------------------------------------ teleporteurs, lumieres, jeu
-o = S.from_s1(["S1_TP_Mineur_Parvis_Pierre", "S1_TP_Mineur_Parvis_Lueur", "S1_TP_Majeur_Scene2_Pierre", "S1_TP_Majeur_Scene2_Lueur"], {"S1_Pierre": "Pierre", "S1_Pierre_Gravee": "Pierre_Gravee", "S1_Metal": "Metal", "S1_Tech_Violet": "Tech_Violet"}); P1 = (-2.5, 5.6, 0); P2 = (2.5, ZY - 5.6, PZ); P3 = (-2.9, PY + 27.3, PZ); P4 = (2.9, PY + 27.3, PZ); TS = .84      # P3 : rentrer, a gauche du chemin ; P4 : rester, a droite ; le chemin reste libre entre les deux
+o = S.from_s1(["S1_TP_Mineur_Parvis_Pierre", "S1_TP_Mineur_Parvis_Lueur", "S1_TP_Majeur_Scene2_Pierre", "S1_TP_Majeur_Scene2_Lueur"], {"S1_Pierre": "Pierre", "S1_Pierre_Gravee": "Pierre_Gravee", "S1_Metal": "Metal", "S1_Tech_Violet": "Tech_Violet"}); TT = {"Pierre": ((.62, .50, .48), (.98, .90, .79)), "Pierre_Gravee": ((.66, .54, .50), (1., .93, .82)), "Metal": ((.66, .46, .22), (.95, .74, .38))}; [teinter(q, TT) for n, q in o.items() if n.endswith("Pierre")]      # marbre rose et or
+P1 = (-2.5, 5.6, 0); P2 = (2.5, ZY - 5.6, PZ); P3 = (-2.9, PY + 27.3, PZ); P4 = (2.9, PY + 27.3, PZ); TS = .84      # P3 : rentrer, a gauche du chemin ; P4 : rester, a droite ; le chemin reste libre entre les deux
 for k in ("Pierre", "Lueur"): S.place(o["S1_TP_Mineur_Parvis_" + k], "TP_Mineur_Promontoire_" + k, ct1, P1); S.place(o["S1_TP_Mineur_Parvis_" + k], "TP_Mineur_Temple_" + k, ct2, P2, pi)
 def spin(name, P, rz, build, k=1.5):
     """petit modele qui flotte au centre du portail : objet a part, pivot au centre"""
@@ -255,4 +259,4 @@ S.cam("1_Arrivee", L1(2.4, -4.9, 1.7), (0, PY + 6, PZ + 8)); S.cam("2_Centre", L
 S.cam("6_Temple_Arrivee", (2.4, ZY - 6.2, PZ + 1.7), (-.6, PY + 60, PZ + 8)); S.cam("7_Portails", (0, ZY - 5.6, PZ + 1.7), (0, ZY, PZ + 1.7)); S.cam("8_Chemin", (.1, ZY - .6, PZ + 1.7), (0, PY + 60, PZ + 5)); S.cam("9_Vide", (.4, ZY + 5.6, PZ + 1.7), (-14, ZY + 16, PZ - 8), 16); S.cam("10_Cortege", (.4, ZY - 1.6, PZ + 1.7), (0, PY - 30, PZ + 3)); S.cam("11_Temple_Ouest", (3.0, ZY - 5.0, PZ + 1.7), (-14, ZY - 3, PZ + 3))
 # fusion des objets fixes ; restent a part ce qui bouge : cercles du passage, ames, modeles flottants
 S.merge("Promontoire_Fixe", ["Promontoire", "Teleporteur_Promontoire"]); S.merge("Temple_Fixe", ["Temple", "Decor_Temple", "Teleporteur_Temple"], skip=("Flottant",)); S.merge("Lointain_Fixe", ["Pics", "Nuages", "Anneau_Et_Marches"], skip=("Anneau_Passage", "Ames"))
-S.finish(os.path.join(DIR, "temple-air_v5.blend"))
+S.finish(os.path.join(DIR, "temple-air_v6.blend"))

@@ -30,7 +30,7 @@ p = Part(S, "Dunes", cd, uv=.16); xs = grid(-560, 560, 4.4, 60); ys = [v for v i
 PT = [(x + (.0 if abs(x) > 500 else .35 * math.sin(y * 1.7)), y) for x in xs for y in ys if not any(math.hypot(x - a, y - b) < r * 1.62 for a, b, r, _ in BIG)]
 for a, b, r, _ in BIG:
     for q, n in ((0, 1), (.13, 6), (.30, 9), (.56, 14), (.72, 18), (.87, 22), (.98, 26), (1.07, 24), (1.22, 20), (1.45, 16)): PT += [(a + r * q * math.cos(TAU * (i + .5 * (n % 4 > 1)) / n), b + r * q * math.sin(TAU * (i + .5 * (n % 4 > 1)) / n)) for i in range(n)]
-sun = Vector((-.72, -.30, .45)).normalized(); cdt_terrain(p, H, PT, lambda c, n: mul(lerp((.64, .63, .67), (.50, .48, .56), ss(120, 420, math.hypot(c.x, c.y - 100))), (.90 + .16 * mn.noise(c * .05)) * crater_tint(c)), "Regolithe"); p.done(False)
+sun = Vector((-.72, -.30, .45)).normalized(); cdt_terrain(p, H, PT, lambda c, n: mul(lerp((.64, .63, .67), (.50, .48, .56), ss(120, 420, math.hypot(c.x, c.y - 100))), (.90 + .16 * mn.noise(c * .05)) * crater_tint(c)), "Regolithe"); p.done(False); dunes = p; zt = sol(dunes, H)      # zt : le terrain tel qu'il est maille
 p = Part(S, "Rochers", cd, uv=.3)
 for i in range(46):
     a, r = R.uniform(0, TAU), R.uniform(11, 95) if i < 34 else R.uniform(6.5, 11); x, y = r * math.cos(a), r * math.sin(a) + (0 if i % 3 else 90)
@@ -100,7 +100,9 @@ while y < 121.5:
     d = 1.9 + .016 * (y - 10); n = 3 if y < 50 else 2; W = 4.6; sh = g.uniform(-.35, .35); cut = [-W / 2] + [-W / 2 + W * (i + 1) / n + sh for i in range(n - 1)] + [W / 2]
     for i in range(n):
         if g.random() < (.16 if 26 < y < 100 else .05): continue
-        x0, x1 = cut[i] + .05, cut[i + 1] - .05; cx, cy = (x0 + x1) / 2 + bend(y), y + d / 2; w = (x1 - x0) / 2; z = max(H(cx + u * w, cy + v * d / 2) for u in (-1, 0, 1) for v in (-1, 0, 1)) + .07; m = T(cx, cy, z, g.uniform(-.04, .04), g.uniform(-.025, .025), g.uniform(-.03, .03)); p.box(0, 0, -.45, 2 * w, d - .10, .45, mul((.56, .54, .61), g.uniform(.86, 1.12)), "Monolithe", M=m, bottom=False)
+        x0, x1 = cut[i] + .05, cut[i + 1] - .05; cx, cy = (x0 + x1) / 2 + bend(y), y + d / 2; w = (x1 - x0) / 2; z = max(zt(cx + u * w, cy + v * d / 2) for u in (-1, 0, 1) for v in (-1, 0, 1)) + .05; m = T(cx, cy, z, g.uniform(-.04, .04), g.uniform(-.025, .025), g.uniform(-.03, .03)); c_ = mul((.56, .54, .61), g.uniform(.86, 1.12)); a_, b_ = w, (d - .10) / 2; j_ = lambda: g.uniform(-.09, .09)
+        if y < 46: p.dalle([(-a_ + j_(), -b_ + j_()), (a_ + j_(), -b_ + j_()), (a_ + j_(), b_ + j_()), (-a_ + j_(), b_ + j_())], 0, .45, c_, "Monolithe", m, g.uniform(.35, 1), g)
+        else: p.box(0, 0, -.45, 2 * w, d - .10, .45, c_, "Monolithe", M=m, bottom=False)
     y += d; k += 1
 p.done()
 # la base : habitations de la civilisation, sur la levre du grand cratere ouest
@@ -135,19 +137,22 @@ for i in range(5):
         q = [J[i, j], J[i + 1, j], J[i + 1, j + 1], J[i, j + 1]]; c = (sum(v[0] for v in q) / 4, sum(v[1] for v in q) / 4); edge = i in (0, 4) or j in (0, 8)
         if edge and r2.random() < .24: continue
         q = [(c[0] + (x - c[0]) * .975, c[1] + (y - c[1]) * .975) for x, y in q]
-        if edge: M = T(c[0], c[1], -.03 - r2.random() * .10, 0, r2.uniform(-.045, .045), r2.uniform(-.045, .045)) @ T(-c[0], -c[1], 0)
+        if edge: M = T(c[0], c[1], -.015 - r2.random() * .035, 0, r2.uniform(-.03, .03), r2.uniform(-.03, .03)) @ T(-c[0], -c[1], 0)
         else: M = None
-        p.slab(q, -.35, .35, mul((.50, .48, .54), r2.uniform(.88, 1.1)), "Monolithe", M)
-p.done()
-p = Part(S, "Esplanade_Mobilier", ce)
-M = T(3.35, 1.6, 0, -pi / 2 + .25)      # pupitre encore allume
+        p.dalle(q, .002, .35, mul((.50, .48, .54), r2.uniform(.88, 1.1)), "Monolithe", M, r2.uniform(.55, 1.) if edge else r2.uniform(.12, .5), r2)
+p.done(); pave = Part.__new__(Part); pave.V = dunes.V + p.V; pave.F = dunes.F + [tuple(i + len(dunes.V) for i in f) for f in p.F]; zs = sol(pave, H)      # sol complet : terrain et dalles
+def Z(x, y, e=.1): return min(zs(x + e * a, y + e * b) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)))
+p = Part(S, "Esplanade_Mobilier", ce); p.bev = .012
+M = T(3.35, 1.6, Z(3.35, 1.6, .4), -pi / 2 + .25)      # pupitre encore allume
 p.box(0, 0, 0, .9, .55, .12, B2, "Monolithe", M=M); p.box(0, .05, .12, .34, .24, .85, BK, "Monolithe", M=M, top=.8); D = M @ T(0, 0, 1.0, 0, math.radians(35)); p.box(0, 0, 0, .95, .62, .07, BK, "Monolithe", M=D); p.box(0, -.32, 0, .95, .03, .09, GO, "Metal", M=D); p.quad(D @ T(0, 0, .074, 0, -pi / 2) @ T(0, 0, -.27), .56, .54, (.75, .75, 1, 1), "Ecrans")
-def crate(x, y, rz, s, z=0, c=B2, rx=0): M = T(x, y, z, rz, rx); p.box(0, 0, 0, 1.0 * s, .72 * s, .62 * s, c, "Monolithe", M=M); p.box(-.3 * s, 0, -.01, .09 * s, .76 * s, .66 * s, GO, "Metal", M=M); p.box(.3 * s, 0, -.01, .09 * s, .76 * s, .66 * s, GO, "Metal", M=M)
-crate(-3.5, -5.4, .3, 1.1); crate(-3.45, -5.35, .7, .85, .68); crate(-4.5, -4.5, 1.2, 1.0, -.05); crate(-2.7, -6.7, -.5, .8, 0, B2, 0); crate(4.6, -1.2, .4, 1.0, -.12, B2, .22)
-for x, y in ((-3.9, -3.2), (-4.35, -2.85)): p.lathe([(.18, 0), (.21, .06), (.21, .85), (.12, 1.0), (.06, 1.02), (.06, 1.10)], 9, (.62, .60, .64), "Metal", T(x, y, 0)); p.ring(.215, .02, .08, 9, GO, "Metal", T(x, y, .62, 0, pi / 2))
+def crate(x, y, rz, s, z=0, c=B2, rx=0): M = T(x, y, z + (Z(-3.5, -5.4, .5) if (x, y) == (-3.45, -5.35) else Z(x, y, .45 * s)), rz, rx); p.box(0, 0, 0, 1.0 * s, .72 * s, .62 * s, c, "Monolithe", M=M); p.box(-.3 * s, 0, -.01, .09 * s, .76 * s, .66 * s, GO, "Metal", M=M); p.box(.3 * s, 0, -.01, .09 * s, .76 * s, .66 * s, GO, "Metal", M=M)
+crate(-3.5, -5.4, .3, 1.1); crate(-3.45, -5.35, .7, .85, .68); crate(-4.5, -4.5, 1.2, 1.0, 0); crate(-2.7, -6.7, -.5, .8, 0, B2, 0); crate(4.6, -1.2, .4, 1.0, .05, B2, .22)
+for x, y in ((-3.9, -3.2), (-4.35, -2.85)): p.lathe([(.18, 0), (.21, .06), (.21, .85), (.12, 1.0), (.06, 1.02), (.06, 1.10)], 9, (.62, .60, .64), "Metal", T(x, y, Z(x, y, .18))); p.ring(.215, .02, .08, 9, GO, "Metal", T(x, y, Z(x, y, .18) + .62, 0, pi / 2))
 p.done()
 # astromobile abandonnee : quatre roues-anneaux sans moyeu, deux sieges, pupitre, antenne, benne chargee ; une roue s'est detachee
-p = Part(S, "Astromobile", ce, uv=.6); pl = Part(S, "Astromobile_Lueurs", ce); M = T(-6.9, .5, H(-6.9, .5) + .06, 2.45, .02, -.085); LG = (.74, .72, .78)
+p = Part(S, "Astromobile", ce, uv=.6); pl = Part(S, "Astromobile_Lueurs", ce); p.bev = .008; M = T(-6.9, .5, zt(-6.9, .5) + .03, 2.45, -.05, .07)      # affaisse du cote de la roue perdue
+RC = .54      # hauteur du moyeu : la bande enfonce ses crampons de 2,5 cm dans la poussiere
+LG = (.74, .72, .78)
 for s in (-1, 1): p.tube([(s * .62, -1.95, .74), (s * .66, -1.5, .56), (s * .66, 1.7, .56), (s * .62, 2.0, .74)], .055, 6, GO, "Metal", M)      # longerons
 for y in (-1.9, -1.1, 0, 1.1, 1.9): p.tube([(-.64, y, .60 if abs(y) < 1.8 else .72), (.64, y, .60 if abs(y) < 1.8 else .72)], .04, 5, BR, "Metal", M)
 p.box(0, -.35, .62, 1.24, 1.75, .06, BK, "Metal", M=M); p.box(0, 1.25, .62, 1.36, 1.35, .07, LG, "Metal", M=M)
@@ -158,34 +163,35 @@ def wheel(m, r=.50, prop=True):
     for i in range(8): a = TAU * i / 8; p.box((r + .045) * math.cos(a), 0, (r + .045) * math.sin(a) - .02, .05, .33, .05, BK, "Metal", M=m)      # crampons
     if prop: p.box(0, 0, -r + .06, .24, .24, .16, BK, "Metal", M=m, top=.7)
 for sx, sy in ((-1, -1), (1, -1), (-1, 1)):
-    m = M @ T(sx * 1.02, sy * 1.38, .50, pi / 2 + (.28 if sy < 0 else 0)); wheel(m); p.tube([(sx * .64, sy * 1.38, .58), (sx * .86, sy * 1.38, .30), (sx * 1.02, sy * 1.38, .14)], .05, 6, BR, "Metal", M); p.box(sx * 1.02, sy * 1.38, 1.10, .42, .86, .04, LG, "Metal", M=M, top=(1, .8)); p.tube([(sx * .64, sy * 1.38, .62), (sx * .80, sy * 1.38, 1.0), (sx * 1.02, sy * 1.38, 1.11)], .025, 4, BR, "Metal", M)
-p.tube([(.64, 1.38, .58), (.86, 1.38, .30), (.98, 1.38, .12)], .05, 6, BR, "Metal", M); q = M @ Vector((2.0, 1.75, 0)); wheel(T(q.x, q.y, H(q.x, q.y) + .16, .4, pi / 2 - .16), prop=False)
+    w_ = M @ Vector((sx * 1.02, sy * 1.38, .50)); dz = max(zt(w_.x + a, w_.y + b) for a in (-.12, 0, .12) for b in (-.12, 0, .12)) + RC - w_.z; m = M @ T(sx * 1.02, sy * 1.38, .50 + dz, pi / 2 + (.28 if sy < 0 else 0)); wheel(m);      # chaque roue suit le sol, la suspension fait le reste
+    p.tube([(sx * .64, sy * 1.38, .58), (sx * .86, sy * 1.38, .30 + dz), (sx * 1.02, sy * 1.38, .14 + dz)], .05, 6, BR, "Metal", M); p.box(sx * 1.02, sy * 1.38, 1.13 + dz, .42, .86, .04, LG, "Metal", M=M, top=(1, .8)); p.tube([(sx * .64, sy * 1.38, .62), (sx * .80, sy * 1.38, 1.03 + dz), (sx * 1.02, sy * 1.38, 1.14 + dz)], .025, 4, BR, "Metal", M)
+p.tube([(.64, 1.38, .58), (.86, 1.38, .30), (.98, 1.38, .12)], .05, 6, BR, "Metal", M); q = M @ Vector((2.0, 1.75, 0)); wheel(T(q.x, q.y, zt(q.x, q.y) + .22, .4, pi / 2 - .16), prop=False)
 for s in (-1, 1):         # sieges
-    m = M @ T(s * .31, .02, .68); p.box(0, 0, .12, .46, .46, .09, (.42, .26, .24), "Metal", M=m); p.box(0, .24, .20, .44, .08, .62, (.42, .26, .24), "Metal", M=m, rx=-.18, top=(.86, .8)); p.box(0, 0, 0, .22, .3, .12, BK, "Metal", M=m); p.box(0, .33, .84, .24, .07, .16, (.42, .26, .24), "Metal", M=m, rx=-.18)
+    m = M @ T(s * .31, .02, .68); p.box(0, 0, .12, .46, .46, .09, (.42, .26, .24), "Metal", M=m); p.box(0, .24, .20, .44, .08, .62, (.42, .26, .24), "Metal", M=m, rx=-.18, top=(.86, .8)); p.box(0, 0, 0, .22, .3, .12, BK, "Metal", M=m); p.box(0, .325, .795, .24, .07, .16, (.42, .26, .24), "Metal", M=m, rx=-.18)
 m = M @ T(0, -.86, .68); p.box(0, 0, 0, .20, .20, .42, BK, "Metal", M=m, top=.8); D = m @ T(0, .02, .42, 0, .62); p.box(0, 0, 0, .72, .34, .05, BK, "Metal", M=D); p.box(0, -.18, 0, .72, .03, .07, GO, "Metal", M=D); p.quad(D @ T(-.14, .0, .053, 0, -pi / 2) @ T(0, 0, -.13), .34, .26, (.75, .78, 1, .97), "Ecrans"); [p.box(.12 + .10 * u, 0, .05, .06, .06, .03, GO, "Metal", M=D) for u in range(3)]
 p.tube([(.30, .0, 0), (.30, .10, .30)], .02, 5, GO, "Metal", m); p.lathe([(0, -.04), (.04, 0), (0, .04)], 6, BK, "Metal", m @ T(.30, .11, .33), cap=False)
 p.tube([(-.62, .52, .6), (-.62, .56, 1.62), (-.40, .57, 1.84), (.40, .57, 1.84), (.62, .56, 1.62), (.62, .52, .6)], .035, 6, GO, "Metal", M)      # arceau
-p.tube([(.56, .57, 1.7), (.56, .60, 2.35)], .022, 5, LG, "Metal", M); p.lathe([(.05, -.02), (.05, .0), (.26, .09), (.38, .20), (.37, .215), (.24, .115), (0, .03)], 12, LG, "Metal", M @ T(.56, .58, 2.36, .6, .75), cap=False); p.tube([(0, 0, .03), (0, 0, .28)], .012, 4, GO, "Metal", M @ T(.56, .58, 2.36, .6, .75))      # antenne
-for s in (-1, 1): p.lathe([(.05, 0), (.10, .06), (.10, .13)], 8, LG, "Metal", M @ T(s * .44, -1.98, .80, 0, pi / 2)); (pl if s < 0 else p).lathe([(.085, .132), (0, .135)], 8, (1., .82, .52) if s < 0 else BK, "Lampe" if s < 0 else "Metal", M @ T(s * .44, -1.98, .80, 0, pi / 2), cap=False)
+p.tube([(.56, .57, 1.7), (.56, .60, 2.35)], .022, 5, LG, "Metal", M); p.lathe([(.05, -.02), (.05, .0), (.26, .09), (.38, .20), (.37, .215), (.24, .115), (0, .03)], 12, LG, "Metal", M @ T(.56, .60, 2.33, .6, .75), cap=False); p.tube([(0, 0, .03), (0, 0, .28)], .012, 4, GO, "Metal", M @ T(.56, .60, 2.33, .6, .75))      # antenne
+for s in (-1, 1): p.lathe([(.05, 0), (.10, .06), (.10, .13)], 8, LG, "Metal", M @ T(s * .44, -1.92, .76, 0, pi / 2)); (pl if s < 0 else p).lathe([(.085, .132), (0, .135)], 8, (1., .82, .52) if s < 0 else BK, "Lampe" if s < 0 else "Metal", M @ T(s * .44, -1.92, .76, 0, pi / 2), cap=False)
 p.box(-.32, 1.02, .70, .52, .60, .42, B2, "Monolithe", M=M); [p.box(-.32, 1.02 + u, .695, .54, .05, .44, GO, "Metal", M=M) for u in (-.18, .18)]; p.box(-.30, 1.62, .70, .50, .42, .30, B2, "Monolithe", M=M, rz=.1); p.box(-.30, 1.62, 1.0, .44, .36, .05, GO, "Metal", M=M, rz=.1)
 for u in range(3): p.lathe([(.10, 0), (.10, .52), (.06, .60), (.03, .61), (.03, .66)], 8, (LG, GO, LG)[u], "Metal", M @ T(.18 + (u % 2) * .24, .84 + u * .22, .69))
 for u in range(3): p.rock(.32 + .12 * (u % 2), 1.62 + .12 * u, .78, .11, .11, .10, (.62, .60, .66), "Regolithe", 40 + u, M=M)
 p.done(); pl.done()
 # le camp du dernier jour : lunette, table de releves, livre ouvert, siege renverse, lanternes
-p = Part(S, "Esplanade_Camp", ce, uv=.6); M = T(-3.35, 2.2, 0, .55)
+p = Part(S, "Esplanade_Camp", ce, uv=.6); M = T(-3.35, 2.2, Z(-3.35, 2.2, .6), .55)
 p.box(0, 0, .74, 1.35, .72, .05, (.50, .37, .28), "Metal", M=M); [p.tube([(a * .58, b * .28, 0), (a * .50, b * .24, .75)], .025, 5, GO, "Metal", M) for a in (-1, 1) for b in (-1, 1)]
 p.open_book(M @ T(-.30, -.02, .79, .15), .50, .34, (.34, .18, .30), "Pierre", (.75, 0, 1, .25), "Livre"); p.book(M @ T(.22, .16, .79, .5), .22, .30, .06, (.30, .34, .50), "Pierre"); p.book(M @ T(.21, .15, .85, .1), .20, .27, .05, (.58, .42, .26), "Pierre"); p.quad(M @ T(.36, -.14, .793, -.2, -pi / 2) @ T(0, 0, -.12), .30, .24, (0, .1875, .25, .5), "Livre")
 p.lathe([(.07, .79), (.07, .81), (.02, .83), (.02, .96), (.05, .98)], 7, GO, "Metal", M @ T(.55, .18, 0))
 m = M @ T(.15, -.85, .24, .9, pi / 2 - .1); p.box(0, 0, -.02, .42, .42, .05, (.42, .26, .24), "Metal", M=m); [p.tube([(a * .17, b * .17, 0), (a * .20, b * .20, -.42)], .018, 4, GO, "Metal", m) for a in (-1, 1) for b in (-1, 1)]
-M = T(3.75, 5.9, 0); [p.tube([(.42 * math.cos(TAU * i / 3 + .4), .42 * math.sin(TAU * i / 3 + .4), 0), (.04 * math.cos(TAU * i / 3 + .4), .04 * math.sin(TAU * i / 3 + .4), 1.26)], .028, 5, BR, "Metal", M) for i in range(3)]; p.lathe([(.07, 1.22), (.07, 1.36)], 8, GO, "Metal", M); q = Vector((0, 0, 1.46)); p.tube([q - hit * .62, q - hit * .30, q - hit * .29, q + hit * .35, q + hit * .36, q + hit * .9], .05, 9, GO, "Metal", M); p.tube([q - hit * .05, q + hit * .86], .078, 9, BK, "Metal", M)
+M = T(3.75, 5.9, Z(3.75, 5.9, .42)); [p.tube([(.42 * math.cos(TAU * i / 3 + .4), .42 * math.sin(TAU * i / 3 + .4), 0), (.04 * math.cos(TAU * i / 3 + .4), .04 * math.sin(TAU * i / 3 + .4), 1.26)], .028, 5, BR, "Metal", M) for i in range(3)]; p.lathe([(.07, 1.22), (.07, 1.36)], 8, GO, "Metal", M); q = Vector((0, 0, 1.46)); p.tube([q - hit * .62, q - hit * .30, q - hit * .29, q + hit * .35, q + hit * .36, q + hit * .9], .05, 9, GO, "Metal", M); p.tube([q - hit * .05, q + hit * .86], .078, 9, BK, "Metal", M)
 for x, y, rz in ((4.35, 3.6, .4), (-4.5, -1.2, 1.1), (1.2, 7.9, .2)):      # caisses d'echantillons ouvertes
-    m = T(x, y, 0, rz); [p.box(0, s * .24, 0, .74, .04, .28, B2, "Monolithe", M=m) for s in (-1, 1)]; [p.box(s * .35, 0, 0, .04, .44, .28, B2, "Monolithe", M=m) for s in (-1, 1)]; p.box(0, 0, .004, .68, .44, .05, BK, "Monolithe", M=m); p.box(0, .30, .28, .74, .04, .46, B2, "Monolithe", M=m, rx=-.35); [p.lathe([(0, 0), (.055, .06), (.045, .24), (0, .32)], 5, (LG, (.60, .46, .78), GO)[u % 3], "Metal", m @ T(-.22 + .15 * u, .05 * (-1) ** u, .06, 0, .1 * (-1) ** u), cap=False) for u in range(4)]
+    m = T(x, y, Z(x, y, .4), rz); [p.box(0, s * .24, 0, .74, .04, .28, B2, "Monolithe", M=m) for s in (-1, 1)]; [p.box(s * .35, 0, 0, .04, .44, .28, B2, "Monolithe", M=m) for s in (-1, 1)]; p.box(0, 0, .004, .68, .44, .05, BK, "Monolithe", M=m); p.box(0, .262, .272, .74, .04, .46, B2, "Monolithe", M=m, rx=-.35); [p.lathe([(0, 0), (.055, .06), (.045, .24), (0, .32)], 5, (LG, (.60, .46, .78), GO)[u % 3], "Metal", m @ T(-.22 + .15 * u, .05 * (-1) ** u, .06, 0, .1 * (-1) ** u), cap=False) for u in range(4)]
 p.done(); pl = Part(S, "Esplanade_Lanternes_Lueur", ce); p = Part(S, "Esplanade_Lanternes", ce)
-for x, y in ((-2.9, 1.55), (4.3, -3.2), (-4.4, 6.9), (2.3, 8.3)): m = T(x, y, 0); p.lathe([(.13, 0), (.13, .05), (.10, .07)], 6, GO, "Metal", m); p.lathe([(.12, .30), (.06, .38), (0, .39)], 6, GO, "Metal", m); [p.tube([(.105 * math.cos(TAU * i / 3), .105 * math.sin(TAU * i / 3), .06), (.105 * math.cos(TAU * i / 3), .105 * math.sin(TAU * i / 3), .31)], .009, 3, GO, "Metal", m) for i in range(3)]; pl.lathe([(0, .10), (.055, .17), (0, .27)], 5, (1., .80, .50), "Lampe", m, cap=False)
+for x, y in ((-2.9, 1.55), (4.3, -3.2), (-4.4, 6.9), (2.3, 8.3)): m = T(x, y, Z(x, y, .12)); p.lathe([(.13, 0), (.13, .05), (.10, .07)], 6, GO, "Metal", m); p.lathe([(.12, .30), (.06, .38), (0, .39)], 6, GO, "Metal", m); [p.tube([(.105 * math.cos(TAU * i / 3), .105 * math.sin(TAU * i / 3), .06), (.105 * math.cos(TAU * i / 3), .105 * math.sin(TAU * i / 3), .31)], .009, 3, GO, "Metal", m) for i in range(3)]; pl.lathe([(0, .10), (.055, .17), (0, .27)], 5, (1., .80, .50), "Lampe", m, cap=False)
 p.done(); pl.done()
-p = Part(S, "Fragment_Machine", ce, uv=.2); M = T(9.6, 2.6, -1.6, .5, .32, .45); p.ring(12, 3.1, 3.6, 3, None, "Monolithe", M @ T(-12, 0, 0), -.20, .30, gap=.12, cols=[BK, B2]); p.ring(12, 3.6, 4.1, 1, GO, "Metal", M @ T(-12, 0, 0), .02, .09); p.done()
+p = Part(S, "Fragment_Machine", ce, uv=.2); M = T(9.6, 2.6, -1.6, .5, .32, .45); p.ring(12, 3.1, 3.6, 3, None, "Monolithe", M @ T(-12, 0, 0), -.20, .30, gap=.12, cols=[BK, B2]); p.ring(12, 3.6, 4.1, 1, tuple(c * .42 for c in GO[:3]), "Metal", M @ T(-12, 0, 0), .02, .09); p.done()      # or sombre : face au soleil, le ton normal brule
 p = Part(S, "Fragment_Machine_Lueur", ce); p.ring(12 - 1.60, .14, .3, 3, VIO, "Tech_Violet", M @ T(-12, 0, 0), -.19, .29); p.done()
-p = Part(S, "Cable_Rompu", ce); p.tube([(16, -9, H(16, -9) + .1), (11, -7.6, H(11, -7.6) + .2), (7.4, -5.2, .12), (5.4, -3.0, .20), (4.9, -.4, .16), (5.5, 1.2, .55)], .17, 7, BK, "Metal"); [p.tube([(5.5, 1.2, .55), (5.6 + .15 * i, 1.6, .75 - .12 * i), (5.55 + .3 * i, 1.95, .62 - .26 * i)], .035, 4, GO, "Metal") for i in range(-1, 3)]; p.done()
+p = Part(S, "Cable_Rompu", ce); p.tube([(16, -9, zt(16, -9) + .1), (11, -7.6, zt(11, -7.6) + .14), (7.4, -5.2, zs(7.4, -5.2) + .14), (6.2, -4.0, zs(6.2, -4.0) + .14), (5.4, -3.0, zs(5.4, -3.0) + .14), (5.0, -1.7, zs(5.0, -1.7) + .15), (4.9, -.4, zs(4.9, -.4) + .15), (5.5, 1.2, .55)], .17, 7, BK, "Metal"); [p.tube([(5.5, 1.2, .55), (5.6 + .15 * i, 1.6, .75 - .12 * i), (5.55 + .3 * i, 1.95, .62 - .26 * i)], .035, 4, GO, "Metal") for i in range(-1, 3)]; p.done()
 
 # refuges : coupole nervuree en panneaux, hublots, sas avance sous portique, remblai de regolithe, mat d'antenne et reserves
 p = Part(S, "Refuges", ce, uv=.35); pl = Part(S, "Refuges_Lueurs", ce); pb = Part(S, "Refuges_Remblais", ce, uv=.16)
@@ -221,9 +227,9 @@ def refuge(x, y, rz, r, k):
 for k, (x, y, rz, r) in enumerate(((-14.5, -16, 2.45, 4.0), (13, -20, -2.62, 4.6), (-17.5, 11.5, 2.1, 4.2), (1.5, -30, 3.1, 5.2))): refuge(x, y, rz, r, k)
 p.done(); pl.done(); pb.done(False)
 # silhouettes figees, tournees vers la planete
-def ash(p, x, y, h, pose, dz=0, dr=0, base=H): p.person(T(x, y, (base(x, y) if callable(base) else base) + dz, pi - math.atan2(.30, .86) + dr, .0), h, mul((.60, .57, .60), R.uniform(.90, 1.08)), "Pierre", pose)
+def ash(p, x, y, h, pose, dz=0, dr=0): p.person(T(x, y, Z(x, y, .16) + dz, pi - math.atan2(.30, .86) + dr, .0), h, mul((.60, .57, .60), R.uniform(.90, 1.08)), "Pierre", pose)
 p = Part(S, "Silhouettes_Esplanade", ce)
-for q in ((-1.7, 9.6, 1.74, 'down'), (-.95, 9.45, 1.16, 'reach', 0, .7), (1.7, 10.4, 1.80, 'shade'), (-5.6, 5.0, 1.70, 'up'), (5.7, 7.2, 1.66, 'pray'), (-7.4, 11.5, 1.76, 'down'), (4.2, 15.0, 1.75, 'shade'), (-3.8, 17.5, 1.70, 'down'), (7.8, 19.5, 1.78, 'up'), (-9.5, 24, 1.72, 'down'), (2.6, 25, 1.70, 'pray'), (-6.8, -9.5, 1.74, 'down'), (6.2, -11.8, 1.68, 'shade'), (-1.2, -14.5, 1.76, 'up')): ash(p, *q[:4], *(q[4:] or (-.04,)))
+for q in ((-1.7, 9.6, 1.74, 'down'), (-.95, 9.45, 1.16, 'reach', 0, .7), (1.7, 10.4, 1.80, 'shade'), (-5.6, 5.0, 1.70, 'up'), (5.7, 7.2, 1.66, 'pray'), (-7.4, 11.5, 1.76, 'down'), (4.2, 15.0, 1.75, 'shade'), (-3.8, 17.5, 1.70, 'down'), (7.8, 19.5, 1.78, 'up'), (-9.5, 24, 1.72, 'down'), (2.6, 25, 1.70, 'pray'), (-6.8, -9.5, 1.74, 'down'), (6.2, -11.8, 1.68, 'shade'), (-1.2, -14.5, 1.76, 'up')): ash(p, *q[:4], *(q[4:] or (-.015,)))
 p.done()
 
 # ------------------------------------------------------------------ Z2 : salle de controle, rotonde eventree au pied de la machine
@@ -264,22 +270,22 @@ for k, i in enumerate((3, 2, 11, 10)):     # la chute, en quatre tableaux
 p.done()
 # sol : ile centrale fissuree, dalles exterieures affaissees, faille
 p = Part(S, "Salle_Sol", cp, uv=.25); IS = [(-5.2, -8.7), (-2.0, -9.3), (1.6, -8.9), (5.0, -8.8), (4.7, -5.6), (5.3, -3.0), (4.6, -.8), (5.1, 1.8), (4.5, 4.4), (5.2, 6.6), (4.4, 8.6), (1.4, 8.2), (-1.0, 9.0), (-3.6, 8.3), (-5.2, 8.8), (-4.8, 5.4), (-5.4, 2.6), (-4.7, .4), (-5.3, -2.6), (-4.8, -5.8)]
-p.slab(IS, -1.3, 1.3, (.52, .50, .56), "Monolithe", O); n = 22
+p.dalle(IS, .004, 1.3, (.52, .50, .56), "Monolithe", O, .45, random.Random(8)); n = 22
 for i in range(n):
     a0, a1 = TAU * i / n + .015, TAU * (i + 1) / n - .015; a = (a0 + a1) / 2; ri = max(9.9, 0) + r2.uniform(-.2, .9); rm = ri + r2.uniform(1.8, 2.6)
     if abs(math.cos(a)) > .80: ri -= 2.6; rm -= 1.6
     for r0, r1, k in ((ri, rm - .06, 1), (rm, 13.55, .35)):
         if k == 1 and r2.random() < .25: continue
-        q = [(r0 * math.cos(a0), r0 * math.sin(a0)), (r1 * math.cos(a0), r1 * math.sin(a0)), (r1 * math.cos(a1), r1 * math.sin(a1)), (r0 * math.cos(a1), r0 * math.sin(a1))]; c = (sum(v[0] for v in q) / 4, sum(v[1] for v in q) / 4); m = O @ T(c[0], c[1], -k * r2.uniform(.0, .5) - .02, 0, k * r2.uniform(-.12, .12), k * r2.uniform(-.12, .12)) @ T(-c[0], -c[1], 0); p.slab(q, -.7, .7, mul((.44, .42, .48), r2.uniform(.85, 1.1)), "Monolithe", m)
+        q = [(r0 * math.cos(a0), r0 * math.sin(a0)), (r1 * math.cos(a0), r1 * math.sin(a0)), (r1 * math.cos(a1), r1 * math.sin(a1)), (r0 * math.cos(a1), r0 * math.sin(a1))]; c = (sum(v[0] for v in q) / 4, sum(v[1] for v in q) / 4); m = O @ T(c[0], c[1], -k * r2.uniform(.0, .5) - .02, 0, k * r2.uniform(-.12, .12), k * r2.uniform(-.12, .12)) @ T(-c[0], -c[1], 0); p.slab(q, -.7, .7, mul((.44, .42, .48), r2.uniform(.85, 1.1)), "Monolithe", m); zb = (m.translation if False else m @ Vector((c[0], c[1], 0))).z - PZ - .66; p.box(c[0], c[1], -5.2, .95, .95, zb + 5.2, B2, "Monolithe", M=O, rz=a, top=.72, bottom=False)      # pile : aucune dalle ne tient en l'air
 p.add([(15.6 * math.cos(TAU * i / 20), 15.6 * math.sin(TAU * i / 20), -5.2) for i in range(20)], [tuple(range(20))], (.16, .12, .24), "Monolithe", O, keep=True); p.done()
 p = Part(S, "Faille_Lueur", cp); p.add([(9.2 * math.cos(TAU * i / 26) * (1 + .1 * (i % 3)) * .82, 11.0 * math.sin(TAU * i / 26) * (1 - .06 * (i % 2)), -5.0) for i in range(26)] + [(7.6 * math.cos(TAU * i / 26) * (1 + .08 * (i % 2)) * .82, 10.0 * math.sin(TAU * i / 26), -5.0) for i in range(26)], [(26 + i, i, (i + 1) % 26, 26 + (i + 1) % 26) for i in range(26)], (.42, .18, .85), "Tech_Violet", O, keep=True); p.done(False)
 p = Part(S, "Salle_Medaillon", cq); p.disc(O @ T(0, 0, .012), 3.5, (.25, .75, .2485), "Details"); p.done(False)
 
-p = Part(S, "Salle_Consoles", cq); m0 = O @ T(1.9, 5.7, 0)
+p = Part(S, "Salle_Consoles", cq); p.bev = .010; m0 = O @ T(1.9, 5.7, 0)
 for k in (-1, 0, 1):
     m = m0 @ T(1.35 * math.sin(k * .62), 1.35 * (math.cos(k * .62) - 1), 0, -k * .62); p.box(0, .1, 0, .98, .55, .82, BK, "Monolithe", M=m, top=(1, .8)); D = m @ T(0, -.02, .82, 0, .30); p.box(0, 0, 0, 1.0, .74, .06, B2, "Monolithe", M=D); p.box(0, -.38, 0, 1.0, .03, .08, GO, "Metal", M=D)
     for u in range(4): p.box(-.33 + .22 * u, -.18, .06, .10, .07, .035, GO if (u + k) % 3 else (.60, .58, .66), "Metal", M=D)
-    e = m @ T(0, .34, .98, 0, -.14); p.box(0, .04, 0, .92, .07, .84, BK, "Monolithe", M=e); u, v = ((.5, .75), (.75, .75), (.5, .5))[k + 1]; p.quad(e @ T(0, -.002, .04), .78, .76, (u, v, u + .25, v + .25), "Ecrans")
+    p.box(0, .33, .60, .34, .09, .50, B2, "Monolithe", M=m); e = m @ T(0, .34, .98, 0, -.14); p.box(0, .04, 0, .92, .07, .84, BK, "Monolithe", M=e); u, v = ((.5, .75), (.75, .75), (.5, .5))[k + 1]; p.quad(e @ T(0, -.002, .04), .78, .76, (u, v, u + .25, v + .25), "Ecrans")
 p.done()
 # grand planetaire : leur systeme a deux soleils ; chaque orbite est un objet a part, pivot au centre, a faire tourner dans Unity (axe Z local)
 OC = O @ Vector((-8.0, -6.1, 0)); m = T(OC.x, OC.y, OC.z); HZ_ = 3.55; ctr = Vector((OC.x, OC.y, OC.z + HZ_)); TL = Matrix.Rotation(math.radians(27), 4, Vector((-.6, .8, 0))); TC = Matrix.Translation(ctr) @ TL      # plateau incline vers le joueur
@@ -303,7 +309,7 @@ def b5(p, M):                                                                   
 for k, (R0, ti, az0, bd_) in enumerate(((1.15, .10, .6, b1), (1.70, -.07, 2.5, b2), (2.45, .05, .15, b3), (3.05, -.16, 4.4, b4), (3.75, .04, 1.55, b5))): orbit(k + 1, R0, ti, az0, bd_)
 
 # traces des derniers travaux : sieges renverses, tablettes, livres, casier de cristaux
-p = Part(S, "Salle_Desordre", cq, uv=.6)
+p = Part(S, "Salle_Desordre", cq, uv=.6); p.bev = .010
 def chair(m, ok): m = m if ok else m @ T(0, .2, .26, 0, pi / 2 - .06); p.box(0, 0, .42, .46, .44, .06, (.42, .26, .24), "Metal", M=m); p.box(0, .21, .48, .44, .05, .52, (.42, .26, .24), "Metal", M=m, top=.86); p.lathe([(.05, .08), (.05, .42)], 6, GO, "Metal", m, cap=False); p.box(0, 0, 0, .42, .42, .08, BK, "Monolithe", M=m, top=.5)
 chair(O @ T(.35, 5.0, 0, 2.2), False); chair(O @ T(3.7, 5.2, 0, .5), True); chair(O @ T(-3.6, 2.2, 0, 1.1), False)
 for i, (x, y) in enumerate(((.6, 4.1), (3.2, 3.6), (-2.9, 1.6), (-3.9, -.6), (3.6, -1.5), (1.2, 7.4), (-3.4, -4.0))): p.box(x, y, .002, .30, .22, .03, B2, "Monolithe", M=O, rz=i * 1.7); p.box(x, y, .032, .25, .17, .006, ((.50, .36, .74), (.40, .38, .46))[i % 2], "Metal", M=O, rz=i * 1.7)
@@ -335,6 +341,7 @@ p.done()
 # ------------------------------------------------------------------ teleporteurs, lumieres, jeu
 o = S.from_s1(["S1_TP_Mineur_Parvis_Pierre", "S1_TP_Mineur_Parvis_Lueur", "S1_TP_Majeur_Scene2_Pierre", "S1_TP_Majeur_Scene2_Lueur"], {"S1_Pierre": "Pierre", "S1_Pierre_Gravee": "Pierre_Gravee", "S1_Metal": "Metal", "S1_Tech_Violet": "Tech_Violet"})
 P1 = (-2.5, 5.6, 0); P2 = (PX + 2.5, PY - 5.6, PZ); P3 = (PX - 2.4, PY + 4.9, PZ)
+TT = {"Pierre": ((.20, .19, .25), (.52, .50, .60)), "Pierre_Gravee": ((.24, .22, .30), (.60, .57, .68)), "Metal": ((.52, .36, .16), (.90, .68, .34))}; [teinter(q, TT) for n, q in o.items() if n.endswith("Pierre")]      # pierre sombre et or, comme la machine
 for k in ("Pierre", "Lueur"): S.place(o["S1_TP_Mineur_Parvis_" + k], "TP_Mineur_Esplanade_" + k, ct1, P1); S.place(o["S1_TP_Mineur_Parvis_" + k], "TP_Mineur_Salle_" + k, ct2, P2, pi); S.place(o["S1_TP_Majeur_Scene2_" + k], "TP_Majeur_Scene4_" + k, ct2, P3)
 p = Part(S, "Dalle_Arrivee", ce); p.lathe([(1.0, 0), (1.0, .03), (.86, .04), (0, .04)], 20, (.60, .57, .62), "Pierre", T(2.3, -4.9, 0), cap=False); p.ring(.78, .05, .012, 28, GO, "Metal", T(2.3, -4.9, .041, 0, pi / 2)); p.done()
 S.world(os.path.join(DIR, "360", "S3_ciel_360_v2.jpg"), (.34, .31, .52), .62); S.light("Soleil_TempsReel", C0, 'SUN', (-60, 40, 80), 4.2, (1, .95, .90), .006, to=tuple(Vector((-60, 40, 80)) - sun))
@@ -349,4 +356,4 @@ S.cam("6_Salle_Arrivee", (PX + 2.3, PY - 6.0, PZ + 1.7), (PX - .4, PY + 14, PZ +
 S.merge("Esplanade_Fixe", ["Esplanade", "Teleporteur_Esplanade"], zone=1); S.merge("Salle_Fixe", ["Decor_Salle", "Teleporteurs_Salle"], skip=("Planetaire_Orbite", "Planetaire_Soleils"), zone=2); S.merge("Palais_Fixe", ["Palais"])
 for o in S.cols["S3_Decor_Salle"].objects: o["zone"] = 2
 S.merge("Lune_Secteur", ["Terrain", "Machine_Anneau", "Obelisques"], skip=("Machine_Rai",), key=lambda q: "_Nord" if q.y > 60 else "_Sud")
-S.finish(os.path.join(DIR, "lune_v3.blend"))
+S.finish(os.path.join(DIR, "lune_v4.blend"))
