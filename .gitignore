@@ -8,3 +8,17 @@ VR_game_temp/UserSettings/
 VR_game_temp/Temp/
 *.blend[0-9]*
 !archive/temple-air-colonnes-lances-scene_4/colonnes-lances.blend1
+
+# Projet Unity
+/unity/*/[Ll]ibrary/
+/unity/*/[Tt]emp/
+/unity/*/[Oo]bj/
+/unity/*/[Ll]ogs/
+/unity/*/[Uu]ser[Ss]ettings/
+/unity/*/[Bb]uilds/
+/unity/*/*.csproj
+/unity/*/*.slnx
+/unity/*/*.sln
+/unity/*/.utmp/
+__pycache__/
+*.pyc
