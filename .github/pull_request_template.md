@@ -22,4 +22,4 @@
 - [ ] 2 lumières temps réel au maximum
 - [ ] Testé dans Unity, console sans erreur
 - [ ] Fichiers `.meta` commités avec leurs assets
-- [ ] `DEMANDES.md` à jour
+- [ ] `docs/` à jour (`SCENES_3D.md`, `narration/`)

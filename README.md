@@ -16,6 +16,8 @@ Projet Unity : `unity/jeu-contemplatif-eva` (Unity 6000.3.23f1).
 - `scenes/` : sources Blender, scripts et captures
 - `unity/` : projet Unity
 - `archive/` : fichiers d'avant la reprise
-- `DEMANDES.md` : suivi des demandes
+- `docs/SCENES_3D.md` : demandes et décisions sur les scènes 3D et Unity
+- `docs/LORE.md` : l'histoire du jeu, en bref
+- `docs/narration/` : histoire, sons, musique et interactions (`global.md`, puis un fichier par scène)
 
 Conventions : [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,7 +1,8 @@
-# Demandes et décisions
+# Scènes 3D : demandes et décisions
 
-Synthèse des demandes d'Ulysse, à appliquer aussi aux prochaines scènes. À mettre à jour à chaque nouvelle demande.
-En cas de contradiction avec `CLAUDE.md`, la demande la plus récente (ici) l'emporte.
+Synthèse des demandes d'Ulysse sur les scènes 3D et leur passage dans Unity, à appliquer aussi aux prochaines scènes.
+Histoire, dialogues, sons, musique, interactions et cinématiques : voir [narration/global.md](narration/global.md). À mettre à jour à chaque nouvelle demande.
+En cas de contradiction avec `../CLAUDE.md`, la demande la plus récente (ici) l'emporte.
 
 ## Règles pour toutes les scènes
 
@@ -40,6 +41,8 @@ En cas de contradiction avec `CLAUDE.md`, la demande la plus récente (ici) l'em
 - **Performances en priorité** (demandé le 31/12/2026) : 50 000 triangles au maximum par scène. 70 000 est la limite du casque, pas un objectif : viser bien moins, draw calls compris.
 - Fusionner les objets fixes d'un même secteur. Garder à part seulement ce qui bouge ou se répète.
 - Personnages et décors lointains en version simplifiée.
+- Demandé (31/12/2026) : tous les personnages en 3D seront remplacés par de la **2D animée**, comme dans la scène 2, au fur et à mesure. Concerne les silhouettes des scènes 3 et 4. Les statues restent en 3D.
+- Les personnages ne réagissent jamais au joueur.
 - Aucune surface sans épaisseur visible : contrôler les ouvertures depuis l'intérieur et l'extérieur.
 - Aucun z-glitch (faces superposées) : passer `controle.py` sur chaque scène.
 - Rien ne doit sembler flotter ou reposer sur le vide, sauf si c'est voulu.
@@ -117,7 +120,7 @@ En cas de contradiction avec `CLAUDE.md`, la demande la plus récente (ici) l'em
 - Demandé : **deux portails finaux** au choix, rentrer chez soi ou rester avec eux. Ils sont **de chaque côté du chemin**, juste avant lui : rentrer à gauche, rester à droite. Le chemin reste libre. Pas d'image dedans : un petit modèle 3D léger y flotte, **sans anneau secondaire autour**. Pour rentrer, la capsule réparée. Pour rester, un quartier de la cité sur son rocher, avec les mêmes immeubles à gradins et les mêmes façades que la scène 2 (pas de flèches : éviter le château de conte). Choix fait par la dalle où se place le joueur, sans bouton.
 - Les deux fins sont à écrire et à valider avant toute modélisation. Propositions :
   - **Rentrer, « Le témoin »** : le joueur se réveille dans la capsule, intacte, à son époque. Le hublot donne sur sa ville, de nuit, sous la lune. Un livre de la cité est posé sur le siège voisin. Dehors, un chantier : on dresse un premier anneau de métal. Écran noir au moment où il s'allume.
-  - **Rester, « Le dernier socle »** : le joueur traverse la lumière et arrive dans la cité, à l'aube, intacte et habitée. Les silhouettes ont retrouvé leurs couleurs et se tournent vers lui. Au centre de la place, un socle vide. Quand il y monte, la vue recule : il est devenu une statue du cortège, et une nouvelle capsule tombe dans le ciel.
+  - **Rester, « Le dernier socle »** : le joueur traverse la lumière et arrive dans la cité, à l'aube, intacte et habitée. Les habitants ont retrouvé leurs couleurs et passent sans le voir. Au centre de la place, un socle vide. Quand il y monte, la vue recule : il est devenu une statue du cortège, et une nouvelle capsule tombe dans le ciel.
 
 ## Repères techniques
 
@@ -165,4 +168,4 @@ Projet : `unity/jeu-contemplatif-eva` (Unity 6000.3.23f1, URP). Tout ce qui est 
 - Téléporteur : shader `EVA/Teleporteur`, un effet pour la veille, la charge et l'arrivée. La pierre de la dalle change selon la scène, le violet reste commun.
 - Habitants : images plates animées, tournées vers le joueur. Planches refaites par `scenes/_commun/scripts/passants.py`, à copier ensuite dans `Assets/EVA/Textures`. `Foulee` dans `Habitants.cs` doit suivre la longueur du pas des planches.
 - Précalcul des lumières : si Unity est en arrière-plan, la file peut s'arrêter entre deux scènes. Revenir sur la fenêtre de Unity pour la relancer.
-- Restent à décider : les deux fins, les textes et les sons.
+- Restent à décider : les deux fins. Les textes et les sons sont traités dans [narration/global.md](narration/global.md).
