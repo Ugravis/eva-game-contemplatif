@@ -1,11 +1,15 @@
 ### Infos principales
 - Jeu contemplatif avec quelques interactions. Le joueur traverse 4 scènes afin de découvrir l'univers / l'histoire. 
-- Projet pour un casque type Meta Quest 2 en stand-alone (limité à maximum 70000 facettes à l'écran, mais toujours viser le moins possible). 
+- Projet pour un casque type Meta Quest 2 en stand-alone (limité à grand maximum 70000 facettes à l'écran). 
 - Viser minimum 50 à 100 images par seconde. 
 - Maximum 2 lumières temps réel et seulement lorsque c’est nécessaire. Maximiser les lumières précalculées. Utiliser les réflexions probes et light probes. 
 - Optimisation des performances first. 
 - Zone physique de déplacement : 15m*8m (EVA games). 
 - Necessité d'une DA claire. 
+- Tons violets pour la technologie. 
+- Pas de références à des choses existentes. 
+- Style low poly stylisé mais convaincant. 
+- Il peut y avoir plusieurs points de navigation dans une scène (exemple : avec un téléporteur, passer d'un grand endroit à un autre). 
 
 ### Complémentaire
 - Salle VR = nécessité de calibrer. 
@@ -16,6 +20,6 @@ Synospsis : un aventurier de notre époque, nauffragé d'une capsule à voyager 
 
 ### Les 4 scènes
 - Temple terre : un ancien temple, au début de la civilisation (témoin d'une civilisation puissante en devenir). 
-- Amaurot : ville développée et moderne. 
-- Mare la mentorum : apogée technologique mais aussi dépassement technologique -> la civilisation chute à ce moment. 
+- La cité : ville développée et moderne. 
+- La lune : apogée technologique mais aussi dépassement technologique -> la civilisation chute à ce moment. 
 - Temple air : "après la mort". 
