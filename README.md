@@ -1,0 +1,21 @@
+# Jeu contemplatif VR (EVA)
+
+Jeu contemplatif en 4 scènes (temple terre, la cité, la lune, temple air) pour casque autonome type Meta Quest 2, sur une zone de 15 m × 8 m.
+
+## Installation
+
+```sh
+git lfs install
+git clone https://github.com/Ugravis/eva-game-contemplatif.git
+```
+
+Projet Unity : `unity/jeu-contemplatif-eva` (Unity 6000.3.23f1).
+
+## Arborescence
+
+- `scenes/` : sources Blender, scripts et captures
+- `unity/` : projet Unity
+- `archive/` : fichiers d'avant la reprise
+- `DEMANDES.md` : suivi des demandes
+
+Conventions : [CONTRIBUTING.md](CONTRIBUTING.md).
