@@ -1,0 +1,2087 @@
+{
+ "prefixe": "S4",
+ "reperes": [
+  {
+   "nom": "S4_Arrivee_Scene3",
+   "pos": [
+    4.9,
+    0.0,
+    2.4
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_Arrivee_Temple",
+   "pos": [
+    2.5,
+    -23.0,
+    136.89999
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "S4_Declencheur_Fin_Rentrer",
+   "pos": [
+    -2.9,
+    -23.0,
+    141.3
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_Declencheur_Fin_Rester",
+   "pos": [
+    2.9,
+    -23.0,
+    141.3
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_Declencheur_TP_Promontoire",
+   "pos": [
+    -5.6,
+    0.0,
+    -2.5
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_01",
+   "pos": [
+    6.0,
+    0.4,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_02",
+   "pos": [
+    6.0,
+    2.2,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_03",
+   "pos": [
+    2.0,
+    0.4,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_04",
+   "pos": [
+    2.0,
+    2.2,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_05",
+   "pos": [
+    -2.0,
+    0.4,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_06",
+   "pos": [
+    -2.0,
+    2.2,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_07",
+   "pos": [
+    -6.0,
+    0.4,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_08",
+   "pos": [
+    -6.0,
+    2.2,
+    -3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_09",
+   "pos": [
+    6.0,
+    0.4,
+    -0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_10",
+   "pos": [
+    6.0,
+    2.2,
+    -0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_11",
+   "pos": [
+    2.0,
+    0.4,
+    -0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_12",
+   "pos": [
+    2.0,
+    2.2,
+    -0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_13",
+   "pos": [
+    -2.0,
+    0.4,
+    0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_14",
+   "pos": [
+    -2.0,
+    2.2,
+    0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_15",
+   "pos": [
+    -6.0,
+    0.4,
+    0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_16",
+   "pos": [
+    -6.0,
+    2.2,
+    0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_17",
+   "pos": [
+    6.0,
+    0.4,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_18",
+   "pos": [
+    6.0,
+    2.2,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_19",
+   "pos": [
+    2.0,
+    0.4,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_20",
+   "pos": [
+    2.0,
+    2.2,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_21",
+   "pos": [
+    -2.0,
+    0.4,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_22",
+   "pos": [
+    -2.0,
+    2.2,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_23",
+   "pos": [
+    -6.0,
+    0.4,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z1_24",
+   "pos": [
+    -6.0,
+    2.2,
+    3.3
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_01",
+   "pos": [
+    -3.3,
+    -22.6,
+    136.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_02",
+   "pos": [
+    -3.3,
+    -20.8,
+    136.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_03",
+   "pos": [
+    -3.3,
+    -22.6,
+    140.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_04",
+   "pos": [
+    -3.3,
+    -20.8,
+    140.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_05",
+   "pos": [
+    -3.3,
+    -22.6,
+    144.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_06",
+   "pos": [
+    -3.3,
+    -20.8,
+    144.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_07",
+   "pos": [
+    -3.3,
+    -22.6,
+    148.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_08",
+   "pos": [
+    -3.3,
+    -20.8,
+    148.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_09",
+   "pos": [
+    0.0,
+    -22.6,
+    136.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_10",
+   "pos": [
+    0.0,
+    -20.8,
+    136.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_11",
+   "pos": [
+    0.0,
+    -22.6,
+    140.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_12",
+   "pos": [
+    0.0,
+    -20.8,
+    140.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_13",
+   "pos": [
+    0.0,
+    -22.6,
+    144.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_14",
+   "pos": [
+    0.0,
+    -20.8,
+    144.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_15",
+   "pos": [
+    0.0,
+    -22.6,
+    148.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_16",
+   "pos": [
+    0.0,
+    -20.8,
+    148.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_17",
+   "pos": [
+    3.3,
+    -22.6,
+    136.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_18",
+   "pos": [
+    3.3,
+    -20.8,
+    136.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_19",
+   "pos": [
+    3.3,
+    -22.6,
+    140.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_20",
+   "pos": [
+    3.3,
+    -20.8,
+    140.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_21",
+   "pos": [
+    3.3,
+    -22.6,
+    144.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_22",
+   "pos": [
+    3.3,
+    -20.8,
+    144.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_23",
+   "pos": [
+    3.3,
+    -22.6,
+    148.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_LP_Z2_24",
+   "pos": [
+    3.3,
+    -20.8,
+    148.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "S4_Origine_Salle_Reelle_Z1",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_Origine_Salle_Reelle_Z2",
+   "pos": [
+    0.0,
+    -23.0,
+    142.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "S4_SondeReflexion_Z1",
+   "pos": [
+    0.0,
+    1.7,
+    0.0
+   ],
+   "avant": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "S4_SondeReflexion_Z2",
+   "pos": [
+    0.0,
+    -21.3,
+    142.5
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "nom": "S4_Cam_10_Cortege",
+   "pos": [
+    0.4,
+    -21.3,
+    140.89999
+   ],
+   "avant": [
+    -0.00703,
+    0.02284,
+    -0.99971
+   ],
+   "haut": [
+    0.00016,
+    0.99974,
+    0.02284
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_11_Temple_Ouest",
+   "pos": [
+    3.0,
+    -21.3,
+    137.5
+   ],
+   "avant": [
+    -0.9903,
+    0.07573,
+    0.11651
+   ],
+   "haut": [
+    0.07521,
+    0.99713,
+    -0.00885
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_12_Bord",
+   "pos": [
+    -0.6,
+    1.7,
+    3.4
+   ],
+   "avant": [
+    0.00514,
+    -0.1943,
+    0.98093
+   ],
+   "haut": [
+    0.00102,
+    0.98094,
+    0.1943
+   ],
+   "fov": 67.38013775368452,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_1_Arrivee",
+   "pos": [
+    4.9,
+    1.7,
+    2.4
+   ],
+   "avant": [
+    -0.04122,
+    -0.14048,
+    0.98923
+   ],
+   "haut": [
+    -0.00585,
+    0.99008,
+    0.14035
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_2_Centre",
+   "pos": [
+    -0.0,
+    1.7,
+    -0.4
+   ],
+   "avant": [
+    0.0,
+    -0.09407,
+    0.99557
+   ],
+   "haut": [
+    0.0,
+    0.99557,
+    0.09407
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_3_Fond",
+   "pos": [
+    -1.0,
+    1.7,
+    -3.4
+   ],
+   "avant": [
+    0.00726,
+    -0.06319,
+    0.99798
+   ],
+   "haut": [
+    0.00046,
+    0.998,
+    0.06319
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_4_Nord",
+   "pos": [
+    3.0,
+    1.7,
+    -1.5
+   ],
+   "avant": [
+    -0.99983,
+    0.01304,
+    -0.01304
+   ],
+   "haut": [
+    0.01304,
+    0.99991,
+    0.00017
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_5_Sud",
+   "pos": [
+    -5.4,
+    1.7,
+    1.6
+   ],
+   "avant": [
+    0.96168,
+    -0.00449,
+    -0.27412
+   ],
+   "haut": [
+    0.00432,
+    0.99999,
+    -0.00123
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_6_Temple_Arrivee",
+   "pos": [
+    2.4,
+    -21.3,
+    136.3
+   ],
+   "avant": [
+    -0.07825,
+    0.16432,
+    0.9833
+   ],
+   "haut": [
+    0.01303,
+    0.98641,
+    -0.1638
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_7_Portails",
+   "pos": [
+    0.0,
+    -21.3,
+    136.89999
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "haut": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_8_Chemin",
+   "pos": [
+    0.1,
+    -21.3,
+    141.89999
+   ],
+   "avant": [
+    -0.0031,
+    0.10226,
+    0.99475
+   ],
+   "haut": [
+    0.00032,
+    0.99476,
+    -0.10226
+   ],
+   "fov": 81.20258976999283,
+   "loin": 4000.0
+  },
+  {
+   "nom": "S4_Cam_9_Vide",
+   "pos": [
+    0.4,
+    -21.3,
+    148.10001
+   ],
+   "avant": [
+    -0.7115,
+    -0.47928,
+    0.51386
+   ],
+   "haut": [
+    -0.38854,
+    0.87766,
+    0.28061
+   ],
+   "fov": 73.73979524582148,
+   "loin": 4000.0
+  }
+ ],
+ "lumieres": [
+  {
+   "nom": "S4_Anneau_Precalcule",
+   "type": "POINT",
+   "pos": [
+    0.0,
+    10.0,
+    192.0
+   ],
+   "avant": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "haut": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "couleur": [
+    1.0,
+    0.7799999713897705,
+    0.4399999976158142
+   ],
+   "energie": 30000.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    0,
+    0
+   ]
+  },
+  {
+   "nom": "S4_Rebond_Nuages_Precalcule",
+   "type": "AREA",
+   "pos": [
+    16.0,
+    9.0,
+    -0.0
+   ],
+   "avant": [
+    -0.89443,
+    -0.44721,
+    0.0
+   ],
+   "haut": [
+    -0.44721,
+    0.89443,
+    0.0
+   ],
+   "couleur": [
+    1.0,
+    0.7799999713897705,
+    0.6200000047683716
+   ],
+   "energie": 800.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    12.0,
+    12.0
+   ]
+  },
+  {
+   "nom": "S4_Rebond_Temple_Precalcule",
+   "type": "AREA",
+   "pos": [
+    4.0,
+    -11.0,
+    116.0
+   ],
+   "avant": [
+    -0.14213,
+    -0.35533,
+    0.92387
+   ],
+   "haut": [
+    -0.05403,
+    0.93474,
+    0.3512
+   ],
+   "couleur": [
+    1.0,
+    0.7799999713897705,
+    0.6200000047683716
+   ],
+   "energie": 2200.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    14.0,
+    14.0
+   ]
+  },
+  {
+   "nom": "S4_Soleil_TempsReel",
+   "type": "SUN",
+   "pos": [
+    -60.0,
+    70.0,
+    60.0
+   ],
+   "avant": [
+    0.67407,
+    -0.50012,
+    -0.54361
+   ],
+   "haut": [
+    0.3893,
+    0.86596,
+    -0.31395
+   ],
+   "couleur": [
+    1.0,
+    0.800000011920929,
+    0.5
+   ],
+   "energie": 4.300000190734863,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    0,
+    0
+   ]
+  },
+  {
+   "nom": "S4_TP_Promontoire_Precalcule",
+   "type": "POINT",
+   "pos": [
+    -5.3,
+    0.7,
+    -2.5
+   ],
+   "avant": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "haut": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "couleur": [
+    0.3199999928474426,
+    0.10999999940395355,
+    1.0
+   ],
+   "energie": 12.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    0,
+    0
+   ]
+  },
+  {
+   "nom": "S4_TP_Rentrer_Precalcule",
+   "type": "POINT",
+   "pos": [
+    -2.75,
+    -21.4,
+    140.8
+   ],
+   "avant": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "haut": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "couleur": [
+    0.44999998807907104,
+    0.5,
+    1.0
+   ],
+   "energie": 30.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    0,
+    0
+   ]
+  },
+  {
+   "nom": "S4_TP_Rester_Precalcule",
+   "type": "POINT",
+   "pos": [
+    2.75,
+    -21.4,
+    140.8
+   ],
+   "avant": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "haut": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "couleur": [
+    1.0,
+    0.699999988079071,
+    0.30000001192092896
+   ],
+   "energie": 30.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    0,
+    0
+   ]
+  },
+  {
+   "nom": "S4_TP_Temple_Precalcule",
+   "type": "POINT",
+   "pos": [
+    2.5,
+    -22.3,
+    137.10001
+   ],
+   "avant": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "haut": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "couleur": [
+    0.3199999928474426,
+    0.10999999940395355,
+    1.0
+   ],
+   "energie": 12.0,
+   "zone": 0,
+   "angle": 0.0,
+   "fondu": 0,
+   "taille": [
+    0,
+    0
+   ]
+  }
+ ],
+ "materiaux": [
+  {
+   "nom": "S4_Cannelures",
+   "methode": "DITHERED",
+   "base": "S1_Cannelures.png",
+   "normale": "S1_Cannelures_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.800000011920929,
+   "metal": 0.0,
+   "relief": 0.6000000238418579,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Cascade",
+   "methode": "DITHERED",
+   "base": "Commun_Cascade.png",
+   "normale": "",
+   "emission": "Commun_Cascade.png",
+   "alpha": "",
+   "rugosite": 0.5,
+   "metal": 0.0,
+   "relief": 0,
+   "force": 0.41999998688697815,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Dallage",
+   "methode": "DITHERED",
+   "base": "S2_Dallage.png",
+   "normale": "S2_Dallage_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.75,
+   "metal": 0.0,
+   "relief": 0.6000000238418579,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Details",
+   "methode": "DITHERED",
+   "base": "S4_Details.png",
+   "normale": "",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.8500000238418579,
+   "metal": 0.0,
+   "relief": 0,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": false,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Facade",
+   "methode": "DITHERED",
+   "base": "S2_Facade.png",
+   "normale": "S2_Facade_N.png",
+   "emission": "S2_Facade_E.png",
+   "alpha": "",
+   "rugosite": 0.800000011920929,
+   "metal": 0.0,
+   "relief": 0.6000000238418579,
+   "force": 0.949999988079071,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Lampe",
+   "methode": "DITHERED",
+   "base": "",
+   "normale": "",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.8799999952316284,
+   "metal": 0.0,
+   "relief": 0,
+   "force": 1.350000023841858,
+   "couleurBase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": false,
+   "teinteEmission": true,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Marbre",
+   "methode": "DITHERED",
+   "base": "S4_Marbre.png",
+   "normale": "S4_Marbre_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.6200000047683716,
+   "metal": 0.0,
+   "relief": 0.5,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Metal",
+   "methode": "DITHERED",
+   "base": "S1_Metal.png",
+   "normale": "S1_Metal_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.41999998688697815,
+   "metal": 0.44999998807907104,
+   "relief": 0.5,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Nuage",
+   "methode": "DITHERED",
+   "base": "",
+   "normale": "",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.8799999952316284,
+   "metal": 0.0,
+   "relief": 0,
+   "force": 0.9399999976158142,
+   "couleurBase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": false,
+   "teinteEmission": true,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Pierre",
+   "methode": "DITHERED",
+   "base": "S1_Pierre.png",
+   "normale": "S1_Pierre_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.8799999952316284,
+   "metal": 0.0,
+   "relief": 0.6000000238418579,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Pierre_Gravee",
+   "methode": "DITHERED",
+   "base": "S1_Pierre_Gravee.png",
+   "normale": "S1_Pierre_Gravee_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.8799999952316284,
+   "metal": 0.0,
+   "relief": 0.6000000238418579,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Roche",
+   "methode": "DITHERED",
+   "base": "S1_Roche.png",
+   "normale": "S1_Roche_N.png",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.9200000166893005,
+   "metal": 0.0,
+   "relief": 0.6000000238418579,
+   "force": 0.0,
+   "couleurBase": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": true,
+   "teinteEmission": false,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  },
+  {
+   "nom": "S4_Tech_Violet",
+   "methode": "DITHERED",
+   "base": "",
+   "normale": "",
+   "emission": "",
+   "alpha": "",
+   "rugosite": 0.8799999952316284,
+   "metal": 0.0,
+   "relief": 0,
+   "force": 1.2000000476837158,
+   "couleurBase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "couleurEmission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "teinte": false,
+   "teinteEmission": true,
+   "opacite": 1.0,
+   "culling": false,
+   "alphaLie": [],
+   "forceLiee": [],
+   "echelles": []
+  }
+ ],
+ "objets": [
+  {
+   "nom": "S4_Ames_1",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 272,
+   "mats": [
+    "S4_Lampe"
+   ],
+   "min": [
+    -8.46468,
+    -15.53083,
+    123.21363
+   ],
+   "max": [
+    9.91903,
+    14.24558,
+    235.70735
+   ]
+  },
+  {
+   "nom": "S4_Ames_2",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 272,
+   "mats": [
+    "S4_Lampe"
+   ],
+   "min": [
+    -8.3129,
+    -15.46604,
+    122.54561
+   ],
+   "max": [
+    7.75404,
+    14.25903,
+    235.41681
+   ]
+  },
+  {
+   "nom": "S4_Ames_3",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 272,
+   "mats": [
+    "S4_Lampe"
+   ],
+   "min": [
+    -9.49857,
+    -12.43305,
+    126.82891
+   ],
+   "max": [
+    12.47302,
+    13.93242,
+    234.23442
+   ]
+  },
+  {
+   "nom": "S4_Anneau_Passage_1",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    14.0,
+    215.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 64,
+   "mats": [
+    "S4_Tech_Violet"
+   ],
+   "min": [
+    -27.4,
+    -13.4,
+    215.0
+   ],
+   "max": [
+    27.4,
+    41.4,
+    215.0
+   ]
+  },
+  {
+   "nom": "S4_Anneau_Passage_2",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    14.0,
+    226.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 64,
+   "mats": [
+    "S4_Tech_Violet"
+   ],
+   "min": [
+    -21.325,
+    -7.325,
+    226.0
+   ],
+   "max": [
+    21.325,
+    35.325,
+    226.0
+   ]
+  },
+  {
+   "nom": "S4_Anneau_Passage_3",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    14.0,
+    239.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 64,
+   "mats": [
+    "S4_Tech_Violet"
+   ],
+   "min": [
+    -15.775,
+    -1.775,
+    239.0
+   ],
+   "max": [
+    15.775,
+    29.775,
+    239.0
+   ]
+  },
+  {
+   "nom": "S4_Anneau_Passage_4",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    0.0,
+    14.0,
+    254.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 64,
+   "mats": [
+    "S4_Tech_Violet"
+   ],
+   "min": [
+    -10.725,
+    3.275,
+    254.0
+   ],
+   "max": [
+    10.725,
+    24.725,
+    254.0
+   ]
+  },
+  {
+   "nom": "S4_Flottant_Rentrer",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    -3.20642,
+    -21.4292,
+    142.36562
+   ],
+   "axe": [
+    0.08511,
+    0.99281,
+    0.08419
+   ],
+   "avant": [
+    -0.70328,
+    0.0,
+    0.71091
+   ],
+   "tris": 421,
+   "mats": [
+    "S4_Metal",
+    "S4_Lampe"
+   ],
+   "min": [
+    -3.68863,
+    -21.92445,
+    141.88289
+   ],
+   "max": [
+    -2.79315,
+    -20.75349,
+    142.78448
+   ]
+  },
+  {
+   "nom": "S4_Flottant_Rester",
+   "zone": 0,
+   "mobile": true,
+   "pivot": [
+    3.20642,
+    -21.4292,
+    142.36562
+   ],
+   "axe": [
+    0.11683,
+    0.99281,
+    0.02612
+   ],
+   "avant": [
+    -0.21823,
+    0.0,
+    0.9759
+   ],
+   "tris": 586,
+   "mats": [
+    "S4_Roche",
+    "S4_Dallage",
+    "S4_Facade",
+    "S4_Marbre",
+    "S4_Metal"
+   ],
+   "min": [
+    2.52221,
+    -22.17953,
+    141.76324
+   ],
+   "max": [
+    3.78878,
+    -20.68398,
+    142.91385
+   ]
+  },
+  {
+   "nom": "S4_Lointain_Fixe",
+   "zone": 0,
+   "mobile": false,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 14691,
+   "mats": [
+    "S4_Roche",
+    "S4_Pierre",
+    "S4_Marbre",
+    "S4_Cascade",
+    "S4_Nuage",
+    "S4_Pierre_Gravee",
+    "S4_Metal",
+    "S4_Lampe"
+   ],
+   "min": [
+    -290.33899,
+    -127.12604,
+    -228.90224
+   ],
+   "max": [
+    301.27975,
+    103.85,
+    370.86716
+   ]
+  },
+  {
+   "nom": "S4_Promontoire_Fixe",
+   "zone": 0,
+   "mobile": false,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 6064,
+   "mats": [
+    "S4_Marbre",
+    "S4_Cannelures",
+    "S4_Details",
+    "S4_Lampe",
+    "S4_Metal",
+    "S4_Pierre",
+    "S4_Tech_Violet"
+   ],
+   "min": [
+    -142.35039,
+    -49.14199,
+    -9.63433
+   ],
+   "max": [
+    9.961,
+    7.63334,
+    7.43466
+   ]
+  },
+  {
+   "nom": "S4_Temple_Fixe",
+   "zone": 0,
+   "mobile": false,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axe": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "avant": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tris": 14070,
+   "mats": [
+    "S4_Marbre",
+    "S4_Dallage",
+    "S4_Cannelures",
+    "S4_Details",
+    "S4_Metal",
+    "S4_Lampe",
+    "S4_Pierre",
+    "S4_Tech_Violet",
+    "S4_Pierre_Gravee"
+   ],
+   "min": [
+    -14.5,
+    -24.6,
+    92.0
+   ],
+   "max": [
+    14.5,
+    -5.16492,
+    150.05
+   ]
+  }
+ ],
+ "ciel": {
+  "image": "S4_ciel_360_v2.jpg",
+  "fonds": [
+   {
+    "couleur": [
+     0.7400000095367432,
+     0.5600000023841858,
+     0.9200000166893005
+    ],
+    "force": 0.7799999713897705,
+    "image": false
+   },
+   {
+    "couleur": [
+     0.800000011920929,
+     0.800000011920929,
+     0.800000011920929
+    ],
+    "force": 1.0,
+    "image": true
+   }
+  ],
+  "rotation": [],
+  "vue": "Standard",
+  "exposition": 0.0
+ }
+}
