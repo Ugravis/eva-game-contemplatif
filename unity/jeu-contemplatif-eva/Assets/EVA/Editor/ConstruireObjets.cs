@@ -71,6 +71,19 @@ namespace Eva.Outils
             l.image = Rendu(Vide(nom + "_Image", p), Plat("Lunette_Image", 16f, 16f, new Rect(0, 0, 1, 1)), m); l.image.gameObject.layer = LongueVue.CoucheEcran; return l;
         }
 
+        /// <summary>Plan roule, couche sur un meuble. Pris, il se deroule : le premier grand anneau d'Ilvane, dessine sur une nappe.</summary>
+        static void Rouleau_(string nom, Transform p, Vector3 sol, float lacet)
+        {
+            const float H = .30f, L = .46f, R0 = .020f; var g = Vide(nom, p, sol + Vector3.up * (R0 + .003f), Quaternion.Euler(0, lacet, 0) * Quaternion.Euler(90f, 0, 0)); var mat = ConstruireScenes.Uni("Rouleau", Color.white, Color.white * .10f); mat.SetFloat("_Teinte", 1); mat.SetFloat("_TeinteEmission", 1);
+            Color bois = new Color(.42f, .25f, .15f), papier = new Color(.80f, .71f, .55f), ruban = new Color(.46f, .26f, .74f); void Etage(Forme f, Color c, params (float, float)[] q) { int n = f.v.Count; f.Tour(10, 1f, q); for (int k = n; k < f.v.Count; k++) f.c[k] = c * f.c[k].r; }
+            var a = new Forme(); Etage(a, bois, (0, -H / 2 - .030f), (.011f, -H / 2 - .028f), (.013f, -H / 2 - .016f), (.008f, -H / 2 - .006f), (.008f, H / 2 + .006f), (.013f, H / 2 + .016f), (.011f, H / 2 + .028f), (0, H / 2 + .030f)); Eclaire(Rendu(g, a.Finir("Rouleau_Main"), mat));
+            // Rayon 1, mis a l'echelle par Rouleau : il maigrit quand le papier en sort.
+            var b = new Forme(); Etage(b, papier, (0, -H / 2), (1f, -H / 2), (1f, -.018f)); Etage(b, ruban, (1.03f, -.018f), (1.03f, .018f)); Etage(b, papier, (1f, .018f), (1f, H / 2), (0, H / 2)); Etage(b, bois, (0, -H / 2 - .024f), (.5f, -H / 2 - .022f), (.5f, -H / 2)); Etage(b, bois, (.5f, H / 2), (.5f, H / 2 + .022f), (0, H / 2 + .024f));
+            var ba = Vide("Baton", g.transform); Eclaire(Rendu(ba, b.Finir("Rouleau_Baton"), mat)); var fe = Rendu(Vide("Feuille", g.transform), Plat("Rouleau_Feuille", 1f, H - .006f, new Rect(0, 0, 1, 1)), Interface("Rouleau_Plan", Tex("Interface_Rouleau"), 3004, false, false));
+            var i = Prise(g, new Bounds(Vector3.zero, new Vector3(R0 * 2, H + .05f, R0 * 2)), .25f, .25f, "D-05"); i.action = "Prendre et dérouler"; i.delaiReplique = 1.3f; i.decalagePoint = Quaternion.Inverse(g.transform.rotation) * (Vector3.up * .06f); i.sonChoc = Son("Page"); i.poignees = new[] { new Poignee { barre = true, serre = .80f, point = new Vector3(0, -.05f, 0), normale = Vector3.forward, pouce = Vector3.up } }; i.positionTenue = new Vector3(L / 2f, 0, 0);
+            var r = g.AddComponent<Rouleau>(); r.objet = i; r.feuille = fe; r.baton = ba.transform; r.son = Son("Papier"); r.longueur = L; r.rayon = R0;
+        }
+
         /// <summary>Image nette d'un astre, vue par les seules longues-vues. taille : diametre apparent, en degres.</summary>
         static void Lointain(string nom, Transform p, Vector3 oeil, Vector3 sens, float taille, string image)
         {

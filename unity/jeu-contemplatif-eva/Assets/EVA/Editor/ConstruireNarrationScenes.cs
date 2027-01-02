@@ -108,7 +108,7 @@ namespace Eva.Outils
                 Vector3 W(Vector3 c, float yaw, float x, float y) => c + new Vector3(Mathf.Cos(yaw) * x - Mathf.Sin(yaw) * y, 0, Mathf.Sin(yaw) * x + Mathf.Cos(yaw) * y); Vector3 Vers(float yaw) => new Vector3(-Mathf.Sin(yaw), 0, Mathf.Cos(yaw));
                 Plan_("Note_Bureau", z1, W(new Vector3(3.1f, .836f, -6.9f), -.12f, -.25f, .22f), Vers(-.02f + Mathf.PI), Vector3.up, .56f, .44f, 2, "D-03", "Lire la note");
                 Plan_("Trait_Lune", z1, W(new Vector3(-3.75f, .795f, 3.55f), Mathf.PI / 2 - .12f, -.60f, -.22f), Vers(Mathf.PI / 2 - .42f), Vector3.up, .25f, .31f, 3, "D-04", "Toucher la feuille");
-                Regard("Rouleaux", z1, new Vector3(-5.6f, .95f, -8.4f), 5f, 8f, new Vector3(0, .42f, 0), "Regarder les plans roulés", "D-05", 1.2f, "Page");
+                Rouleau_("Plan_Roule", z1, W(new Vector3(3.1f, .836f, -6.9f), -.12f, .34f, .10f), 75f);
                 Surface(new Vector3(3.95f, 1.4f, 3.52f), new Vector3(3.95f, .1f, 3.52f), out var pa_, out _); Livre_("Architecte", z1, pa_, Vector3.right, new Color(.34f, .20f, .46f));
             }
 
@@ -167,7 +167,8 @@ namespace Eva.Outils
             Abris_(z1); Surface(new Vector3(-3.4f, 1.7f, -5.4f), new Vector3(-3.4f, .6f, -5.4f), out var pvj, out _); Livre_("Veilleur", z1, pvj, Vector3.left, new Color(.30f, .26f, .40f));
 
             // Salle : console du centre, ses trois ecrans, et le logement du cristal.
-            Surface(new Vector3(1.9f, 4.5f, 155.10f), new Vector3(1.9f, 3.80f, 155.66f), out var pc, out var nc); re.console = Empreinte("Console", z2, pc, nc, .080f, new Color(.34f, .30f, .42f)); re.console.action = "Poser la main"; re.console.dureeEclat = 12f; re.acouphene = Son("Acouphene"); re.instant = Son("Dernier_Instant"); re.bips = Son("Bips_Instant");
+            Surface(new Vector3(1.9f, 4.5f, 155.10f), new Vector3(1.9f, 3.80f, 155.66f), out var pc, out var nc); re.console = Empreinte("Console", z2, pc, nc, .080f, new Color(.34f, .30f, .42f)); re.console.action = "Poser la main"; re.console.dureeEclat = 12f; re.acouphene = Son("Acouphene"); re.instant = Son("Dernier_Instant"); re.bips = Son("Bips_Instant"); re.musiqueInstant = Son("Musique_Instant"); re.rupture = Son("Rupture"); re.tremblement = Son("Salle_Tremble");
+            re.poussiere = Particules("Poussiere_Plafond", z2, new Vector3(1.9f, 7.6f, 153.2f), 90, 5f, .016f, new Color(.62f, .55f, .70f), true, new Vector3(7f, .4f, 5f)); { var mp0 = re.poussiere.main; mp0.gravityModifier = .10f; var ep0 = re.poussiere.emission; ep0.rateOverTime = 20f; }
             var haut = Quaternion.Euler(8f, 0, 0); re.ecrans = new Renderer[3];
             foreach (var (k, p, lacet, uv) in new[] { (0, new Vector3(.885f, 4.396f, 155.772f), -35.5f, new Rect(.5f, .75f, .25f, .25f)), (1, new Vector3(1.9f, 4.396f, 156.097f), 0f, new Rect(.75f, .75f, .25f, .25f)), (2, new Vector3(2.915f, 4.396f, 155.772f), 35.5f, new Rect(.5f, .5f, .25f, .25f)) }) { var q = Quaternion.Euler(0, lacet, 0) * haut; re.ecrans[k] = Rendu(Vide("Ecran_Instant_" + k, z2, p + q * Vector3.back * .014f, q), Plat("Ecran_Instant_" + k, .78f, .76f, uv), ecran); }
             Surface(new Vector3(2.27f, 4.5f, 155.10f), new Vector3(2.27f, 3.80f, 155.66f), out var ps, out var ns); re.socle = Vide("Logement", z2, ps + Vector3.up * .165f + Vector3.forward * .01f).transform; var an = new Forme(); an.Tour(16, 1f, (.082f, 0), (.080f, .016f), (.062f, .018f), (.060f, .002f)); re.lueurSocle = Rendu(Vide("Logement_Anneau", z2, ps, Base(ns)), an.Finir("Logement_Anneau"), LueurDe("Logement", new Color(.85f, .40f, 2.0f)));
@@ -197,7 +198,7 @@ namespace Eva.Outils
             {
                 new Ambiance.Lieu { nom = "Silence" },
                 new Ambiance.Lieu { nom = "Esplanade", zone = 0, musique = Son("Musique_Esplanade"), volumeMusique = .6f, fond = Son("Ambiance_Lune"), volumeFond = .7f, sources = new[] { Boucle("Murmure", P2("Murmure_1", new Vector3(-5.6f, 1.4f, 5f)), "Murmure", .28f, 2.8f), Boucle("Murmure", P2("Murmure_2", new Vector3(5.7f, 1.4f, 7.2f)), "Murmure", .28f, 2.8f), Boucle("Teleporteur", P2("Teleporteur_Mineur", new Vector3(-2.5f, .4f, 5.6f)), "Teleporteur", .13f, 7f), Rare("Grondement", P2("Sol", new Vector3(0, -2f, 10f)), .5f, 40f, 9f, 22f, 8f, "Grondement_1"), Rare("Craquement", P2("Planete", new Vector3(30f, 45f, 80f)), .5f, 200f, 14f, 34f, 10f, "Craquement") } },
-                new Ambiance.Lieu { nom = "Salle", zone = 1, musique = Son("Musique_Salle"), volumeMusique = .6f, fond = Son("Ambiance_Salle"), volumeFond = .7f, salle = AudioReverbPreset.Hangar, sources = new[] { Boucle("Murmure", P2("Murmure_3", new Vector3(1.15f, 4.4f, 154.75f)), "Murmure", .4f, 1.8f), Boucle("Mecanisme", P2("Planetaire", new Vector3(-8f, 6.5f, 143.9f)), "Mecanisme", .30f, 14f), Boucle("Teleporteur", P2("Teleporteur_Majeur", new Vector3(-2.4f, 3.5f, 154.9f)), "Teleporteur", .16f, 8f), Rare("Pierres", P2("Pierres", new Vector3(0, 12f, 150f)), .35f, 30f, 7f, 16f, 6f, "Frole_1", "Pierre_1", "Pierre_2") } },
+                new Ambiance.Lieu { nom = "Salle", zone = 1, musique = Son("Musique_Salle"), volumeMusique = .85f, fond = Son("Ambiance_Salle"), volumeFond = .85f, salle = AudioReverbPreset.Hangar, sources = new[] { Boucle("Murmure", P2("Murmure_3", new Vector3(1.15f, 4.4f, 154.75f)), "Murmure", .4f, 1.8f), Boucle("Mecanisme", P2("Planetaire", new Vector3(-8f, 6.5f, 143.9f)), "Mecanisme", .30f, 14f), Boucle("Teleporteur", P2("Teleporteur_Majeur", new Vector3(-2.4f, 3.5f, 154.9f)), "Teleporteur", .16f, 8f), Rare("Pierres", P2("Pierres", new Vector3(0, 12f, 150f)), .35f, 30f, 7f, 16f, 6f, "Frole_1", "Pierre_1", "Pierre_2") } },
                 new Ambiance.Lieu { nom = "Instant", salle = AudioReverbPreset.Hangar },
             };
         }
@@ -268,7 +269,7 @@ namespace Eva.Outils
 
             // Une longue-vue au bord : le temple, tout en bas, tel qu'il est vraiment. Un livre, sur le premier socle du chemin.
             Surface(new Vector3(1.7f, 1.2f, 3.1f), new Vector3(1.7f, -1.5f, 3.1f), out var pv0, out _); LongueVue_("Longue_Vue", z1, pv0, new Vector3(1f, 0, .2f), new Color(.72f, .62f, .52f), "J-10", "J-09", new Vector3(0, -21f, 132f) - pv0, 5f, 11f);
-            Lutrin_(z1, new Vector3(.80f, 0, 3.20f));
+            Lutrin_(z1, new Vector3(-5.75f, 0, -.70f));      // pres du teleporteur : on le lit juste avant de descendre au temple
             Surface(new Vector3(-1.60f, S + 1.4f, 143.48f), new Vector3(-1.60f, S + .3f, 143.48f), out var pb, out _); Livre_("Lettres", z2, pb, Vector3.left, new Color(.60f, .34f, .30f));
 
             // Stele de Teour.
@@ -291,7 +292,7 @@ namespace Eva.Outils
             {
                 new Ambiance.Lieu { nom = "Promontoire", zone = 0, musique = Son("Musique_Promontoire"), volumeMusique = .7f, fond = Son("Ambiance_Promontoire"), volumeFond = .65f, sources = new[] { Boucle("Cortege", P2("Cortege_Loin", new Vector3(8.5f, -2f, 8f)), "Cortege", .35f, 16f), Boucle("Feu", P2("Feu_1", places[0].Item1), "Feu", .25f, 6f), Boucle("Feu", P2("Feu_2", places[1].Item1), "Feu", .25f, 6f), Boucle("Teleporteur", P2("Teleporteur_Mineur", new Vector3(-5.6f, .4f, -2.5f)), "Teleporteur", .13f, 7f) } },
                 new Ambiance.Lieu { nom = "Temple", zone = 1, musique = Son("Musique_Temple_Air"), volumeMusique = .7f, fond = Son("Ambiance_Temple_Air"), volumeFond = .65f, salle = AudioReverbPreset.Auditorium, sources = new[] { Boucle("Cortege", P2("Cortege_Gauche", new Vector3(-9.5f, -22f, 142f)), "Cortege", .40f, 14f), Boucle("Cortege", P2("Cortege_Droite", new Vector3(9.5f, -22f, 142f)), "Cortege", .40f, 14f), Boucle("Feu", P2("Feu_3", places[2].Item1), "Feu", .25f, 6f), Boucle("Feu", P2("Feu_4", places[3].Item1), "Feu", .25f, 6f), Rare("Tintement", P2("Lanternes", new Vector3(0, -21.5f, 138f)), .30f, 16f, 4f, 11f, 6f, "Tintement_1", "Tintement_2") } },
-                new Ambiance.Lieu { nom = "Rencontre", fond = Son("Ambiance_Temple_Air"), volumeFond = .22f, salle = AudioReverbPreset.Auditorium },
+                new Ambiance.Lieu { nom = "Rencontre", musique = Son("Musique_Rencontre"), volumeMusique = .9f, musiqueDesLArrivee = false, fond = Son("Ambiance_Temple_Air"), volumeFond = .22f, salle = AudioReverbPreset.Auditorium },
             };
         }
     }

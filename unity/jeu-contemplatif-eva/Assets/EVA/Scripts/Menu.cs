@@ -19,7 +19,7 @@ namespace Eva
         [System.Serializable] public class Ligne { public Transform racine; public Renderer astre; public TextMeshPro texte; }
         public Transform panneau; public TextMeshPro titre, note, message; public Ligne[] lignes; public Renderer fond, orbites, etoiles, halo, anneau, curseur; public LineRenderer rayon;
         [Tooltip("Fonds : liste, scenes, message. Les orbites, devant, ont les memes reperes.")] public Texture2D[] ciels, traits; public Texture2D astres, mondes;
-        public AudioClip sonSurvol, sonChoix, sonOuvrir; [Tooltip("Jouee sur l'ecran de fin, sous le titre du jeu.")] public AudioClip musiqueFin;
+        public AudioClip sonSurvol, sonChoix, sonOuvrir; [Tooltip("Jouee sur l'ecran de fin, sous le titre du jeu.")] public AudioClip musiqueFin; [Tooltip("Des le lancement, et chaque fois que le menu est ouvert.")] public AudioClip musiqueTitre;
         [Tooltip("Nom de chaque scene et son titre dans la liste.")] public Bandeau.Titre[] scenes = new Bandeau.Titre[0];
 
         public Page Actuelle { get; private set; }
@@ -46,7 +46,7 @@ namespace Eva
         {
             var j = GetComponentInParent<Joueur>(); if (Joueur.Instance && Joueur.Instance != j) return;
             Instance = this; bloc = new MaterialPropertyBlock(); voix = gameObject.AddComponent<AudioSource>(); voix.playOnAwake = false; voix.ignoreListenerPause = true; voix.spatialBlend = 0f; voix.volume = .5f; voix.reverbZoneMix = 0f;
-            bouton = new InputAction("Menu", InputActionType.Button); foreach (var c in new[] { "{MenuButton}", "{Menu}", "menu" }) bouton.AddBinding("<XRController>{LeftHand}/" + c); bouton.Enable(); panneau.gameObject.SetActive(false); rayon.enabled = false;
+            bouton = new InputAction("Menu", InputActionType.Button); foreach (var c in new[] { "{MenuButton}", "{Menu}", "menu" }) bouton.AddBinding("<XRController>{LeftHand}/" + c); bouton.Enable(); LongueVue.HorsLunette(transform); panneau.gameObject.SetActive(false); rayon.enabled = false;
             // Pose « aim » d'OpenXR : celle dont se servent les menus du casque.
             InputAction P(string m, string c) { var a = new InputAction(c, InputActionType.Value, "<XRController>{" + m + "}/" + c); a.Enable(); return a; }
             posPointeur = new[] { P("RightHand", "pointerPosition"), P("LeftHand", "pointerPosition") }; rotPointeur = new[] { P("RightHand", "pointerRotation"), P("LeftHand", "pointerRotation") };
@@ -56,23 +56,35 @@ namespace Eva
         // ---------------------------------------------------------------- Pages
 
         /// <summary>Menu de lancement : rien n'est arrete, l'ecran est noir et la partie n'a pas commence.</summary>
-        public void Accueil() { retour = Page.Ferme; if (direct) Page_(Page.Depart); else StartCoroutine(Ouverture()); direct = false; Placer(1f); }
+        public void Accueil() { retour = Page.Ferme; Musique(musiqueTitre, .85f, 2.5f, true); if (direct) Page_(Page.Depart); else StartCoroutine(Ouverture()); direct = false; Placer(1f); }
         /// <summary>Apres une fin : le joueur sait deja jouer, le menu de lancement s'ouvre sans le message.</summary>
         bool direct;
 
         // ---------------------------------------------------------------- Ecrans du titre : ouverture et fin
 
         /// <summary>Le nom du jeu, seul sur le noir : aucun fond, aucune orbite. Une lettre geante, loin : en relief, elle a la taille d'un monument. Distance en metres, puis agrandissement.</summary>
-        const float LoinTitre = 8f, GrandTitre = 27f, LoinNoms = 3f, TitreFin = 2f, PremierePage = 5.5f, DureePage = 4.5f, Chargement = 2f;
+        const float LoinTitre = 8f, GrandTitre = 27f, TitreFin = 2f, PremierePage = 5.5f, DureePage = 5f, Chargement = 2f;
+        /// <summary>Ecran de fin : le titre, plus pres qu'a l'ouverture mais au meme endroit dans la vue ; dessous, un panneau de menu, un peu plus petit, incline vers les yeux. Derriere eux, un seul champ d'etoiles.</summary>
+        const float LoinFin = 4.6f, LoinEtoiles = 7f, HautTitre = 7.5f, BasPanneau = .262f, PenteFin = 12.5f, EchelleFin = 1.42f;
         bool Nu => Actuelle == Page.Fin || Actuelle == Page.Titre;
-        bool signe; AudioSource orchestre;
+        bool signe; AudioSource orchestre; float butMusique, penteMusique = 1f, apparu;
+
+        /// <summary>Musique des menus et de la fin, sur sa propre source : elle joue aussi quand le jeu est arrete.</summary>
+        void Musique(AudioClip c, float v, float fondu, bool boucle = false)
+        {
+            if (!orchestre) { orchestre = gameObject.AddComponent<AudioSource>(); orchestre.playOnAwake = false; orchestre.spatialBlend = 0f; orchestre.reverbZoneMix = 0f; orchestre.ignoreListenerPause = true; orchestre.priority = 0; orchestre.volume = 0f; }
+            if (c && (orchestre.clip != c || !orchestre.isPlaying)) { orchestre.Stop(); orchestre.clip = c; orchestre.loop = boucle; orchestre.volume = 0f; orchestre.Play(); }
+            butMusique = v; penteMusique = Mathf.Max(v, orchestre.volume) / Mathf.Max(.02f, fondu);
+        }
+        void Fondre() { if (!orchestre || !orchestre.isPlaying) return; orchestre.volume = Mathf.MoveTowards(orchestre.volume, butMusique, penteMusique * Pas); if (butMusique <= 0f && orchestre.volume <= 0f) orchestre.Stop(); }
+        public bool MusiqueJoue => orchestre && orchestre.isPlaying && butMusique > 0f;
         /// <summary>Vrai quand le joueur peut quitter l'ecran de fin.</summary>
         int vers;      // page du generique
         public bool FinPrete => Actuelle == Page.Fin && signe;
         static float Adoucir(float t) => Mathf.SmoothStep(0f, 1f, t);
         static float Pas => Mathf.Min(Time.unscaledDeltaTime, .05f);
         /// <summary>Le titre s'ouvre lentement : ses lettres s'ecartent et il recule un peu.</summary>
-        void Dresser(float alpha, float t) { titre.alpha = alpha; titre.characterSpacing = Mathf.Lerp(2f, 10f, Adoucir(t / 7f)); titre.transform.localScale = Vector3.one * (GrandTitre * (1.07f - .07f * Adoucir(t / 7f))); }
+        void Dresser(float alpha, float t) { bool fin = Actuelle == Page.Fin; titre.alpha = alpha; titre.characterSpacing = Mathf.Lerp(2f, 10f, Adoucir(t / 7f)); titre.transform.localScale = Vector3.one * (GrandTitre * (fin ? LoinFin / LoinTitre * Echelle / EchelleFin : 1f) * (1.07f - .07f * Adoucir(t / 7f))); }
 
         /// <summary>Avant le tout premier menu : le nom du jeu, et une petite planete qui tourne le temps d'un chargement (feint, deux secondes). Puis le message.</summary>
         IEnumerator Ouverture()
@@ -88,39 +100,46 @@ namespace Eva
         }
 
         /// <summary>
-        /// Sur le noir, apres une fin : la musique, le nom du jeu, immense, les noms de l'equipe, puis « Revenir au menu ». Rend la main quand le joueur l'a vise et valide.
+        /// Sur le noir, apres une fin : la musique, le nom du jeu, immense, puis un panneau de menu avec les noms de l'equipe et « Continuer ». Les pages
+        /// avancent seules, la derniere reste. Rend la main quand le joueur a vise le bouton et valide.
         /// </summary>
         public IEnumerator Generique()
         {
-            if (Ouvert) Fermer(); signe = false; vers = 0; Page_(Page.Fin); Placer(1f); titre.alpha = message.alpha = 0f;
-            if (!orchestre) { orchestre = gameObject.AddComponent<AudioSource>(); orchestre.playOnAwake = false; orchestre.spatialBlend = 0f; orchestre.reverbZoneMix = 0f; orchestre.ignoreListenerPause = true; orchestre.priority = 0; } orchestre.clip = musiqueFin; orchestre.volume = .8f; orchestre.Play();
-            int fin = generique.Length - 1;
-            for (float t = 0f; t < PremierePage + fin * DureePage + 2f; t += Pas)
+            if (Ouvert) Fermer(); signe = false; vers = 0; apparu = 0f; Page_(Page.Fin); Placer(1f); titre.alpha = message.alpha = 0f; Voiler(0f); Musique(musiqueFin, .8f, .05f);
+            for (float t = 0f; t < PremierePage; t += Pas) { Dresser(Adoucir((t - TitreFin) / 2.6f), t - TitreFin); yield return null; }
+            signe = true; Page_(Page.Fin); Bruit(sonOuvrir, .5f); int fin = generique.Length - 1;
+            for (float t = 0f; signe; t += Pas)
             {
-                int p = Mathf.Clamp(Mathf.FloorToInt((t - PremierePage) / DureePage), 0, fin); float u = t - PremierePage - p * DureePage; if (p != vers) { vers = p; message.text = generique[p]; }
-                Dresser(Adoucir((t - TitreFin) / 2.6f), t - TitreFin); message.alpha = Adoucir(u / .8f) * (p == fin ? 1f : Adoucir((DureePage - u) / .6f)); yield return null;
+                int p = Mathf.Min(Mathf.FloorToInt(t / DureePage), fin); float u = t - p * DureePage; if (p != vers) { vers = p; message.text = generique[p]; note.text = $"{p + 1} / {generique.Length}"; }
+                float k = Adoucir(u / .8f) * (p == fin ? 1f : Adoucir((DureePage - u) / .6f)); Voiler(Adoucir(t / .9f)); Dresser(1f, PremierePage - TitreFin + t); message.alpha = k; message.transform.localPosition = Lieu(0f, 34f - 14f * (1f - Adoucir(u / .8f)), ZTexte); yield return null;
             }
-            signe = true; Page_(Page.Fin); Bruit(sonOuvrir, .5f); while (signe) yield return null;
-            choix.Clear(); foreach (var l in lignes) l.racine.gameObject.SetActive(false); halo.enabled = false; for (float t = 1f; t > 0f; t -= Pas / 1.4f) { titre.alpha = message.alpha = t; orchestre.volume = .8f * t; yield return null; }
-            orchestre.Stop(); Fermer(); direct = true;
+            choix.Clear(); foreach (var l in lignes) l.racine.gameObject.SetActive(false); halo.enabled = false; note.text = ""; Musique(null, 0f, 1.4f);
+            for (float t = 1f; t > 0f; t -= Pas / 1.4f) { titre.alpha = t; message.alpha = Mathf.Min(message.alpha, t); Voiler(t); yield return null; }
+            Fermer(); direct = true;
+        }
+        /// <summary>Presence du panneau de fin, de 0 a 1 : fond, orbites, bouton ; les etoiles, elles, sont la des le titre.</summary>
+        void Voiler(float v)
+        {
+            apparu = v; var e = new Vector4(1, 1, 0, 0); fond.enabled = orbites.enabled = v > .002f; Image(fond, ciels[2], e, Mathf.Min(v, .999f)); Image(orbites, traits[2], e, Mathf.Min(v, .999f));
+            for (int k = 0; k < choix.Count; k++) { lignes[k].texte.alpha = v; Image(lignes[k].astre, astres, Case(k == vise ? 1 : 0, 0), Mathf.Min(v, .999f)); } note.alpha = v; if (v < .9f) halo.enabled = false;
         }
 
         public void Ouvrir()
         {
             var j = Joueur.Instance; if (Ouvert || !j || j.EnTransition) return;
-            Pause = true; temps = Time.timeScale; Time.timeScale = 0f; AudioListener.pause = true; Page_(Page.Jeu); Placer(1f); Bruit(sonOuvrir);
+            Pause = true; temps = Time.timeScale; Time.timeScale = 0f; AudioListener.pause = true; Page_(Page.Jeu); Placer(1f); Musique(musiqueTitre, .55f, 1.2f, true); Bruit(sonOuvrir);
         }
 
         public void Fermer()
         {
-            if (!Ouvert) return; Actuelle = Page.Ferme; panneau.gameObject.SetActive(false); rayon.enabled = false; Reprendre();
+            if (!Ouvert) return; if (butMusique > 0f) Musique(null, 0f, Pause ? .8f : 2.5f); Actuelle = Page.Ferme; panneau.gameObject.SetActive(false); rayon.enabled = false; Reprendre();
             foreach (var x in mains) if (x.Key) { var m = x.Key.sharedMaterial; x.Key.sharedMaterial = x.Value; Destroy(m); } mains.Clear();
         }
         void Reprendre() { if (!Pause) return; Pause = false; Time.timeScale = temps; AudioListener.pause = false; }
 
         void Page_(Page p)
         {
-            retour = p == Page.Depart || p == Page.Jeu ? p : retour; Actuelle = p; choix.Clear(); var j = Joueur.Instance; var intro = Introduction.Instance; note.text = ""; message.text = "";
+            retour = p == Page.Depart || p == Page.Jeu ? p : retour; Actuelle = p; choix.Clear(); var j = Joueur.Instance; var intro = Introduction.Instance; note.text = ""; message.text = ""; message.lineSpacing = 8f; note.alpha = 1f; panneau.localScale = Vector3.one * (p == Page.Fin ? EchelleFin : Echelle);
             void A(string t, System.Action f) => choix.Add((t, f));
             if (p == Page.Message)
             {
@@ -141,10 +160,10 @@ namespace Eva
                 bool fin = recit == recits.Length - 1; if (recit > 0) A("Précédent", () => { recit--; Page_(Page.Histoire); }); if (!fin) A("Retour", Quitter); if (fin) A("Fermer", Quitter); else A(recit == 0 ? "Tout révéler" : "Suivant", () => { recit++; Page_(Page.Histoire); });
             }
             else if (p == Page.Site) { titre.text = "Site internet"; message.text = site; A("Retour", Quitter); }
-            else if (p == Page.Credits) { titre.text = "Crédits"; message.text = credits; message.richText = true; A("Retour", Quitter); }
+            else if (p == Page.Credits) { titre.text = "Crédits"; message.text = credits; message.richText = true; message.lineSpacing = 2f; A("Retour", Quitter); }
             else if (p == Page.Scenes) { titre.text = "Choisir une scène"; foreach (var s in scenes) { var x = s; A(s.texte, () => { Fermer(); j.Choisir(x.scene); }); } A("Retour", () => Page_(retour)); }
             else if (p == Page.Titre) titre.text = "Outrevoix";
-            else if (p == Page.Fin) { titre.text = "Outrevoix"; message.text = generique[vers]; message.richText = true; if (signe) A("Revenir au menu", () => signe = false); }
+            else if (p == Page.Fin) { titre.text = "Outrevoix"; message.text = generique[vers]; message.richText = true; if (signe) { note.text = $"{vers + 1} / {generique.Length}"; A("Continuer", () => signe = false); } }
             else if (p == Page.Sortie) { titre.text = "Quitter le jeu ?"; A("Non, rester", () => Page_(retour)); A("Oui, quitter", Sortir); }
             else { titre.text = "Tout recommencer ?"; A("Non, continuer", () => Page_(retour)); A("Oui, depuis le début", () => { Fermer(); j.Recommencer(); }); }
             void Annexes() { A("L'histoire", () => { recit = 0; Page_(Page.Histoire); }); A("Site internet", () => Page_(Page.Site)); A("Crédits", () => Page_(Page.Credits)); }
@@ -168,19 +187,26 @@ namespace Eva
         void Disposer()
         {
             bool texte = message.text != "", liste = !texte && Actuelle != Page.Scenes; int ciel = liste ? 0 : texte ? 2 : 1; Image(fond, ciels[ciel], new Vector4(1, 1, 0, 0)); Image(orbites, traits[ciel], new Vector4(1, 1, 0, 0)); int n = choix.Count; float pas = n <= 3 ? 98f : n == 4 ? 86f : n < 7 ? 70f : 59f; 
-            fond.enabled = orbites.enabled = etoiles.enabled = !Nu; titre.alpha = message.alpha = 1f; titre.characterSpacing = 0f; titre.enableVertexGradient = Nu; if (Nu) titre.colorGradient = new VertexGradient(Color.white, Color.white, new Color(.66f, .50f, 1f), new Color(.66f, .50f, 1f));
-            titre.transform.localScale = Vector3.one * (Actuelle == Page.Depart ? 1.45f : 1f); message.transform.localScale = Vector3.one; note.transform.localPosition = Lieu(liste ? 205f : 0f, liste ? -222f : -272f, ZTexte);
+            bool fini = Actuelle == Page.Fin; fond.enabled = orbites.enabled = !Nu; etoiles.enabled = Actuelle != Page.Titre;
+            etoiles.transform.SetLocalPositionAndRotation(Vector3.forward * ZEtoiles, Quaternion.identity); etoiles.transform.localScale = Vector3.one * Compenser(ZEtoiles, Distance, Echelle); titre.transform.localRotation = Quaternion.identity; titre.alpha = message.alpha = 1f; titre.characterSpacing = 0f; titre.enableVertexGradient = Nu; if (Nu) titre.colorGradient = new VertexGradient(Color.white, Color.white, new Color(.66f, .50f, 1f), new Color(.66f, .50f, 1f));
+            titre.transform.localScale = Vector3.one * (Actuelle == Page.Depart ? 1.45f : 1f); message.transform.localScale = Vector3.one; note.transform.localPosition = fini ? Lieu(0f, 196f, ZTexte) : Lieu(liste ? 205f : 0f, liste ? -222f : -272f, ZTexte);
             titre.transform.localPosition = Lieu(0f, Actuelle == Page.Scenes ? 262f : texte ? 232f : 247f, ZTexte * 1.6f); message.transform.localPosition = Lieu(0f, 32f, ZTexte);
-            if (Nu)
+            if (fini)
+            {
+                // Le titre et les etoiles sont places depuis les yeux, puis ramenes dans le repere du panneau, qui est plus bas et incline.
+                var r = Quaternion.Inverse(Quaternion.Euler(PenteFin, 0f, 0f)); Vector3 Vu(float angle, float loin) => r * (new Vector3(0f, Mathf.Tan(angle * Mathf.Deg2Rad) * loin + BasPanneau, loin - Distance)) / EchelleFin;
+                titre.transform.SetLocalPositionAndRotation(Vu(HautTitre, LoinFin), r); etoiles.transform.SetLocalPositionAndRotation(Vu(-1f, LoinEtoiles), r); etoiles.transform.localScale = Vector3.one * (LoinEtoiles * 1.35f / (Distance * EchelleFin)); Dresser(1f, 99f);
+            }
+            else if (Nu)
             {
                 // Plans lointains : la hauteur est donnee en metres a cette distance. Le bouton, lui, reste a portee du rayon.
-                float zt = (LoinTitre - Distance) / Echelle, zn = (LoinNoms - Distance) / Echelle; Dresser(1f, 99f); titre.transform.localPosition = new Vector3(0f, 1.05f / Echelle, zt); message.transform.localPosition = new Vector3(0f, -.36f / Echelle, zn); message.transform.localScale = Vector3.one * (1.35f * LoinNoms / Distance);
+                float zt = (LoinTitre - Distance) / Echelle; Dresser(1f, 99f); titre.transform.localPosition = new Vector3(0f, 1.05f / Echelle, zt);
             }
             for (int k = 0; k < n; k++)
             {
                 if (Actuelle == Page.Scenes && k < 4) { float x = new[] { -330f, -120f, 125f, 330f }[k]; places[k] = new Vector2(x, -525f + 560f * Mathf.Sqrt(1f - x * x / (760f * 760f))); rayons[k] = 88f; Nom(k, new Vector2(places[k].x, places[k].y - 136f), true, .0186f); zones[k] = new Rect(places[k].x - 103f, places[k].y - 165f, 206f, 275f); }
                 else if (Actuelle == Page.Scenes) { places[k] = new Vector2(-66f, -252f); rayons[k] = 15f; Nom(k, new Vector2(-38f, -252f), false, .0205f); zones[k] = new Rect(-130f, -290f, 260f, 76f); }
-                else if (texte) { float L = Nu ? 420f : 250f, yb = Nu ? -262f : -196f; int m = Actuelle == Page.Histoire ? 3 : n, c = m > n && k == n - 1 ? m - 1 : k; float x = (c - (m - 1) * .5f) * L; places[k] = new Vector2(x - (Nu ? 118f : 92f), yb); rayons[k] = 20f; Nom(k, new Vector2(x - (Nu ? 84f : 58f), yb), false, n == 1 ? .0245f : .0215f); zones[k] = new Rect(x - L * .5f, yb - 50f, L, 100f); }
+                else if (texte) { float L = 250f, yb = Actuelle == Page.Credits ? -216f : -196f; int m = Actuelle == Page.Histoire ? 3 : n, c = m > n && k == n - 1 ? m - 1 : k; float x = (c - (m - 1) * .5f) * L; places[k] = new Vector2(x - 92f, yb); rayons[k] = 20f; Nom(k, new Vector2(x - 58f, yb), false, n == 1 ? .0245f : .0215f); zones[k] = new Rect(x - L * .5f, yb - 50f, L, 100f); }
                 else { float y = ((n - 1) * .5f - k) * pas; places[k] = new Vector2(-210f + Mathf.Sqrt(212f * 212f - y * y), y - 15f); rayons[k] = n > 4 ? 19f : 22f; Nom(k, new Vector2(60f, y - 15f), false, .0245f); zones[k] = new Rect(-60f, y - 15f - pas * .5f, 520f, pas); }
                 tailles[k] = 1f; lignes[k].astre.transform.localPosition = Lieu(places[k].x, places[k].y, ZAstre); lignes[k].astre.transform.localScale = Vector3.one * (rayons[k] * 2f / .94f * U);
             }
@@ -195,7 +221,7 @@ namespace Eva
 
         void Update()
         {
-            if (Instance != this) return;
+            if (Instance != this) return; Fondre();
             if (Demande()) { if (!Ouvert) Ouvrir(); else if (retour == Page.Jeu && Actuelle != Page.Fin) Fermer(); return; }
             if (!Ouvert) return; Placer(1f - Mathf.Exp(-5f * Time.unscaledDeltaTime)); Viser(); if (Ouvert) Grossir();
         }
@@ -212,8 +238,8 @@ namespace Eva
         void Placer(float k)
         {
             var t = Joueur.Instance.tete; var plat = Vector3.ProjectOnPlane(t.forward, Vector3.up); if (plat.sqrMagnitude < .01f) plat = Vector3.ProjectOnPlane(t.up, Vector3.up); plat.Normalize();
-            var but = t.position + plat * Distance + Vector3.up * -.01f; var r = Quaternion.LookRotation(plat);
-            if (k < 1f) { float a = Vector3.Angle(panneau.forward, plat), d = Vector3.Distance(panneau.position, but); if (a > 38f || d > .8f) suivre = true; else if (a < 3f && d < .04f) suivre = false; if (!suivre) return; }
+            bool fin = Actuelle == Page.Fin; var but = t.position + plat * Distance + Vector3.up * (fin ? -BasPanneau : -.01f); var droit = Quaternion.LookRotation(plat); var r = fin ? droit * Quaternion.Euler(PenteFin, 0f, 0f) : droit;
+            if (k < 1f) { float a = Vector3.Angle(Vector3.ProjectOnPlane(panneau.forward, Vector3.up), plat), d = Vector3.Distance(panneau.position, but); if (a > 38f || d > .8f) suivre = true; else if (a < 3f && d < .04f) suivre = false; if (!suivre) return; }
             panneau.SetPositionAndRotation(Vector3.Lerp(panneau.position, but, k), Quaternion.Slerp(panneau.rotation, r, k));
         }
 
@@ -289,7 +315,7 @@ namespace Eva
             ("Le dernier veilleur", "Quelques survivants s'abritent sous les dômes\nde la lune. L'air manque.\n\nTéour reste le dernier. Il grave les murs,\npour que quelqu'un sache.\n\nCe peuple a disparu parce qu'il a voulu\nvous répondre."),
             ("Le temple des airs", "Leurs âmes marchent vers une lumière,\nau-dessus des nuages. Elles attendaient\nencore celui qui avait appelé.\n\nNaëm, Ilvane et Téour vous accueillent.\nPersonne ne vous en veut : vous cherchiez\nquelqu'un, et il y avait quelqu'un."),
             ("Rentrer, ou rester", "Rentrer : la capsule est réparée, il pleut.\nLa radio s'allume : « Il y a quelqu'un ? »\nCe sont vos mots. Cette fois, vous répondez.\n\nRester : l'aube se lève sur la cité.\nCeux qui ne vous voyaient pas sont tous\ntournés vers vous, et vous saluent."),
-            ("La boucle", "Sans votre appel, pas d'anneau. Et votre\ncapsule voyage grâce à un anneau.\n\nSans anneau, pas de capsule,\net donc pas d'appel.\n\nPersonne ne sait qui a commencé."),
+            ("La boucle", "Sans votre appel, pas d'anneau. Et votre\ncapsule voyage grâce à un anneau.\n\nSans anneau, pas de capsule,\net donc pas d'appel.\n\nPersonne ne sait qui a commencé.\n\nPour en apprendre davantage :\noutrevoix.ulysse.host"),
         };
         const string site = "outrevoix.ulysse.host\n\nDonnez votre avis sur le jeu,\net découvrez-en plus : l'histoire,\nles lieux et les coulisses.";
         const string credits = "<size=73%><size=86%>Ulysse Pennetier</size>\nScénario, narration, interactions,\neffets sonores, site web\n<size=32%>\n</size><size=86%>Valentin Babic</size>\nConception des scènes, musiques\n<size=32%>\n</size>Merci à EVA Games à Troyes, à l'IUT de Troyes,\ndépartement MMI, et aux testeurs.\n<size=32%>\n</size><size=70%>Créé avec Unity et Blender\nPolice Forum, de Denis Masharov. Icônes Phosphor Icons.</size>\n<size=32%>\n</size>À ceux qui écoutent encore.</size>";

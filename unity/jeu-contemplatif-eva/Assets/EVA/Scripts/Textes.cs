@@ -77,7 +77,7 @@ namespace Eva
             Instance = this; bloc = new MaterialPropertyBlock(); blocCadre = new MaterialPropertyBlock(); blocInvite = new MaterialPropertyBlock();
             foreach (var r in JsonUtility.FromJson<Fichier>(fichier.text).repliques) toutes[r.id] = r;
             maillage = new Mesh { name = "Signes" }; maillage.MarkDynamic(); signes.sharedMesh = maillage; rendSignes = signes.GetComponent<MeshRenderer>();
-            bandes = new Mesh { name = "Surlignage" }; bandes.MarkDynamic(); surlignage.sharedMesh = bandes; rendBandes = surlignage.GetComponent<MeshRenderer>(); rendBandes.enabled = false;
+            bandes = new Mesh { name = "Surlignage" }; bandes.MarkDynamic(); surlignage.sharedMesh = bandes; rendBandes = surlignage.GetComponent<MeshRenderer>(); rendBandes.enabled = false; LongueVue.HorsLunette(racine);
             // Fixe dans la vue : attache a la tete, sans aucun retard ni mouvement propre.
             rendEtoiles = etoiles.GetComponent<Renderer>(); rendOrbite = orbite.GetComponent<Renderer>(); placePortrait = portrait.transform.localPosition; Installer(); Inviter(""); Cacher();
         }
@@ -223,7 +223,7 @@ namespace Eva
                 for (int i = avant; i < (int)ecrit; i++)
                 {
                     char c = zone.textInfo.characterInfo[i].character;
-                    if (char.IsLetterOrDigit(c) && sonnees++ % 3 == 0 && Sons.Instance) Sons.Instance.JouerTexte(voixActive.son, voixActive.volume, UnityEngine.Random.Range(.92f, 1.08f));
+                    if (char.IsLetterOrDigit(c) && sonnees++ % 3 == 0 && Sons.Instance) Sons.Instance.Ecrire(voixActive.son, voixActive.volume, UnityEngine.Random.Range(.92f, 1.08f));
                     bool fin = i + 1 >= lettres || char.IsWhiteSpace(zone.textInfo.characterInfo[i + 1].character);
                     if (!fin) continue;
                     if (",;:".IndexOf(c) >= 0) pause = .15f; else if (".!?\u2026".IndexOf(c) >= 0) pause = .3f; else continue;

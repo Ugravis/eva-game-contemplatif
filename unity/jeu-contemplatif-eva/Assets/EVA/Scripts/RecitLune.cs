@@ -15,6 +15,7 @@ namespace Eva
         public Interactif console;
         [Tooltip("Gauche, centre, droite.")] public Renderer[] ecrans;
         public AudioClip instant; [Tooltip("Alarme des ecrans, de plus en plus pressee, coupee quand le dernier s'eteint.")] public AudioClip bips; [Tooltip("Sifflement dans les oreilles, coeur et souffle, derriere le blanc.")] public AudioClip acouphene;
+        [Tooltip("Musique du dernier instant, calee sur lui : elle rompt a 16 s.")] public AudioClip musiqueInstant; [Tooltip("La planete cede.")] public AudioClip rupture; [Tooltip("La salle vibre, de plus en plus.")] public AudioClip tremblement; [Tooltip("Poussiere qui tombe du plafond.")] public ParticleSystem poussiere;
 
         [Header("Salle : cristaux")]
         public Interactif[] cristaux; [Tooltip("Bulle du logement : visible tant qu'il est vide, ou un cristal en main.")] public Interactif logement; public AudioClip[] souvenirs; public Transform socle; public Renderer lueurSocle; public AudioClip sonPose;
@@ -83,8 +84,11 @@ namespace Eva
         static readonly int IdPlanete = Shader.PropertyToID("_PlaneteInstant");
         const float Cassure = 13.5f, Montee = 14.5f, Plein = 16f; static readonly float[] Morts = { 8.2f, 9.6f, 11f };      // memes temps que Dernier_Instant et Bips_Instant, dans jeu_sons.py
         static float Doux(float x) => Mathf.SmoothStep(0f, 1f, x);
-        static void Planete(float fermee, float fissures, float intacte) => Shader.SetGlobalVector(IdPlanete, new Vector4(fermee, fissures, intacte, 0f));
-        AudioSource voixInstant, voixBips; bool socleMort;
+        static void Planete(float fermee, float fissures, float intacte, float choc = 0f) => Shader.SetGlobalVector(IdPlanete, new Vector4(fermee, fissures, intacte, choc));
+        /// <summary>Ecartement des morceaux une fois le dernier instant revecu : la planete reste ainsi, la plus brisee, jusqu'a ce qu'on le relance ou que l'on quitte la lune.</summary>
+        public const float Brisee = -1.15f; bool cassee; float Repos => cassee ? Brisee : 0f;
+        AudioSource voixInstant, voixBips, voixSalle; bool socleMort; float prochaineVibration;
+        void Trembler(float force) { if (force <= 0f || Time.time < prochaineVibration) return; prochaineVibration = Time.time + .14f; foreach (var h in new[] { J.mainGauche, J.mainDroite }) if (h.TryGetComponent<Main>(out var m)) m.Vibrer(force, .09f); }
 
         /// <summary>
         /// Le dernier instant. La planete redevient entiere ; les ecrans s'affolent et meurent un a un, le son s'etouffe ; la planete se fissure de violet ;
@@ -93,19 +97,19 @@ namespace Eva
         /// </summary>
         IEnumerator Instant()
         {
-            revit = true; console.ouvert = false; ambiance.Imposer("Instant", 1f); voixInstant = Son(instant, console.Centre + Vector3.up, .8f, 40f); voixBips = Son(bips, ecrans[1].bounds.center, .6f, 40f); Dire("L-04", 6.4f);
+            revit = true; console.ouvert = false; float depart = Repos; cassee = false; bool emis = false; ambiance.Imposer("Instant", 3f); if (Sons.Instance) Sons.Instance.JouerMorceau(musiqueInstant, 1f); voixSalle = Son(tremblement, console.Centre + Vector3.up * 2.5f, .9f, 40f); voixInstant = Son(instant, console.Centre + Vector3.up, .8f, 40f); voixBips = Son(bips, ecrans[1].bounds.center, .6f, 40f); Dire("L-04", 6.4f);
             for (float t = 0f; t < Plein; t += Time.deltaTime)
             {
                 if (!Ici()) { Finir(); yield break; }
                 for (int k = 0; k < ecrans.Length; k++) { if (t < Morts[k]) Ecran(k, Mathf.Clamp01((t - .3f - k * .4f) / .8f), 1.2f + .09f * t, Mathf.Clamp01((t - 3.5f) / 4f)); else Teinter(ecrans[k], Color.black); }
-                socleMort = t > 12f; float f = Mathf.Clamp01((t - 5f) / (Cassure - 5f)); Planete(Doux(t / 3.2f) - .10f * f, Mathf.Pow(f, 1.5f), Doux((t - .4f) / 2.6f));
+                socleMort = t > 12f; float f = Mathf.Clamp01((t - 5f) / (Cassure - 5f)); Planete(Mathf.Lerp(depart, 1f, Doux(t / 3.2f)) - .10f * f, Mathf.Pow(f, 1.5f), Doux((t - .4f) / 2.6f)); Trembler(t < Cassure ? .05f + .40f * f * f : .10f); if (!emis && t > 6f) { emis = true; poussiere.Play(); }
                 Eclairage(.58f * Doux(t / 2.5f) + .35f * Doux((t - 7.5f) / 4f), 0f); J.Eblouir(.95f * Doux((t - Montee) / (Plein - Montee))); yield return null;
             }
-            if (Sons.Instance) Sons.Instance.JouerTexte(acouphene, .8f); bool dit = false;
+            if (Sons.Instance) Sons.Instance.JouerTexte(acouphene, .8f); Son(rupture, Tete + Vector3.up * 3f, 1f, 60f); cassee = true; bool dit = false;
             for (float t = 0f; t < 15f; t += Time.deltaTime)
             {
                 if (!Ici()) { Finir(); yield break; }
-                float r = Mathf.Clamp01((t - .8f) / 14.2f); if (t < .8f) Planete(.9f, 1f, 1f); else Planete(.72f * (1f - r) * (1f - r), (1f - r) * (1f - r), 0f);      // derriere le blanc, elle a cede ; puis ses morceaux s'en vont, lentement
+                float r = Mathf.Clamp01((t - .8f) / 14.2f); if (t < .8f) Planete(.9f, 1f, 1f); else Planete(Mathf.Lerp(.72f, Brisee, 1f - (1f - r) * (1f - r) * (1f - r)), (1f - r) * (1f - r), 0f, Mathf.Exp(-(t - .8f) / 3.5f)); Trembler(.9f * Mathf.Exp(-t / 1.1f) - .04f);      // derriere le blanc, elle a cede ; puis ses morceaux s'en vont, et ne reviennent plus
                 J.Eblouir(.95f * (1f - Doux((t - 1.5f) / 4.5f))); if (!dit && t > 7f) { dit = true; Dire("L-06"); }
                 float jour = Doux((t - 10f) / 5f); Eclairage(.93f * (1f - jour), 0f); foreach (var e in ecrans) Teinter(e, new Color(0f, 0f, 0f, 1f - jour)); socleMort = t < 10f; yield return null;
             }
@@ -113,7 +117,7 @@ namespace Eva
         }
         static bool Ici() => J && J.ZoneActive == 1;
         void Eclairage(float moins, float plus) { reglage = new Vector4(moins, plus, 0f, 0f); Shader.SetGlobalVector(IdReglage, reglage); }
-        void Finir() { Eclairage(0f, 0f); Planete(0f, 0f, 0f); if (J) J.Eblouir(0f); socleMort = false; Taire(voixInstant, instant); Taire(voixBips, bips); foreach (var e in ecrans) Teinter(e, Color.clear); System.Array.Clear(sauts, 0, 3); if (ambiance.impose == "Instant") ambiance.Imposer("", 5f); console.ouvert = true; revit = false; }
+        void Finir() { Eclairage(0f, 0f); Planete(Repos, 0f, 0f); poussiere.Stop(); if (J) J.Eblouir(0f); socleMort = false; Taire(voixInstant, instant); Taire(voixBips, bips); Taire(voixSalle, tremblement); foreach (var e in ecrans) Teinter(e, Color.clear); System.Array.Clear(sauts, 0, 3); if (ambiance.impose == "Instant") ambiance.Imposer("", 5f); console.ouvert = true; revit = false; }
 
         static void Taire(AudioSource s, AudioClip c) { if (s && s.isPlaying && s.clip == c) s.Stop(); }
 

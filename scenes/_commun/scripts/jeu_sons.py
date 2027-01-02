@@ -466,6 +466,54 @@ def Promesse_Rester():      # une place animee : de l'eau, un luth, des pas, une
     [pose(s, pince(f, 2.4), t, .55) for t, f in ((2.9, RE2 * 4), (3.6, LA2 * 2), (4.3, FA2 * 4 * 2 ** (1 / 12)), (5., LA2 * 2), (6.4, SOL2 * 2), (7.1, RE2 * 4), (7.8, SIB2 * 2 * 2 ** (1 / 12)), (8.5, LA2 * 2))]; return bords(.7 * norme(s) * env(x, (0, 0), (1, 1), (10.5, 1), (d, 0)), .01, .8)
 def Vent_Monte(): d = 7; x = tt(d); return bords(.7 * norme(bruit(d, 180, 1100, 1) * lent(d, 1.5, .5, 1) * np.sin(np.pi * x / d) ** 1.3 + .3 * bruit(d, 1200, 4200, 1) * np.sin(np.pi * x / d) ** 3), .02, 1.)
 
+# ---------------------------------------------------------------- Ecran titre, menu, et les deux moments forts
+def Musique_Titre():      # 64 s en boucle, des le lancement et dans les menus : trois notes posent la question, la quatrieme ne vient jamais. Peu de medium, pour lire au calme
+    b = Boucle(64)
+    for i, ac in enumerate(((RE2, LA2, RE2 * 2), (SIB2 / 2, FA2, RE2 * 2), (FA2 / 2, DO3, LA2 * 2), (SOL2 / 2, RE2, SIB2 * 2)) * 2):
+        for k, f in enumerate(ac): b.pose(nappe(13, f, 420 + 60 * (i % 4)), i * 8 - 2.5, .135 / (1 + .3 * k), (-.45, .45, 0)[k], .7)
+        b.pose(voix(10.5, ac[1]), i * 8 - 1, .040, (-.35, .35)[i % 2], 1.3)
+    for t0, v in ((3., .16), (35., .19)):
+        for t, f, pan in ((0, RE2 * 4, -.15), (3.4, LA2 * 2, .15), (6.8, SOL2 * 2, 0)): b.pose(motif(f, 7), t0 + t, v, pan, 1.5)
+    for t, f in ((18, FA2 * 4), (21, RE2 * 4), (26, LA2 * 2), (50, DO3 * 4), (53, LA2 * 4), (58, FA2 * 4)): b.pose(bol(f, 7), t, .045, R.uniform(-.6, .6), 1.2)
+    for t, f in ((8, RE2 * 2), (16, SIB2), (24, FA2 * 2), (40, RE2 * 2), (48, SIB2), (56, SOL2)): b.pose(pince(f), t, .085, -.3, .9)
+    return b.fini(6.5, 2400)
+def Musique_Rencontre():      # 48 s en boucle, sous les voix des trois figures : elle prend la suite de Revelation, meme accord, sans trou
+    b = Boucle(48)
+    for i, ac in enumerate((CIEL[0], CIEL[1], CIEL[2], CIEL[3], CIEL[0], CIEL[2])):
+        choeur_(b, i * 8 - 2.5, 13, ac, .12, 1.2); [b.pose(nappe(13, f, 900), i * 8 - 2.5, .095 / (1 + .25 * k), (-.45, .45, 0)[k], .7) for k, f in enumerate(ac[:3])]
+        for k in range(4): b.pose(pince(ac[(k * 2 + i) % len(ac)] * 2, 4.), i * 8 + k * 2, .040, .3 - .2 * k, 1.)
+    for t, f in ((4, RE2 * 4), (20, LA2 * 2), (36, SOL2 * 2)): b.pose(motif(f, 6), t, .07, 0, 1.3)
+    return b.fini(7, 2800)
+def Musique_Instant():      # 36 s, jouee une fois avec le dernier instant (RecitLune.Instant) : la peur monte jusqu'a 13,5 s, se fige sans jamais se taire, rompt a 16 s, puis pleure
+    b = Boucle(46); d = 14.; x = tt(d); m = (x / d) ** 1.6
+    for k, (a, z) in enumerate(((RE2, RE2 * 2), (RE2 * 1.5, RE2 * 2 * 2 ** (1 / 12)), (RE2 * 2, FA2 * 2 * 2 ** (1 / 12)), (LA2 * 2, RE2 * 8), (SIB2 * 2, RE2 * 8 * 2 ** (1 / 12)))):      # des cordes glissent, chacune vers une note voisine de l'autre
+        f = a * (z / a) ** ((x / d) ** 2.2); s = sum(glisse(f * q * h) / h ** 1.1 for q in (.997, 1.004) for h in (1, 2, 3, 4, 5)); b.pose(norme(s) * (.12 + .88 * m) * (1 - .55 * lent(d, 7, 0, 1) * m), 0, .135, (-.6, .6, -.3, .3, 0)[k], .8)
+    t, e = .6, 1.75
+    while t < 13.4: k = t / 13.4; b.pose(coup(38 + 6 * k, 1.8), t, .24 + .46 * k, 0, .6); b.pose(coup(46, 1.2), t + .24, .13 + .25 * k, .1, .5); t += e; e = max(.52, e * .89)
+    for t, ac, v in ((3.4, (RE2 / 2, RE2, LA2), .20), (7.6, (SIB2 / 2, RE2, FA2 * 2), .28), (10.6, (RE2 / 2 * 2 ** (1 / 12), SOL2, SIB2, RE2 * 2 * 2 ** (1 / 12)), .38)): [b.pose(cuivre(3.1, f), t, v / (1 + .15 * k), (-.4, .4, 0, .2)[k], .7) for k, f in enumerate(ac)]
+    choeur_(b, 5.5, 9., (RE2 * 2, FA2 * 2, LA2 * 2), .13, 1.3); choeur_(b, 9., 5.6, (RE2 * 4, RE2 * 4 * 2 ** (1 / 12)), .12, 1.5)
+    y = tt(3.4); fil = norme(np.sin(PI2 * LA2 * 16 * y) + .6 * np.sin(PI2 * LA2 * 16 * 1.0035 * y) + .5 * bruit(3.4, 2500, 5200, 1)) * env(y, (0, 0), (.3, .7), (2.3, 1), (3.4, 0)); b.pose(fil, 13.1, .060, 0, 1.3); b.pose(nappe(4.6, RE2 / 2, 150), 12.6, .24, 0, .3)      # tout retient son souffle : un fil aigu, un fond grave, le coeur
+    for k in range(3): b.pose(coup(44, .7), 13.75 + k * .78, .26, 0, .3); b.pose(coup(40, .6), 14.02 + k * .78, .17, 0, .3)
+    b.pose(bruit(1.5, 200, 3800, 1) * (tt(1.5) / 1.5) ** 3, 14.5, .22, 0, .9)
+    b.pose(coup(30, 6.), 16., 1.35, 0, 1.1); b.pose(coup(47, 3.4), 16.03, .7, -.2, .9); b.pose(coup(30, 4.), 18.3, .55, .2, 1.)
+    for k, f in enumerate((RE2 / 2, RE2, LA2, RE2 * 2, FA2 * 2, LA2 * 2)): b.pose(cuivre(5.6, f), 15.9, .30 / (1 + .12 * k), (-.5, .5, -.25, .3, -.1, .15)[k], .9)
+    choeur_(b, 15.7, 9., (RE2, LA2, RE2 * 2, FA2 * 2), .24, 1.5)
+    for t, ac, v in ((20., (SIB2 / 2, FA2, RE2 * 2), .13), (25.5, (SOL2 / 2, RE2, SIB2 * 2), .12), (30.5, (RE2 / 2, LA2, FA2 * 2), .12)): [b.pose(nappe(9.5, f, 620), t, v / (1 + .25 * k), (-.45, .45, 0)[k], .8) for k, f in enumerate(ac)]; b.pose(voix(8.5, ac[1]), t + .4, .07, .1, 1.3)
+    for t, f, d in ((21., LA2 * 4, 2.6), (23.6, SOL2 * 4, 2.2), (25.8, FA2 * 4, 3.4), (30., RE2 * 4, 4.6)): b.pose(flute(d, f), t, .085, .15, 1.3)
+    s = b.fini(7, 3600)[:36 * SR]; return s * env(tt(36), (0, 1), (32, 1), (36, 0))[:, None]
+def Rupture():      # 9 s, a 16 s du dernier instant : la planete cede. Un choc que l'on sent, la roche qui se dechire de proche en proche, puis une pluie de pierres, tres loin
+    d = 9; x = tt(d); s = np.zeros(d * SR); pose(s, coup(26, 5.), 0, 1.5); pose(s, glisse(70 * np.exp(-tt(3.) / .5) + 24) * np.exp(-tt(3.) / 1.1), .02, 1.)
+    s += .9 * bruit(d, 24, 150, 1) * np.exp(-x / 2.2) * lent(d, 5, .4, 1) + .30 * bruit(d, 150, 1500, 1) * np.exp(-x / .9)
+    for k, t in enumerate((.35, .8, 1.15, 1.9, 2.5, 3.5, 4.7)): pose(s, filtre(frappe(METAL(R.uniform(44, 90), 16, .45), 2., .02, 900), 0, 700, 1), t, .75 / (1 + .28 * k)); pose(s, filtre(grincement(1.5, 42, 8, 70), 0, 1100, 1), t + .1, .5 / (1 + .3 * k))
+    for _ in range(70): t = 1.2 + 6.6 * R.random() ** 1.5; pose(s, filtre(frappe([(R.uniform(180, 720) * m, a, .03) for m, a in ((1, 1), (2.3, .5))], .2, .005, 2200), 0, 1800, 1), t, R.uniform(.03, .15) * (1 - t / 9))
+    return bords(.95 * norme(np.tanh(1.2 * s)), .002, 1.5)
+def Salle_Tremble():      # 14 s : la salle de controle vibre de plus en plus, le metal force, la poussiere tombe
+    d = 14; x = tt(d); m = (x / d) ** 1.4; s = m * (bruit(d, 28, 110, 2) * lent(d, 9, .3, 1) + .35 * bruit(d, 300, 2200, 1) * lent(d, 12, 0, 1) ** 3)
+    for t, v in ((4., .25), (6.7, .35), (8.6, .45), (10.1, .55), (11.3, .65), (12.4, .8)): pose(s, grincement(1.5, R.uniform(14, 24), R.uniform(28, 46), R.uniform(70, 150)), t, v * .7); pose(s, frappe(METAL(R.uniform(90, 200), 14, .3), 1.), t + .2, v * .5)
+    return bords(.8 * norme(s), .4, .5)
+def Papier():      # 1,1 s : un grand papier que l'on deroule
+    d = 1.1; x = tt(d); s = bruit(d, 1100, 8500, 1) * lent(d, 46, .05, 1) ** 2 * env(x, (0, 0), (.08, .7), (.7, 1), (.86, .25), (d, 0)); pose(s, bruit(.08, 400, 3000, 1) * np.exp(-tt(.08) / .02), .84, .8); return bords(.5 * norme(s), .004, .1)
+
 # ---------------------------------------------------------------- Gestes communs
 def Toucher(): return bords(.6 * norme(frappe(METAL(900, 8, .03), .16) + corps([(RE2 * 8, .6, .05)], .16)), .001, .04)
 def Saisir(): d = .22; x = tt(d); return bords(.5 * norme(bruit(d, 500, 4500) * np.exp(-((x - .05) / .035) ** 2) + .6 * np.sin(PI2 * 190 * x) * np.exp(-x / .03)), .002, .05)

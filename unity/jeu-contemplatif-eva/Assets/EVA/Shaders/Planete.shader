@@ -25,7 +25,7 @@ Shader "EVA/Planete"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Peau_ST, _Impact, _Jour; float _Duree;
             CBUFFER_END
-            float4 _PlaneteInstant;      // RecitLune, dernier instant revecu : x plaques refermees, y fissures violettes, z peau intacte ; zero ailleurs
+            float4 _PlaneteInstant;      // RecitLune, dernier instant revecu : x plaques refermees, y fissures violettes, z peau intacte, w onde de choc ; zero ailleurs. x negatif : plus brisee qu'a l'arrivee
             struct Entree { float4 pos : POSITION; float3 n : NORMAL; float4 a : TEXCOORD0; float4 b : TEXCOORD1; float4 c : TEXCOORD2; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Sortie { float4 pos : SV_POSITION; float4 a : TEXCOORD0; float3 p : TEXCOORD1; half4 l : TEXCOORD2; UNITY_VERTEX_OUTPUT_STEREO };      // l : jour, bord de la boule, onde, distance a l'impact
             float3 Tourner(float3 v, float3 axe, float w) { float s, c; sincos(w, s, c); return v * c + cross(axe, v) * s + axe * dot(axe, v) * (1 - c); }
@@ -39,7 +39,9 @@ Shader "EVA/Planete"
                 {
                     float loin = 1 - .55 * exp(-t / _Duree); loin *= ferme;                                   // deja brisee a l'arrivee, et jamais immobile
                     float souffle = sin(t * .21 - d * 3.2 + e.b.w * .25) * exp(-d * .9) * ferme;          // le coeur pousse, la croute se souleve
-                    p = e.b.xyz + Tourner(p - e.b.xyz, axe, e.c.w * (loin + .05 * souffle)) + e.c.xyz * loin + normalize(e.b.xyz) * .014 * souffle;
+                    // Va-et-vient : chaque morceau a son rythme, de 13 a 22 s. On le voit en s'arretant pour regarder ; l'etat de la planete, lui, ne change pas.
+                    float h = frac(e.b.w * 3.7), va = sin(t * lerp(.28, .48, h) + e.b.w * 2.3) * saturate(ferme), vient = sin(t * lerp(.22, .36, 1 - h) + e.b.w * 4.1) * saturate(ferme);
+                    p = e.b.xyz + Tourner(p - e.b.xyz, axe, e.c.w * (loin + .05 * souffle + .15 * vient)) + e.c.xyz * (loin + .12 * va) + normalize(e.b.xyz) * (.014 * souffle + .015 * va + .05 * _PlaneteInstant.w * sin(d * 7 - t * 3));
                 }
                 else if (e.a.w < 2.5)
                 {

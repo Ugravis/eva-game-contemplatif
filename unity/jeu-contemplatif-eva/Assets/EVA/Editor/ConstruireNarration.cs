@@ -78,6 +78,18 @@ namespace Eva.Outils
             m.SetVertices(v); m.SetUVs(0, t); m.SetNormals(n); m.SetColors(Enumerable.Repeat(Color.white, v.Count).ToArray()); m.SetTriangles(tri, 0); m.RecalculateTangents(); m.RecalculateBounds(); EditorUtility.SetDirty(m); return m;
         }
 
+        /// <summary>Ecran cintre vu depuis -z : arc de largeur l, de rayon r, ses cotes avancent vers le joueur. bx, by : part de l'image qui se fond dans le noir, sur chaque bord.</summary>
+        static Mesh Cintre(string nom, float l, float h, float r, float bx, float by)
+        {
+            const int N = 48, K = 20; var m = Actif(R + "Maillages/" + nom + ".asset", () => new Mesh { name = nom }); m.Clear(); var v = new List<Vector3>(); var u = new List<Vector2>(); var c = new List<Color>(); var t = new List<int>(); float Doux(float x) { x = Mathf.Clamp01(x); return x * x * x * (x * (x * 6f - 15f) + 10f); }
+            for (int y = 0; y <= K; y++) for (int x = 0; x <= N; x++)
+            {
+                float a = x / (float)N, b = y / (float)K, w = (a - .5f) * l / r; v.Add(new Vector3(Mathf.Sin(w) * r, (b - .5f) * h, (Mathf.Cos(w) - 1f) * r)); u.Add(new Vector2(a, b)); c.Add(new Color(1, 1, 1, Doux(Mathf.Min(a, 1f - a) / bx) * Doux(Mathf.Min(b, 1f - b) / by)));
+                if (x < N && y < K) { int i = y * (N + 1) + x, j = i + N + 1; t.AddRange(new[] { i, j, i + 1, i + 1, j, j + 1 }); }
+            }
+            m.SetVertices(v); m.SetUVs(0, u); m.SetColors(c); m.SetNormals(v.Select(_ => Vector3.back).ToList()); m.SetTriangles(t, 0); m.RecalculateBounds(); EditorUtility.SetDirty(m); return m;
+        }
+
         /// <summary>Demi-sphere vue depuis -z, avec l'image posee a plat dessus : une planete en relief, de diametre 1, pour un quart du relief reel d'une boule.</summary>
         static Mesh Globe(string nom)
         {
@@ -194,7 +206,7 @@ namespace Eva.Outils
             me.halo = Rendu(Vide("Halo", mp), carre, Interface("Menu_Halo", me.astres, 4111, true, false)); me.anneau = Rendu(Vide("Anneau", mp), carre, Interface("Menu_Anneau", me.astres, 4113, true, false)); var ma = Interface("Menu_Ligne", me.astres, 4112, true, false);
             TextMeshPro Mot(string nom, float em, Color c) { var q = Texte(nom, mp, Vector3.zero, new Vector2(.5f, .06f), em, TextAlignmentOptions.Center, police); q.fontSharedMaterial = lettres; q.color = c; return q; }
             me.titre = Mot("Titre", .037f, clair); me.note = Mot("Note", .0175f, lilas); me.message = Mot("Message", .0202f, clair);
-            me.musiqueFin = Son("Musique_Fin"); me.lignes = new Menu.Ligne[8]; for (int k = 0; k < me.lignes.Length; k++) { var q = Vide("Ligne_" + (k + 1), mp).transform; var e = Texte("Texte", q, Vector3.zero, new Vector2(.26f, .05f), .0245f, TextAlignmentOptions.Left, police); e.fontSharedMaterial = lettres; me.lignes[k] = new Menu.Ligne { racine = q, astre = Rendu(Vide("Astre", q), globe, ma), texte = e }; }
+            me.musiqueFin = Son("Musique_Fin"); me.musiqueTitre = Son("Musique_Titre"); me.lignes = new Menu.Ligne[8]; for (int k = 0; k < me.lignes.Length; k++) { var q = Vide("Ligne_" + (k + 1), mp).transform; var e = Texte("Texte", q, Vector3.zero, new Vector2(.26f, .05f), .0245f, TextAlignmentOptions.Left, police); e.fontSharedMaterial = lettres; me.lignes[k] = new Menu.Ligne { racine = q, astre = Rendu(Vide("Astre", q), globe, ma), texte = e }; }
             me.curseur = Rendu(Vide("Curseur", mp), Plat("Menu_Curseur", .018f, .018f, new Rect(0, 0, 1, 1)), Interface("Menu_Curseur", Tex("Interface_Nuage"), 4121, true, false)); var ry = Vide("Rayon", me.transform).AddComponent<LineRenderer>(); me.rayon = ry; ry.useWorldSpace = true; ry.positionCount = 2; ry.startWidth = .0035f; ry.endWidth = .0022f; ry.numCapVertices = 2; ry.sharedMaterial = Interface("Menu_Rayon", null, 4119, true, false); ry.startColor = new Color(.80f, .70f, 1f, 0f); ry.endColor = new Color(.86f, .78f, 1f, .9f); ry.shadowCastingMode = ShadowCastingMode.Off; ry.lightProbeUsage = LightProbeUsage.Off; ry.reflectionProbeUsage = ReflectionProbeUsage.Off; ry.enabled = false;
             mp.localScale = Vector3.one * Menu.Echelle; me.sonSurvol = Son("Cran"); me.sonChoix = Son("Declic"); me.sonOuvrir = Son("Panneau");
             me.scenes = new[] { N(ConstruireScenes.S1, "1. Le temple ancien"), N(ConstruireScenes.S2, "2. La cité"), N(ConstruireScenes.S3, "3. La lune"), N(ConstruireScenes.S4, "4. Le temple des airs") }; mp.gameObject.SetActive(false);
@@ -653,9 +665,9 @@ namespace Eva.Outils
             var i = Vide("Introduction", racine).AddComponent<Introduction>(); var t = i.transform; i.capsule = capsule; i.ambiance = am; i.recit = re; i.bouton = bouton;
             i.impact = Son("Impact"); i.acouphene = Son("Acouphene"); i.coeur = Son("Coeur"); i.souffle = Son("Souffle"); i.relais = Son("Relais"); i.verrou = Son("Verrou"); i.sifflement = Son("Sifflement"); i.echo = Son("Echo_Caverne");
 
-            // Ecran du film : 4,5 m de large, par-dessus le noir.
+            // Ecran du film, par-dessus le noir : 6,2 m de large a 4 m, legerement courbe, et ses bords se fondent dans le noir. Aucun cadre visible.
             var clip = AssetDatabase.LoadAssetAtPath<UnityEngine.Video.VideoClip>(R + "Film/Film_Crash.mp4"); if (!clip) Debug.LogError("Film absent : " + R + "Film/Film_Crash.mp4");
-            var f = Vide("Ecran_Film", t); i.ecranFilm = Rendu(f, Plat("Ecran_Film", 4.5f, 4.5f * 536f / 1280f, new Rect(0, 0, 1, 1)), Interface("Film", null, 4050, true, false)); i.ecranFilm.enabled = false;
+            var f = Vide("Ecran_Film", t); i.ecranFilm = Rendu(f, Cintre("Ecran_Film", 6.2f, 6.2f * 536f / 1280f, 4.6f, .085f, .13f), Interface("Film", null, 4050, true, false)); i.ecranFilm.enabled = false;
             var s = f.AddComponent<AudioSource>(); s.playOnAwake = false; s.spatialBlend = 0f; s.reverbZoneMix = 0f; s.priority = 0; i.sonFilm = s;
             var v = f.AddComponent<UnityEngine.Video.VideoPlayer>(); v.playOnAwake = false; v.waitForFirstFrame = true; v.skipOnDrop = true; v.isLooping = false; v.source = UnityEngine.Video.VideoSource.VideoClip; v.clip = clip; v.renderMode = UnityEngine.Video.VideoRenderMode.RenderTexture; v.audioOutputMode = UnityEngine.Video.VideoAudioOutputMode.AudioSource; v.controlledAudioTrackCount = 1; v.EnableAudioTrack(0, true); v.SetTargetAudioSource(0, s); i.film = v;
 

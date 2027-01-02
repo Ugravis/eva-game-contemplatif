@@ -55,8 +55,8 @@ namespace Eva
         /// <summary>La musique se tait et la lumiere baisse, puis un grand accord se leve : les figures apparaissent a son sommet (Montee). Le cortege continue sans rien voir ; trois figures se tournent vers le joueur.</summary>
         IEnumerator Rencontre()
         {
-            rencontre = true; ambiance.Imposer("Rencontre", 1.5f); Son(presence, medaillon.Centre + Vector3.up * 1.5f, .9f, 20f);
-            bool grand = !PortesOuvertes; yield return null; yield return null; if (grand && Sons.Instance) Sons.Instance.JouerMorceau(revelation, 1f);
+            rencontre = true; ambiance.Imposer("Rencontre", 3.5f); Son(presence, medaillon.Centre + Vector3.up * 1.5f, .9f, 20f);
+            bool grand = !PortesOuvertes; yield return null; yield return null; if (grand) StartCoroutine(Musique()); else if (Sons.Instance) Sons.Instance.LancerMusique(3f);
             float montee = grand ? Montee : 3f; for (float t = 0f; t < montee + 2.5f; t += Time.deltaTime)
             {
                 if (t < montee || grand) { recueillis.apparition = Mathf.Max(recueillis.apparition, Mathf.SmoothStep(0f, 1f, (t - montee + 3f) / 3f)); for (int k = 0; k < cercles.Length; k++) Lueur(cercles[k], Mathf.Clamp01((t - k * montee * .25f) / 1.2f)); }
@@ -65,6 +65,12 @@ namespace Eva
             Shader.SetGlobalVector(IdReglage, Vector4.zero); recueillis.apparition = 1f; foreach (var id in new[] { "V-02", "V-03", "J-03", "J-04", "J-05" }) Dire(id, .2f);
             var x = Textes.Instance; yield return new WaitForSeconds(1f); for (float t = 0f; t < 60f && x && (x.Parle || x.EnAttente("J-05")); t += Time.deltaTime) yield return null;
             ambiance.Imposer("", 5f); PortesOuvertes = true; rencontre = false; yield return Duree(4f, k => { foreach (var r in cercles) Lueur(r, 1f - .6f * k); });
+        }
+
+        /// <summary>La revelation s'eteint au bout de 24 s, et les figures parlent plus longtemps : la boucle de la rencontre prend le relais avant, sur le meme accord. Il n'y a plus de trou.</summary>
+        IEnumerator Musique()
+        {
+            if (!Sons.Instance) yield break; Sons.Instance.JouerMorceau(revelation, 1f); yield return new WaitForSeconds(15.5f); if (rencontre && ambiance.impose == "Rencontre") Sons.Instance.LancerMusique(6f);
         }
 
         IEnumerator Flamme(int k)

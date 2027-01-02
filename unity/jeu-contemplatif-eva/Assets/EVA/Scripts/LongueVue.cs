@@ -13,6 +13,9 @@ namespace Eva
         public const int Couche = 30;
         /// <summary>Couche de l'image : jamais filmee par la longue-vue elle-meme.</summary>
         public const int CoucheEcran = 29;
+        /// <summary>Textes, points, bulles et menus : la longue-vue ne les filme pas. Sans cela, la replique affichee sous le regard apparaissait une seconde fois, enorme, en visant vers le bas.</summary>
+        public const int CoucheInterface = 28;
+        public static void HorsLunette(Transform t) { foreach (var x in t.GetComponentsInChildren<Transform>(true)) x.gameObject.layer = CoucheInterface; }
         public Interactif objet; public Camera vue; public Renderer image; public float demi = .15f; public int definition = 1024;
         [Tooltip("Ce qu'il faut trouver : direction dans le monde, et demi-angle admis, en degres.")] public Vector3 cible; public float marge = 4f;
         [Tooltip("Dite en portant la longue-vue a l'oeil : quoi viser.")] public string replique = ""; [Tooltip("Dite quand la cible est trouvee : ce que l'on voit.")] public string decouverte = ""; public AudioClip son, sonPose;
@@ -26,7 +29,7 @@ namespace Eva
         /// <summary>La cible a ete trouvee depuis que la longue-vue est a l'oeil.</summary>
         public bool Trouvee { get; private set; }
 
-        void Awake() { objet.pose = Ranger; objet.revient = true; bloc = new MaterialPropertyBlock(); champ = vue.fieldOfView; vue.enabled = false; Montrer(); }
+        void Awake() { objet.pose = Ranger; objet.revient = true; bloc = new MaterialPropertyBlock(); champ = vue.fieldOfView; vue.cullingMask &= ~(1 << CoucheInterface | 1 << CoucheEcran); vue.enabled = false; Montrer(); }
         void Start() { var c = Joueur.Instance ? Joueur.Instance.tete.GetComponent<Camera>() : null; if (c) { c.cullingMask &= ~(1 << Couche); principale = c; portee = c.farClipPlane; } }
 
         /// <summary>Lachee pres de son pied, elle y retourne seule, couchee et du bon cote. Ailleurs, elle tombe.</summary>

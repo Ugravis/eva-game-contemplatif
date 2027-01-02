@@ -53,7 +53,7 @@ namespace Eva.Outils
                 }
                 // Les fins n'ont pas de dalle : elles attendent le geste du joueur, puis le noir, l'ecran de fin, le bouton. Ici, l'introduction est sautee.
                 yield return Geste(fin == ConstruireScenes.FinRentrer); var m = Menu.Instance; float t0 = Time.time; while (!m.FinPrete && Time.time - t0 < 90f) yield return null; float duree = Time.time - t0;
-                Verifier(m.FinPrete && SceneManager.GetActiveScene().name == fin, $"{fin} : ecran de fin {duree:F0} s apres le geste"); Verifier(m.Prendre("Revenir au menu"), "bouton : revenir au menu");
+                Verifier(m.FinPrete && SceneManager.GetActiveScene().name == fin, $"{fin} : ecran de fin {duree:F0} s apres le geste"); Verifier(m.Prendre("Continuer"), "bouton : continuer");
                 t0 = Time.time; while (SceneManager.GetActiveScene().name != ConstruireScenes.S1 && Time.time - t0 < 30f) yield return null; while (Menu.Instance.Actuelle != Menu.Page.Depart && Time.time - t0 < 60f) yield return null;
                 Verifier(Menu.Instance.Actuelle == Menu.Page.Depart, "menu principal, en attente de « Jouer »"); Introduction.sauter = true; Verifier(Menu.Instance.Prendre("Jouer"), "bouton : jouer"); yield return Pret(); Verifier(SceneManager.GetActiveScene().name == ConstruireScenes.S1, $"{fin} : retour a la scene 1"); yield return new WaitForSeconds(1f);
                 Aller(new Vector3(0, 0, -6.1f)); yield return null;      // en vrai, la consigne du lancement ramene le joueur au repere

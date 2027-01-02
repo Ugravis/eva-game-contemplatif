@@ -108,6 +108,8 @@ namespace Eva
         public Vector2 limites = new Vector2(-60f, 60f);
 
         public event Action<Interactif> Utilise, Saisi, Lache, Cale;
+        /// <summary>Tous les objets a la fois, pour le panneau en direct : l'un vient de servir, ou d'etre lache.</summary>
+        public static event Action<Interactif> Servi, Pose;
 
         /// <summary>Lumiere de la reponse, de 0 a 1.</summary>
         public float Eclat { get; private set; }
@@ -204,7 +206,7 @@ namespace Eva
             bool dire = replique != "" && (!DejaUtilise || redire);
             DejaUtilise = true;
             if (dire && Textes.Instance) Textes.Instance.Dire(replique, delaiReplique);
-            Utilise?.Invoke(this);
+            Utilise?.Invoke(this); Servi?.Invoke(this);
         }
 
         /// <summary>Distance d'un point au volume de l'objet, en metres.</summary>
@@ -294,7 +296,7 @@ namespace Eva
 
         public void Lacher(Vector3 vitesse, Vector3 rotation)
         {
-            Tenu = Actif = false; Tenant = null;
+            Tenu = Actif = false; Tenant = null; Pose?.Invoke(this);
             Degager(); if (pose != null && pose()) { Lache?.Invoke(this); return; }
             if (corps && Vector3.Distance(transform.position, posRepos) > PresDeSaPlace)
             {

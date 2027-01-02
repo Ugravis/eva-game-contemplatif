@@ -16,7 +16,7 @@ namespace Eva
         [Range(0, 1), Tooltip("Part de musique gardee pendant une replique.")] public float musiqueSousReplique = .4f;
         public AudioReverbZone salle;
 
-        const int NbPoints = 10;      // avec 2 musiques, 2 fonds et 2 textes : 16
+        const int NbPoints = 9;      // avec 2 musiques, 2 fonds, 2 sons sans place et 1 ecriture : 16
         // Priorite d'Unity : 0 est la plus haute.
         const int PTexte = 0, PInteraction = 40, PMusique = 90, PAmbiance = 160;
 
@@ -28,7 +28,8 @@ namespace Eva
             {
                 but = v; duree = Mathf.Max(.02f, d);
                 if (a.clip == c && (a.isPlaying || !c)) return;
-                (a, b) = (b, a); volB = volA; partB = Mathf.Max(volB, .01f); volA = 0f;
+                // Piste deja muette : ce qui s'eteint encore de l'autre cote garde son fondu, au lieu d'etre coupe net.
+                if (a.clip) { (a, b) = (b, a); volB = volA; partB = Mathf.Max(volB, .01f); } volA = 0f;
                 a.Stop(); a.clip = c; if (c) a.Play();
             }
             public void Avancer(float k)
@@ -41,7 +42,7 @@ namespace Eva
 
         class Point { public AudioSource s; public Ambiance.Source source; public float volume, prochain; public int priorite; }
 
-        Piste musique, fond; AudioSource texteA, texteB;
+        Piste musique, fond; AudioSource texteA, texteB, ecriture;
         Point[] libres; float[] reglage = new float[0], butReglage = new float[0], prochain = new float[0]; Point[] boucles = new Point[0];
         Ambiance.Lieu lieu; float baisse = 1f, dureeSources;
         public string LieuActif => lieu != null ? lieu.nom : "";
@@ -57,7 +58,7 @@ namespace Eva
             musique = new Piste { a = Creer("Musique A", PMusique), b = Creer("Musique B", PMusique) };
             fond = new Piste { a = Creer("Fond A", PAmbiance), b = Creer("Fond B", PAmbiance) };
             foreach (var s in new[] { musique.a, musique.b, fond.a, fond.b }) s.loop = true;
-            texteA = Creer("Textes A", PTexte); texteB = Creer("Textes B", PTexte);
+            texteA = Creer("Textes A", PTexte); texteB = Creer("Textes B", PTexte); ecriture = Creer("Ecriture", PTexte);
             libres = new Point[NbPoints];
             for (int i = 0; i < NbPoints; i++)
             {
@@ -95,7 +96,7 @@ namespace Eva
         public void LancerMusique(float duree = 3f) { if (lieu != null) musique.Passer(lieu.musique, lieu.volumeMusique, duree); }
 
         /// <summary>Morceau joue une fois a la place de la musique du lieu, qui prend la suite avec LancerMusique.</summary>
-        public void JouerMorceau(AudioClip c, float volume) => musique.Passer(c, volume, .05f);
+        public void JouerMorceau(AudioClip c, float volume, float duree = .05f) => musique.Passer(c, volume, duree);
 
         /// <summary>Change le volume d'une source du lieu, par son nom : 0 muette, 1 normale.</summary>
         public void Regler(string nom, float facteur) { if (lieu != null) for (int i = 0; i < reglage.Length; i++) if (lieu.sources[i].nom == nom) butReglage[i] = facteur; }
@@ -105,7 +106,10 @@ namespace Eva
         /// <summary>Son d'une interaction, a sa place dans l'espace.</summary>
         public AudioSource Jouer(AudioClip c, Vector3 pos, float volume = 1f, float portee = 12f) => Lancer(c, pos, volume * volumeInteractions, portee, PInteraction)?.s;
 
-        /// <summary>Son sans place dans l'espace : ecriture et panneau.</summary>
+        /// <summary>Lettre qui s'ecrit. Elle a sa propre source : plusieurs par seconde, elles coupaient les sons longs (motif, acouphene).</summary>
+        public void Ecrire(AudioClip c, float volume, float hauteur) { if (!c) return; ecriture.pitch = hauteur; ecriture.volume = volume * volumeTextes; ecriture.clip = c; ecriture.Play(); }
+
+        /// <summary>Son sans place dans l'espace : panneau, motif, coups.</summary>
         public void JouerTexte(AudioClip c, float volume, float hauteur = 1f)
         {
             if (!c) return; (texteA, texteB) = (texteB, texteA); texteA.pitch = hauteur; texteA.volume = volume * volumeTextes; texteA.clip = c; texteA.Play();

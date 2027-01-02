@@ -42,7 +42,7 @@ namespace Eva
             var t = new int[MaxPoints * 6];
             for (int i = 0; i < MaxPoints; i++) { int s = i * 4, k = i * 6; t[k] = s; t[k + 1] = s + 1; t[k + 2] = s + 2; t[k + 3] = s + 2; t[k + 4] = s + 1; t[k + 5] = s + 3; }
             maillage.triangles = t; maillage.bounds = new Bounds(Vector3.zero, Vector3.one * 10000f);
-            points.sharedMesh = maillage; rendu = points.GetComponent<MeshRenderer>(); rendu.enabled = false;
+            points.sharedMesh = maillage; rendu = points.GetComponent<MeshRenderer>(); rendu.enabled = false; LongueVue.HorsLunette(points.transform);
         }
 
         void OnDestroy() { if (Instance == this) Instance = null; }

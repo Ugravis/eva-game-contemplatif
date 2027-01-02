@@ -79,7 +79,7 @@
   { "id": "D-02", "voix": "ilvane", "texte": "Une lampe par fenêtre. C'est moi qui les ai demandées." },
   { "id": "D-03", "voix": "joueur", "texte": "Une note : « Ne pas déranger. Même pour manger. »" },
   { "id": "D-04", "voix": "joueur", "texte": "Un trait, de la ville à la lune. Et un seul mot : « Demain. »" },
-  { "id": "D-05", "voix": "joueur", "texte": "Un anneau dessiné sur une nappe. Même la tache de vin est recopiée." },
+  { "id": "D-05", "voix": "ilvane", "texte": "Mon premier anneau, dessiné sur une nappe de noce. Même la tache est recopiée." },
   { "id": "L-01", "voix": "joueur", "importante": true, "texte": "Non… La ville." },
   { "id": "G-01", "voix": "teour", "importante": true, "texte": "Je suis Téour. J'ai veillé sur ce qui restait." },
   { "id": "G-02", "voix": "joueur", "importante": true, "texte": "Ces gens n'ont pas bougé depuis ce jour-là." },

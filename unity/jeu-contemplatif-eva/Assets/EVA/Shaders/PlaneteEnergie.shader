@@ -29,7 +29,7 @@ Shader "EVA/Planete Energie"
                 {
                     half bord = saturate((2.45 - r) * .8); half k = exp(-max(0, r - 1) * 5.5); c = half3(.075, .10, .30) * k;
                     float2 h = p - float2(.34, 1.02); c += half3(.30, .13, .80) * exp(-dot(h, h) * 3.2) * (.35 + .65 * Rais(q, t)) * .75;      // la ou la faille atteint le bord
-                    float o = frac(t / 17) * 2.6 - .2; c += half3(.20, .10, .55) * saturate(1 - abs(d - o * 1.15) * 9) * exp(-o * .9) * .8; c *= bord;
+                    float o = frac(t / 17) * 2.6 - .2; c += half3(.20, .10, .55) * saturate(1 - abs(d - o * 1.15) * 9) * exp(-o * .9) * .8; c += half3(.55, .32, 1.1) * saturate(1 - abs(d - (1 - _PlaneteInstant.w) * 3.2) * 5) * _PlaneteInstant.w * 1.6; c *= bord;
                 }
                 else { half f = saturate(1 - d / .84); c = half3(.55, .30, 1) * (exp(-d * d * 34) * .8 + exp(-d * d * 7) * .30 * (.4 + Rais(q, t))) * f; }
                 return half4(c * _Force * lerp(1, .12 + 1.5 * _PlaneteInstant.y * _PlaneteInstant.y, _PlaneteInstant.z), 1);

@@ -33,7 +33,7 @@ namespace Eva
         void Awake()
         {
             var j = GetComponentInParent<Joueur>(); if (Joueur.Instance && Joueur.Instance != j) return;
-            Instance = this; bloc = new MaterialPropertyBlock();
+            Instance = this; bloc = new MaterialPropertyBlock(); LongueVue.HorsLunette(transform);
             transform.SetParent(j.tete, false); transform.SetLocalPositionAndRotation(Vector3.forward * distance, Quaternion.identity); Montrer(0f);
         }
         void OnDestroy() { if (Instance == this) Instance = null; }

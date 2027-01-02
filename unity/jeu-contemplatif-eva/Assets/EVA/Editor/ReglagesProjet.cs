@@ -60,7 +60,7 @@ namespace Eva.Outils
             PlayerSettings.SetApplicationIdentifier(a, "com.eva.jeucontemplatif");
             PlayerSettings.SetMobileMTRendering(a, true);
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
-            PlayerSettings.runInBackground = true;
+            PlayerSettings.runInBackground = true; PlayerSettings.Android.forceInternetPermission = true;      // panneau en direct, sur le reseau local (Direct.cs)
             EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
 
             // OpenXR

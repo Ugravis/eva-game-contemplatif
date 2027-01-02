@@ -1,10 +1,11 @@
-# Interface « Astres » (proposition 22) : menus, annonces, dialogues, bulles. Usage : python3 interface_astres.py [ciels dialogue astres gestes plans]
+# Interface « Astres » (proposition 22) : menus, annonces, dialogues, bulles. Usage : python3 interface_astres.py [ciels dialogue astres gestes plans rouleau]
 #   Interface_Ciel_Menu, _Scenes, _Message, _Annonce : 1280 x 800, fond de brume ; 1200 x 750 unites de dessin, origine au centre
 #   Interface_Orbites_ (memes noms) et Interface_Etoiles : plans separes, pour la profondeur
 #   Interface_Dialogue : plaque a bords nets et disque du portrait ; _Etoiles et _Orbite : plans separes ; 680 x 276 unites
 #   Interface_Astres   : 2 x 2 cases : planete, planete visee, halo, anneau
 #   Interface_Mondes   : 2 x 2 cases : les quatre scenes, posees sur une sphere
 #   Interface_Plans    : 4 cases de 512 x 640, dessins de l'architecte (scene 2)
+#   Interface_Rouleau  : 1380 x 882, le premier grand anneau d'Ilvane, dessine sur une nappe (scene 2, plan a derouler)
 #   Interface_Gestes   : 4 x 4 cases : une planete et une icone par geste (ordre : ICONES)
 import os, math, shutil
 import numpy as np
@@ -117,5 +118,29 @@ def plans():
     enregistrer(im, "Interface_Plans")
 
 
+def rouleau():
+    """Nappe de lin, encre brune, tache de vin : un anneau dessine en une soiree, avec ses mesures et les gens de la table pour l'echelle."""
+    W, H, q = 1380, 882, 2; r = np.random.default_rng(12); w, h = W * q, H * q; y, x = np.mgrid[0:h, 0:w].astype(np.float32); g = np.array(Image.fromarray((r.random((h // 24, w // 24)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255
+    f = .93 + .05 * g + .022 * np.sin(x * math.pi / 4) * np.sin(y * math.pi / 4) - .10 * np.clip((np.maximum(abs(x / w - .5), abs(y / h - .5)) - .42) / .08, 0, 1); im = Image.fromarray(np.clip(np.array([222, 199, 158], np.float32) * f[..., None], 0, 255).astype(np.uint8)).convert("RGBA")
+    def encre(c, al, flou, d_): m = Image.new("L", (w, h)); d_(ImageDraw.Draw(m)); m = m.filter(ImageFilter.GaussianBlur(flou)) if flou else m; z = Image.new("RGBA", (w, h), c + (0,)); z.putalpha(m.point(lambda v: int(v * al))); im.alpha_composite(z)
+    def main_(d, pts, e):      # trait a la main : il tremble un peu et change d'epaisseur
+        for a, b in zip(pts, pts[1:]): n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 14)); p = [(a[0] + (b[0] - a[0]) * t + r.normal(0, 1.1), a[1] + (b[1] - a[1]) * t + r.normal(0, 1.1)) for t in np.linspace(0, 1, n)]; d.line(p, fill=255, width=max(1, round(e * r.uniform(.8, 1.2))), joint="curve")
+    arc = lambda cx, cy, R, a, b, e=1.: [(cx + R * e * math.cos(t), cy + R * math.sin(t)) for t in np.radians(np.linspace(a, b, 90))]
+    def signe(d, X, Y, t, e): a = int(r.integers(0, 4)) * 90 + 35; main_(d, arc(X, Y, t, a, a + 290), e); (r.random() < .5) and d.ellipse([X - t * .22, Y - t * .22, X + t * .22, Y + t * .22], fill=255)
+    encre((112, 26, 52), .46, 5, lambda d: (d.ellipse([w * .47 - 170, h * .49 - 170, w * .47 + 170, h * .49 + 170], outline=255, width=28), d.ellipse([w * .47 - 142, h * .49 - 146, w * .47 + 138, h * .49 + 140], fill=62), [d.ellipse([X, Y, X + t, Y + t], fill=200) for X, Y, t in ((w * .565, h * .62, 34), (w * .60, h * .66, 20), (w * .80, h * .80, 24), (w * .385, h * .68, 16))]))
+    cx, cy = w * .45, h * .47
+    def dessin(d):
+        for R, e, a in ((610, 11, 96), (560, 6, 100), (470, 5, 84)): main_(d, arc(cx, cy, R, a, a + 352), e)
+        for k in range(24): t = math.radians(k * 15 + 4); main_(d, [(cx + math.cos(t) * 560, cy + math.sin(t) * 560), (cx + math.cos(t) * 610, cy + math.sin(t) * 610)], 5); k % 3 == 0 and main_(d, [(cx + math.cos(t) * 470, cy + math.sin(t) * 470), (cx + math.cos(t) * 560, cy + math.sin(t) * 560)], 4)
+        main_(d, [(cx - 760, cy + 690), (cx + 800, cy + 684)], 8); [main_(d, [(cx + s * 250, cy + 560), (cx + s * 330, cy + 690)], 9) for s in (-1, 1)]; [main_(d, [(cx + s * 120, cy + 604), (cx + s * 130, cy + 690)], 7) for s in (-1, 1)]
+        for X, k in ((-640, 1.), (-590, .82), (-520, 1.05)): X += cx; Y = cy + 688; d.ellipse([X - 11 * k, Y - 92 * k, X + 11 * k, Y - 70 * k], fill=255); main_(d, [(X, Y - 70 * k), (X, Y - 30 * k), (X - 12, Y)], 6); main_(d, [(X, Y - 30 * k), (X + 12, Y)], 6); main_(d, [(X - 20, Y - 40 * k), (X, Y - 62 * k), (X + 22, Y - 78 * k)], 5)      # trois convives, bras leves
+        main_(d, [(cx - 610, cy - 690), (cx + 610, cy - 690)], 4); [main_(d, [(cx + s * 610, cy - 712), (cx + s * 610, cy - 668)], 5) for s in (-1, 1)]; [signe(d, cx - 70 + k * 70, cy - 738, 22, 6) for k in range(3)]
+        for j in range(5): [signe(d, w * .80 + k * 74, h * .12 + j * 92, 25, 6) for k in range((6, 5, 6, 3, 5)[j])]
+        main_(d, [(w * .79, h * .12 + 395), (w * .955, h * .12 + 388)], 7); main_(d, [(w * .795, h * .17), (cx + 590, cy - 190)], 4)
+    encre((62, 34, 26), .88, 1.2, dessin)
+    encre((112, 52, 196), .95, 2, lambda d: (main_(d, arc(cx, cy, 515, 20, 372), 15), [main_(d, [(cx + math.cos(t) * 60, cy + math.sin(t) * 60), (cx + math.cos(t) * 400, cy + math.sin(t) * 400)], 4) for t in np.radians(np.arange(0, 360, 45))], d.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=255)))
+    encre((90, 60, 40), .20, 9, lambda d: [d.line([(w * k, 0), (w * k + 6, h)], fill=255, width=14) for k in (.25, .5, .75)]); enregistrer(im.convert("RGB").resize((W, H), Image.LANCZOS), "Interface_Rouleau")
+
+
 if __name__ == "__main__":
-    import sys; [globals()[f]() for f in sys.argv[1:] or ("ciels", "dialogue", "astres", "gestes", "plans")]
+    import sys; [globals()[f]() for f in sys.argv[1:] or ("ciels", "dialogue", "astres", "gestes", "plans", "rouleau")]
