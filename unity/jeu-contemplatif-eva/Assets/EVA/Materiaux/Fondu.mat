@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Fondu
-  m_Shader: {fileID: 4800000, guid: 3ce0d6abb31aa4969b91947f30d9b6db, type: 3}
+  m_Shader: {fileID: 4800000, guid: 259f536f9530641fbb8643b735673a05, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -26,8 +26,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _AlphaSommet: 0
+    - _Blanc: 0
     - _Intensite: 1
     - _Melange: 10
+    - _Ouverture: 1
+    - _Voile: 0
     - _ZTest: 8
     m_Colors:
     - _Couleur: {r: 0.012, g: 0.003, b: 0.03, a: 1}

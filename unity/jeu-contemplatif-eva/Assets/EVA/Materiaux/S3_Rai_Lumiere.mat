@@ -26,6 +26,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AlphaSommet: 1
+    - _Avance: 1000
     - _Intensite: 1
     - _Melange: 10
     - _ZTest: 4

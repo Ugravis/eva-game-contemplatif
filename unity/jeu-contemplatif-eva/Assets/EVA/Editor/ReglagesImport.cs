@@ -31,6 +31,18 @@ namespace Eva.Outils
             m.secondaryUVHardAngle = 60;
         }
 
+        void OnPreprocessAudio()
+        {
+            if (!assetPath.StartsWith("Assets/EVA/Sons/")) return;
+            var s = (AudioImporter)assetImporter; string nom = System.IO.Path.GetFileName(assetPath);
+            bool longue = nom.StartsWith("Musique_") || nom.StartsWith("Ambiance_");      // lues en flux ; le reste est en memoire
+            s.forceToMono = !longue; s.loadInBackground = longue;
+            var r = s.defaultSampleSettings;
+            r.loadType = longue ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+            r.compressionFormat = longue ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM; r.quality = .6f; r.preloadAudioData = !longue;
+            s.defaultSampleSettings = r;
+        }
+
         void OnPreprocessTexture()
         {
             bool ciel = assetPath.StartsWith("Assets/EVA/Ciels/");
@@ -42,12 +54,15 @@ namespace Eva.Outils
             t.wrapModeU = TextureWrapMode.Repeat;
             t.wrapModeV = ciel ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
             t.anisoLevel = ciel ? 1 : 4;
-            t.maxTextureSize = ciel ? 4096 : 2048;
-            if ((assetPath.Contains("Commun_Marche_") || assetPath.Contains("Commun_Gestes"))) { t.alphaIsTransparency = true; t.mipMapsPreserveCoverage = true; t.alphaTestReferenceValue = .5f; }
+            bool personnes = false; foreach (var n in new[] { "Commun_Marche_", "Commun_Gestes", "S3_Figes", "S4_Cortege", "S4_Recueil", "S5_Salut" }) personnes |= assetPath.Contains(n);      // vues de pres : pleine definition
+            t.maxTextureSize = ciel || personnes ? 4096 : 2048;
+            if (personnes) { t.alphaIsTransparency = true; t.mipMapsPreserveCoverage = true; t.alphaTestReferenceValue = .5f; }
+            bool dessin = assetPath.Contains("/Interface_") || assetPath.Contains("/Portrait_") || assetPath.Contains("S1_Sortie");      // lus de pres : bords nets, pas de repetition
+            if (dessin) { t.alphaIsTransparency = true; t.wrapModeU = t.wrapModeV = TextureWrapMode.Clamp; }
             var a = t.GetPlatformTextureSettings("Android");
             a.overridden = true;
             a.maxTextureSize = t.maxTextureSize;
-            a.format = normale || ciel ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_6x6;
+            a.format = dessin ? TextureImporterFormat.ASTC_4x4 : normale || ciel ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_6x6;
             t.SetPlatformTextureSettings(a);
         }
     }

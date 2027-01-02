@@ -17,7 +17,7 @@ namespace Eva.Outils
     /// Construit les scenes a partir des exports Blender (scenes/_commun/scripts/export_unity.py).
     /// Seule la racine « _Genere » est refaite : ce qui est ajoute a la main a cote est conserve.
     /// </summary>
-    public static class ConstruireScenes
+    public static partial class ConstruireScenes
     {
         const string R = "Assets/EVA/", Racine = "_Genere";
         const string PrefabJoueur = R + "Prefabs/Joueur.prefab";
@@ -73,10 +73,9 @@ namespace Eva.Outils
         {
             foreach (var d in new[] { "Materiaux", "Prefabs", "Scenes", "Maillages" }) Directory.CreateDirectory(R + d);
             AssetDatabase.Refresh();
-            CreerJoueur();
+            CreerJoueur(); ConstruireNarration.Joueur_();
             foreach (var p in Plans) if (noms.Contains(p.scene)) Scene(p);
-            if (noms.Contains(FinRentrer)) Fin(FinRentrer, "RENTRER", new Vector2(2.9f, 1.2f), new Color(.10f, .13f, .24f));
-            if (noms.Contains(FinRester)) Fin(FinRester, "RESTER", new Vector2(-2.9f, 1.2f), new Color(.52f, .36f, .42f));
+            if (noms.Contains(FinRentrer)) Retour(); if (noms.Contains(FinRester)) Aube();
             EditorBuildSettings.scenes = Toutes.Select(s => new EditorBuildSettingsScene(Chemin(s), true)).ToArray();
             AssetDatabase.SaveAssets();
         }
@@ -154,7 +153,7 @@ namespace Eva.Outils
         }
 
         // ------------------------------------------------------------ Une scene
-        static UnityEngine.SceneManagement.Scene Ouvrir(string nom, out Transform racine)
+        internal static UnityEngine.SceneManagement.Scene Ouvrir(string nom, out Transform racine)
         {
             var chemin = Chemin(nom);
             var s = File.Exists(chemin) ? EditorSceneManager.OpenScene(chemin) : EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
@@ -225,6 +224,7 @@ namespace Eva.Outils
                 if (!o.mobile && (b.center - att.center).magnitude > .1f + att.size.magnitude * .01f) Debug.LogError($"Position fausse : {o.nom} {b} attendu {att}");
                 if (o.mobile && o.zone == 0) pts.Add(V(o.pivot));
             }
+            if (plan.pre == "S1") foreach (float x in new[] { -2.4f, 2.4f }) foreach (float y in new[] { 18.6f, 22.8f }) pts.Add(new Vector3(x, y, 171.6f));      // la tete du colosse tourne : elle est eclairee par ces points
             lp.probePositions = pts.Distinct().ToArray();
 
             Lumieres(d, eclairage, plan.gainAppoint);
@@ -234,8 +234,9 @@ namespace Eva.Outils
             {
                 var a = Vide("Arrivee_Scene_Precedente", racine, V(x.pos)); Teleporteur(a, 0, null, -1, Majeur); a.GetComponent<Teleporteur>().arriveeSeule = true;
             }
-            Animer(d, poses, racine, mats, sondes[1]);
+            Animer(d, poses, racine, mats, sondes[1], contenus);
             Ambiance(d.ciel, plan.scene);
+            ConstruireNarration.Scene(plan.pre);
             // Reperes de vue de Blender, pour comparer les images.
             File.WriteAllLines($"Temp/{plan.pre}_vues.txt", d.cameras.Select(c => $"{c.nom};{string.Join(",", c.pos)};{string.Join(",", c.avant)};{c.fov}"));
             Reglages(plan.scene);
@@ -294,7 +295,7 @@ namespace Eva.Outils
             RenderSettings.fog = false; RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox; RenderSettings.defaultReflectionResolution = 128;
         }
 
-        static void Reglages(string scene)
+        internal static void Reglages(string scene)
         {
             var r = Actif(R + "Scenes/" + scene + "_Lumiere.lighting", () => new LightingSettings());
             r.bakedGI = true; r.realtimeGI = false; r.mixedBakeMode = MixedLightingMode.Shadowmask;
@@ -363,7 +364,7 @@ namespace Eva.Outils
         // ------------------------------------------------------------ Mouvements
         static bool Habitant(string nom) => nom.Contains("_Passant_") || nom.Contains("_Geste_");
 
-        static void Animer(Donnees d, Dictionary<string, Transform> o, Transform racine, Dictionary<string, Material> mats, Transform sonde)
+        static void Animer(Donnees d, Dictionary<string, Transform> o, Transform racine, Dictionary<string, Material> mats, Transform sonde, Transform[] zones)
         {
             var rot = new List<Animations.Rotation>(); var lue = new List<Animations.Lueur>();
             var infos = d.objets.ToDictionary(x => x.nom);
@@ -378,6 +379,8 @@ namespace Eva.Outils
             {
                 var a = Vide("Animations", racine).AddComponent<Animations>(); a.rotations = rot.ToArray(); a.lueurs = lue.ToArray();
             }
+            if (d.prefixe == "S3") { Figes(d, zones); return; }
+            if (d.prefixe == "S4") { Cortege(d, racine, zones, sonde); return; }
             if (!d.reperes.Any(r => r.nom.Contains("_Trajet_"))) return;
 
             var ci = Vide("Circulation", racine).AddComponent<Circulation>();
@@ -389,7 +392,7 @@ namespace Eva.Outils
             foreach (var x in d.objets.Where(x => Habitant(x.nom) || x.nom.Contains("_Vaisseau_")))
             {
                 int genre = x.nom[x.nom.Length - 1] - '0';
-                if (x.nom.Contains("_Geste_")) { gestes.Add(new Habitants.Installe { geste = genre, position = V(x.pivot), regard = regards[x.nom.Split('_')[2]] }); continue; }
+                if (x.nom.Contains("_Geste_")) { gestes.Add(new Habitants.Installe { planche = 2, debut = genre * 16, images = 16, cadence = 5f, taille = 1f, position = V(x.pivot), regard = regards[x.nom.Split('_')[2]] }); continue; }
                 bool plat = Habitant(x.nom);
                 // Trajet le plus proche de la position posee dans Blender.
                 float mieux = float.MaxValue, depart = 0, ecart = 0; int trajet = 0; var p = V(x.pivot);
@@ -405,7 +408,7 @@ namespace Eva.Outils
                         cumul += l;
                     }
                 }
-                if (plat) { marche.Add(new Habitants.Marcheur { personnage = genre, trajet = trajet, depart = depart, ecart = ecart, vitesse = .82f + marche.Count * 7 % 5 * .09f }); continue; }
+                if (plat) { marche.Add(new Habitants.Marcheur { planche = genre / 4, debut = genre % 2 * 10 + genre % 4 / 2 * 100, trajet = trajet, depart = depart, ecart = ecart, vitesse = .82f + marche.Count * 7 % 5 * .09f }); continue; }
                 var avant = V(x.avant); avant.y = 0; bool nacelle = x.nom.Contains("Nacelle"), barge = x.nom.Contains("Barge");
                 mob.Add(new Circulation.Mobile { objet = o[x.nom], trajet = trajet, depart = depart, ecart = ecart, rotation = Quaternion.Inverse(Quaternion.LookRotation(-avant)),
                     vitesse = nacelle ? 11 : barge ? 6 : 4, longueur = nacelle ? 5 : barge ? 16 : 54, roulis = nacelle ? 24 : barge ? 9 : 4 });
@@ -413,39 +416,94 @@ namespace Eva.Outils
             ci.mobiles = mob.ToArray();
             var h = Vide("Habitants", racine).AddComponent<Habitants>();
             h.circulation = ci; h.marcheurs = marche.ToArray(); h.installes = gestes.ToArray(); h.sonde = sonde;
-            h.planches = new[] { mats["S2_Marche_A"], mats["S2_Marche_B"], mats["S2_Gestes"] };
+            h.planches = new[] { Planche(mats["S2_Marche_A"], 20, 10), Planche(mats["S2_Marche_B"], 20, 10), Planche(mats["S2_Gestes"], 16, 8) };
         }
 
-        // ------------------------------------------------------------ Fins provisoires
-        static void Fin(string nom, string titre, Vector2 depart, Color fond)
+        static Habitants.Planche Planche(Material m, int colonnes, int lignes, float largeur = .97f) => Preparer(new Habitants.Planche { materiau = m, colonnes = colonnes, lignes = lignes, largeur = largeur });
+
+        /// <summary>Donne a une planche le shader des reflets, et mesure le sommet du crane dans chaque case : le visage doit rester net, debout, assis ou prosterne.</summary>
+        public static Habitants.Planche Preparer(Habitants.Planche p)
         {
-            var s = Ouvrir(nom, out var racine);
-            var eva = Vide("Scene", racine).AddComponent<SceneEva>();
-            eva.prefabJoueur = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabJoueur); eva.depart = depart;
-            eva.zones = new[] { new Zone { nom = "Fin", origine = Vide("Origine_Salle", eva.transform).transform, objets = new GameObject[0] } };
-
-            var pierre = Uni("Provisoire_Sol", new Color(.32f, .30f, .38f)); var violet = Uni("Provisoire_Violet", Color.black, new Color(.35f, .12f, 1.1f));
-            Cube(racine, "Sol", new Vector3(0, -.1f, 0), new Vector3(Joueur.Largeur, .2f, Joueur.Longueur), pierre);
-            foreach (int k in new[] { -1, 1 })
+            var m = p.materiau; m.shader = Shader.Find("EVA/Habitant"); m.renderQueue = -1; m.SetFloat("_Vif", 1.06f); EditorUtility.SetDirty(m);
+            var t = new Texture2D(2, 2, TextureFormat.RGBA32, false); t.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(m.GetTexture("_BaseMap")))); var px = t.GetPixels32(); int W = t.width, H = t.height; UnityEngine.Object.DestroyImmediate(t);
+            p.sommets = new float[p.colonnes * p.lignes];
+            for (int i = 0; i < p.sommets.Length; i++)
             {
-                Cube(racine, "Rebord", new Vector3(k * (Joueur.Largeur / 2 + .15f), .2f, 0), new Vector3(.3f, .8f, Joueur.Longueur + .6f), pierre);
-                Cube(racine, "Rebord", new Vector3(0, .2f, k * (Joueur.Longueur / 2 + .15f)), new Vector3(Joueur.Largeur, .8f, .3f), pierre);
+                int x0 = i % p.colonnes * W / p.colonnes, x1 = (i % p.colonnes + 1) * W / p.colonnes, haut = H - i / p.colonnes * H / p.lignes, bas = H - (i / p.colonnes + 1) * H / p.lignes, y = haut - 1; bool vu = false;
+                for (; y > bas && !vu; y--) for (int x = x0 + 2; x < x1 - 2 && !vu; x += 2) vu = px[y * W + x].a > 128;
+                p.sommets[i] = vu ? (y + 1f - bas) / (haut - bas) : .9f;
             }
-            // La dalle est au point de depart de la scene 1 : on se reveille dans la capsule, au bon endroit de la salle.
-            var dalle = Vide("Teleporteur_Majeur_" + S1, racine, new Vector3(0, 0, -6.1f)); Teleporteur(dalle, 0, S1, 0, Majeur);
-            Cube(racine, "Dalle_Bord", new Vector3(0, .01f, -6.1f), new Vector3(1.8f, .04f, 1.8f), violet); Cube(racine, "Dalle", new Vector3(0, .02f, -6.1f), new Vector3(1.6f, .06f, 1.6f), pierre);
-            Texte(racine, "FIN PROVISOIRE\n" + titre, new Vector3(0, 2.2f, 7.2f), Quaternion.identity, .09f);
-            Texte(racine, "Recommencer", new Vector3(0, 1.5f, -7.4f), Quaternion.Euler(0, 180, 0), .05f);
-
-            var l = Vide("Soleil", racine, Vector3.up * 5, Quaternion.Euler(50, -30, 0)).AddComponent<Light>(); l.type = LightType.Directional; l.intensity = .8f; l.shadows = LightShadows.None; RenderSettings.sun = l;
-            var m = Actif(R + "Materiaux/Ciel_" + nom + ".mat", () => new Material(Shader.Find("Skybox/Procedural")));
-            m.SetFloat("_SunDisk", 0); m.SetColor("_SkyTint", fond); m.SetColor("_GroundColor", fond); m.SetFloat("_Exposure", .5f); m.SetFloat("_AtmosphereThickness", .3f); EditorUtility.SetDirty(m);
-            RenderSettings.skybox = m; RenderSettings.ambientMode = AmbientMode.Flat; RenderSettings.ambientLight = Color.Lerp(fond, Color.white, .25f); RenderSettings.fog = false;
-            Reglages(nom);
-            EditorSceneManager.MarkSceneDirty(s); EditorSceneManager.SaveScene(s, Chemin(nom));
+            // Planche du salut : la main levee depasse la tete. Le crane est celui de la premiere image, bras baisses.
+            if (m.GetTexture("_BaseMap").name == "S5_Salut") for (int i = 0; i < p.sommets.Length; i++) p.sommets[i] = Mathf.Min(p.sommets[i], p.sommets[i / p.colonnes * p.colonnes]);
+            return p;
         }
 
-        static Material Uni(string nom, Color c, Color emission = default)
+        /// <summary>Applique les reflets aux scenes deja construites, sans refaire leurs lumieres.</summary>
+        [MenuItem("EVA/Habitants : appliquer les reflets")]
+        public static void Reflets()
+        {
+            foreach (var s in new[] { S2, S3, S4, FinRentrer, FinRester })
+            {
+                string f = R + "Scenes/" + s + ".unity"; if (!System.IO.File.Exists(f)) continue; var sc = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(f); int n = 0;
+                foreach (var h in UnityEngine.Object.FindObjectsByType<Habitants>(FindObjectsInactive.Include, FindObjectsSortMode.None)) { foreach (var p in h.planches) { Preparer(p); n++; } EditorUtility.SetDirty(h); }
+                if (n > 0) { UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(sc); UnityEditor.SceneManagement.EditorSceneManager.SaveScene(sc); } Debug.Log("REFLETS " + s + " : " + n + " planches");
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Materiau d'une planche de personnes : decoupe, effacement, lumiere des sondes.</summary>
+        static Material Personnes(string planche, float clair = 1f)
+        {
+            var m = Actif(R + "Materiaux/Personnes_" + planche + ".mat", () => new Material(Shader.Find("EVA/Decor"))); m.shader = Shader.Find("EVA/Decor"); m.SetTexture("_BaseMap", Tex(planche + ".png")); m.SetColor("_BaseColor", Color.white); m.SetFloat("_Teinte", 0); m.SetFloat("_Fondu", 1);
+            Cle(m, "_ALPHATEST_ON", "_Decoupe", true); m.renderQueue = 2450; m.SetFloat("_Cull", 0); m.SetFloat("_Rugosite", 1);
+            Cle(m, "_EMISSION", "_Emet", clair > 1f); m.SetTexture("_EmissionMap", clair > 1f ? Tex(planche + ".png") : null); m.SetColor("_EmissionColor", Color.white * (clair - 1f)); EditorUtility.SetDirty(m); return m;
+        }
+
+        /// <summary>Une silhouette de cendre et son geste. rang : voir FIGES dans passants.py.</summary>
+        public static Habitants.Installe Silhouette(Habitants.Installe i, int rang) { i.planche = rang / 4; i.debut = rang % 4 * 32; i.pasVue = 6; i.images = 6; i.cadence = 2.7f; i.jeu = Habitants.Jeu.AllerRetour; return i; }
+        public static Habitants.Planche[] PlanchesSilhouettes() => new[] { Planche(Personnes("S3_Figes_A", 1.10f), 16, 8), Planche(Personnes("S3_Figes_B", 1.10f), 16, 8) };
+
+        /// <summary>Scene 3 : silhouettes de cendre, qui refont sans fin leur dernier geste. Repere S3_Figure_numero_rangee ; avant : le regard.</summary>
+        static void Figes(Donnees d, Transform[] zones)
+        {
+            for (int z = 1; z < 3; z++)
+            {
+                var l = d.reperes.Where(r => r.nom.Contains("_Figure_") && (r.pos[2] > 75f) == (z == 2)).Select((r, i) => Silhouette(new Habitants.Installe { taille = 1f, position = V(r.pos), regard = V(r.pos) + V(r.avant) * 10f }, r.nom[r.nom.Length - 1] - '0')).ToArray();
+                var h = Vide("Silhouettes", zones[z]).AddComponent<Habitants>(); h.installes = l; h.planches = PlanchesSilhouettes();
+                h.sonde = Vide("Sonde_Silhouettes", h.transform, l.Aggregate(Vector3.zero, (a, q) => a + q.position) / l.Length + Vector3.up).transform;
+            }
+        }
+
+        /// <summary>Scene 4 : le cortege marche toujours vers l'anneau ; d'autres se recueillent ; trois figures n'apparaissent que pour le joueur.</summary>
+        static void Cortege(Donnees d, Transform racine, Transform[] zones, Transform sonde)
+        {
+            var ci = Vide("Circulation", racine).AddComponent<Circulation>(); ci.mobiles = new Circulation.Mobile[0]; var planche = Planche(Personnes("S4_Cortege", 1.12f), 20, 10); var recueil = Planche(Personnes("S4_Recueil", 1.12f), 8, 8, 1.94f);
+            ci.trajets = d.reperes.Where(r => r.nom.Contains("_Trajet_")).OrderBy(r => r.nom).GroupBy(r => r.nom.Substring(0, r.nom.Length - 3)).Select(g => new Circulation.Trajet { nom = g.Key, points = g.Select(r => V(r.pos)).ToArray(), sensUnique = true }).ToArray();
+            var halo = Actif(R + "Materiaux/Lueur_Lanternes.mat", () => new Material(Shader.Find("EVA/Interface"))); halo.shader = Shader.Find("EVA/Interface"); halo.SetTexture("_Image", Tex("Interface_Nuage.png")); halo.SetColor("_Couleur", new Color(.62f, .36f, .12f, .55f)); halo.SetFloat("_ZTest", 4); halo.SetFloat("_Melange", 1); halo.renderQueue = 3020; EditorUtility.SetDirty(halo);
+            int Ame(int k) => k % 2 * 10 + k / 2 * 100; var marche = new List<Habitants.Marcheur>(); var g0 = new System.Random(11);
+            for (int t = 0; t < ci.trajets.Length; t++)
+            {
+                var p = ci.trajets[t].points; float l = 0; for (int i = 1; i < p.Length; i++) l += Vector3.Distance(p[i - 1], p[i]); int n = Mathf.Min(56, Mathf.RoundToInt(l / 2.9f));
+                for (int i = 0; i < n; i++) { int q = new[] { 0, 1, 2, 3, 0, 2, 1 }[g0.Next(7)]; marche.Add(new Habitants.Marcheur { planche = 0, debut = Ame(q), trajet = t, depart = (i + .6f * (float)g0.NextDouble()) * l / n, vitesse = .55f, ecart = (float)(g0.NextDouble() - .5) * .9f, lanterne = q == 0 || q == 2 }); }
+            }
+            var c = Vide("Cortege", racine).AddComponent<Habitants>(); c.circulation = ci; c.marcheurs = marche.ToArray(); c.planches = new[] { planche }; c.sonde = sonde; c.lueur = halo;
+            for (int z = 1; z < 3; z++)
+            {
+                var l = d.reperes.Where(r => r.nom.Contains("_Figure_") && (r.pos[2] > 75f) == (z == 2)).Select(r =>
+                {
+                    int k = r.nom[r.nom.Length - 1] - '0'; var i = new Habitants.Installe { position = V(r.pos), regard = V(r.pos) + V(r.avant) * 10f, taille = 1f, images = 1, cadence = 1f };
+                    if (k == 0) { i.planche = 1; i.pasVue = 6; i.images = 6; i.jeu = Habitants.Jeu.Prosternation; }
+                    else if (k < 5) { i.planche = 0; i.debut = Ame(k - 1) + 3; i.pasVue = 20; i.lanterne = k == 1 || k == 3; }
+                    else { i.planche = 1; i.debut = 30 + (k - 5) * 10; i.pasVue = 2; i.images = 2; i.cadence = .6f; i.jeu = Habitants.Jeu.AllerRetour; i.figure = true; i.lanterne = k == 7; }
+                    return i;
+                }).ToArray();
+                var h = Vide("Recueillis", zones[z]).AddComponent<Habitants>(); h.installes = l; h.planches = new[] { planche, recueil }; h.lueur = halo; h.sonde = z == 2 ? sonde : Vide("Sonde_Recueillis", h.transform, l.Aggregate(Vector3.zero, (a, q) => a + q.position) / l.Length + Vector3.up).transform;
+            }
+            Debug.Log($"EVA : cortege de {marche.Count} ames");
+        }
+
+        // ------------------------------------------------------------ Matieres simples
+        public static Material Uni(string nom, Color c, Color emission = default)
         {
             var m = Actif(R + "Materiaux/" + nom + ".mat", () => new Material(Shader.Find("EVA/Decor")));
             m.SetColor("_BaseColor", c); m.SetFloat("_Teinte", 0); Cle(m, "_EMISSION", "_Emet", emission.maxColorComponent > 0); m.SetColor("_EmissionColor", emission); EditorUtility.SetDirty(m); return m;
@@ -496,12 +554,16 @@ namespace Eva.Outils
             Mains(j); PrefabUtility.SaveAsPrefabAsset(g, PrefabJoueur); UnityEngine.Object.DestroyImmediate(g);
         }
 
-        static Material MatFondu() => MatLueur("Fondu", new Color(.012f, .003f, .03f), false, false, 4000, true);
+        public static Material MatFondu()
+        {
+            var m = Actif(R + "Materiaux/Fondu.mat", () => new Material(Shader.Find("EVA/Paupieres"))); m.shader = Shader.Find("EVA/Paupieres");
+            m.SetColor("_Couleur", new Color(.012f, .003f, .03f)); m.renderQueue = 4000; EditorUtility.SetDirty(m); return m;
+        }
 
-        /// <summary>Mains articulees : modeles standard du paquet Unity XR Hands, en gant sombre.</summary>
+        /// <summary>Mains articulees : modeles standard du paquet Unity XR Hands, blanches et un peu transparentes.</summary>
         static void Mains(Joueur j)
         {
-            var mat = Uni("Mains", new Color(.30f, .28f, .34f));
+            var mat = MatMains();
             foreach (var (t, gauche) in new[] { (j.mainGauche, true), (j.mainDroite, false) })
             {
                 while (t.childCount > 0) UnityEngine.Object.DestroyImmediate(t.GetChild(0).gameObject);
@@ -510,6 +572,12 @@ namespace Eva.Outils
                 r.quality = SkinQuality.Bone2; r.updateWhenOffscreen = true; r.forceMeshLod = (short)Mathf.Min(1, r.sharedMesh.lodCount - 1);
                 var m = t.gameObject.AddComponent<Main>(); m.gauche = gauche; m.modele = g.transform; m.rendu = r;
             }
+        }
+
+        public static Material MatMains()
+        {
+            var m = Actif(R + "Materiaux/Mains.mat", () => new Material(Shader.Find("EVA/Main"))); m.shader = Shader.Find("EVA/Main"); m.shaderKeywords = new string[0];
+            m.renderQueue = 3500; EditorUtility.SetDirty(m); return m;      // apres les autres transparents : elles passent devant
         }
 
         static InputAction Action(string nom, InputActionType t, string chemin)

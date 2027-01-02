@@ -1,7 +1,14 @@
-# Le lore
+<img src="images/logo.png" alt="Logo d'Outrevoix" width="120">
+
+# Outrevoix : le lore
 
 L'histoire complète, pour comprendre le jeu. **Ce fichier révèle tout.**
 Mise en scène et dialogues : [narration/global.md](narration/global.md).
+
+## Le nom
+**Outrevoix** : mot inventé, sur le modèle d'« outre-tombe ». Une voix venue d'au-delà : celle du joueur pour le peuple ancien, puis celle du peuple pour le joueur.
+
+Le logo montre une foule sous le cristal : tout un peuple qui écoute.
 
 ## En une phrase
 Une personne perdue lance un appel. Un peuple ancien l'entend et bâtit toute son histoire pour lui répondre.
@@ -29,10 +36,10 @@ Le joueur traverse ces époques comme un témoin : il voit les habitants, mais *
 Les grands anneaux relient des lieux, mais aussi des moments. C'est pourquoi le joueur passe d'une ruine à une ville vivante.
 
 ## Les deux fins
-- **Rentrer, « Le témoin ».** Le joueur revient chez lui avec un livre de la cité. Grâce à lui, les humains dressent leur premier anneau. C'est ce qui permettra un jour de construire la capsule : tout peut recommencer.
-- **Rester, « Le dernier socle ».** Le joueur devient une statue parmi les autres. Une nouvelle capsule tombe dans le ciel : quelqu'un d'autre a appelé.
+- **Rentrer.** Le joueur se réveille dans sa capsule réparée, de nuit, sous la pluie. Un livre de la cité est là : tout était vrai. La radio grésille : « Il y a quelqu'un ? » Ce sont les mots de son propre appel. Il répond : « Oui. Je suis là. »
+- **Rester.** Le joueur arrive sur la place de la cité, à l'aube. Ceux qui ne l'ont jamais vu sont tous tournés vers lui et le saluent. Il lève la main à son tour.
 
-Les deux choix ferment la même boucle. Sans l'appel, pas de civilisation ; sans la civilisation, pas d'anneau ; sans anneau, pas de capsule, donc pas d'appel.
+Dans les deux cas, l'appel reçoit enfin sa réponse : par la voix du joueur, ou par celle du peuple.
 
 ## Les figures
 

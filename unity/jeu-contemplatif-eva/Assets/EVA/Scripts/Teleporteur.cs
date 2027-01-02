@@ -19,6 +19,9 @@ namespace Eva
         [Tooltip("Simple point d'arrivee : l'effet se dissipe, la dalle n'emmene nulle part.")]
         public bool arriveeSeule;
 
+        /// <summary>Appelle le joueur : la dalle respire plus fort. De 0 a 1.</summary>
+        [System.NonSerialized] public float appel;
+
         /// <summary>Avancement de la charge, de 0 a 1.</summary>
         public float Charge { get; private set; }
 
@@ -70,10 +73,10 @@ namespace Eva
             if (!lueur) return;
             bool ici = Joueur.Instance && Joueur.Instance.ZoneActive == zoneDepart && (!arriveeSeule || arrivee > 0f);
             if (lueur.enabled != ici) lueur.enabled = ici;
-            float etat = Charge + arrivee * 2f;
+            float souffle = appel * (.9f + .9f * Mathf.Sin(Time.time * 2.4f)); float etat = Charge + arrivee * 2f + souffle * 10f;
             if (!ici || etat == affiche) return;
             affiche = etat;
-            bloc.SetFloat(IdCharge, Charge); bloc.SetFloat(IdArrivee, arrivee); bloc.SetFloat(IdRayon, rayon); bloc.SetFloat(IdVeille, arriveeSeule ? 0f : 1f);
+            bloc.SetFloat(IdCharge, Charge); bloc.SetFloat(IdArrivee, arrivee); bloc.SetFloat(IdRayon, rayon); bloc.SetFloat(IdVeille, arriveeSeule ? 0f : 1f + souffle);
             lueur.SetPropertyBlock(bloc);
         }
 

@@ -1,4 +1,6 @@
-# Jeu contemplatif VR (EVA)
+<img src="docs/images/logo.png" alt="Logo d'Outrevoix" width="160">
+
+# Outrevoix : jeu contemplatif VR (EVA)
 
 Jeu contemplatif en 4 scènes (temple terre, la cité, la lune, temple air) pour casque autonome type Meta Quest 2, sur une zone de 15 m × 8 m.
 
@@ -16,6 +18,7 @@ Projet Unity : `unity/jeu-contemplatif-eva` (Unity 6000.3.23f1).
 - `scenes/` : sources Blender, scripts et captures
 - `unity/` : projet Unity
 - `archive/` : fichiers d'avant la reprise
+- `docs/images/` : logo
 - `docs/SCENES_3D.md` : demandes et décisions sur les scènes 3D et Unity
 - `docs/LORE.md` : l'histoire du jeu, en bref
 - `docs/narration/` : histoire, sons, musique et interactions (`global.md`, puis un fichier par scène)

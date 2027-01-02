@@ -40,6 +40,8 @@ namespace Eva
         [HideInInspector] public float limiteRayon;
 
         public bool EnTransition { get; private set; }
+        /// <summary>Depart vers une autre zone ou une autre scene (nom vide pour la meme scene).</summary>
+        public static event System.Action<string> Depart;
         /// <summary>Vrai quand le joueur est place et peut bouger.</summary>
         public bool Pret => cale && !EnTransition && SceneEva.Active;
         public int ZoneActive { get; private set; }
@@ -47,10 +49,10 @@ namespace Eva
         /// <summary>Position de la tete dans la salle reelle, en metres depuis son centre.</summary>
         public Vector3 PositionSalle => Origine.InverseTransformPoint(tete.position);
 
-        MaterialPropertyBlock bloc;
+        MaterialPropertyBlock bloc; float noir = 1f, ouverture = 1f, voile, sortie;
         bool tournePret = true, cale;
         float tempsCalibrage;
-        static readonly int Intensite = Shader.PropertyToID("_Intensite");
+        static readonly int Intensite = Shader.PropertyToID("_Intensite"), Ouverture = Shader.PropertyToID("_Ouverture"), Voile = Shader.PropertyToID("_Voile"), IdBlanc = Shader.PropertyToID("_Blanc"); float blanc;
 
         void Awake()
         {
@@ -92,34 +94,43 @@ namespace Eva
                 xr.CameraFloorOffsetObject.transform.localPosition = Vector3.up * xr.CameraYOffset;
             }
 #endif
+            var intro = Introduction.Instance;
+            if (intro) yield return intro.Accueil();      // le calibrage se fait quand la partie est lancee
             Calibrer(SceneEva.Active.depart);
-            yield return Fondu(1f, 0f);
+            if (intro && intro.Ailleurs != "") { EnTransition = false; Partir(intro.Ailleurs, 0, false); yield break; }
+            if (!intro || intro.Commencer()) { yield return Annonce(0); yield return Fondu(0f); }
             EnTransition = false;
         }
 
-        /// <summary>Change de zone, ou de scene si un nom est donne, sans changer la place dans la salle.</summary>
-        public void Partir(string scene, int zone)
+        /// <summary>Panneau de la scene et de la zone, sur le noir complet.</summary>
+        IEnumerator Annonce(int zone) { if (Bandeau.Instance && !Introduction.sauter) yield return Bandeau.Instance.Annoncer(SceneEva.Active.gameObject.scene.name, zone); }
+
+        /// <summary>Change de zone, ou de scene si un nom est donne, sans changer la place dans la salle. parRecit : faux depuis le menu, aucune replique de depart.</summary>
+        public void Partir(string scene, int zone, bool parRecit = true)
         {
-            if (!EnTransition) StartCoroutine(Passage(scene, zone));
+            if (EnTransition) return;
+            if (parRecit) Depart?.Invoke(scene); StartCoroutine(Passage(scene, zone));
         }
 
         IEnumerator Passage(string scene, int zone)
         {
             EnTransition = true;
-            yield return Fondu(0f, 1f);
+            yield return Fondu(1f);
             // Pose du rig par rapport a la salle : c'est elle que l'on conserve.
             var pos = Origine.InverseTransformPoint(transform.position);
             var rot = Quaternion.Inverse(Origine.rotation) * transform.rotation;
             if (!string.IsNullOrEmpty(scene))
             {
                 limiteRayon = 0f;
-                yield return SceneManager.LoadSceneAsync(scene);
+                yield return SceneManager.LoadSceneAsync(scene); if (Bandeau.Instance) Bandeau.Instance.Oublier();
             }
             ZoneActive = zone;
             transform.SetPositionAndRotation(Origine.TransformPoint(pos), Origine.rotation * rot);
             SceneEva.Active.Afficher(zone);
             yield return null;
-            yield return Fondu(1f, 0f);
+            var intro = zone == 0 && !string.IsNullOrEmpty(scene) ? Introduction.Instance : null; bool attendre = intro && !Introduction.sauter;      // retour a la scene 1 : une nouvelle partie
+            if (attendre) { yield return intro.Accueil(); Calibrer(SceneEva.Active.depart); if (intro.Ailleurs != "") { EnTransition = false; Partir(intro.Ailleurs, 0, false); yield break; } }
+            if (!intro || intro.Commencer()) { yield return Annonce(zone); yield return Fondu(0f); }
             EnTransition = false;
         }
 
@@ -161,7 +172,7 @@ namespace Eva
             {
                 var avant = Vector3.ProjectOnPlane(tete.forward, Vector3.up).normalized;
                 var droite = Vector3.Cross(Vector3.up, avant);
-                transform.position += (avant * j.y + droite * j.x) * (vitesse * Time.deltaTime);
+                Deplacer((avant * j.y + droite * j.x) * (vitesse * Time.deltaTime));
             }
             float r = tourner.ReadValue<Vector2>().x;
             if (Mathf.Abs(r) < .3f) tournePret = true;
@@ -172,30 +183,29 @@ namespace Eva
             }
         }
 
-        void LateUpdate()
+        /// <summary>
+        /// Avance au joystick, sans sortir de la zone ni de la capsule fermee. Seul le joystick est limite : quand le joueur bouge
+        /// vraiment, le decor ne recule jamais, meme si sa tete ou ses mains traversent une paroi.
+        /// </summary>
+        public void Deplacer(Vector3 d)
         {
-            // En marche reelle on ne repousse jamais le joueur : ce serait inconfortable et fausserait la salle.
-            if (cale && SceneEva.Active && !EnTransition && (joystickActif || Application.isEditor)) ResterDansLaZone();
+            Vector3 p = PositionSalle, n = p + Origine.InverseTransformVector(d), q = Limiter(n);
+            if ((p - Limiter(p)).sqrMagnitude < 1e-6f) n = q;      // glisse le long de la limite
+            else if ((n - q).sqrMagnitude > (p - Limiter(p)).sqrMagnitude) return;      // deja au-dela, en vrai : seul le retour est permis
+            transform.position += Origine.TransformVector(n - p);
         }
 
-        void ResterDansLaZone()
+        Vector3 Limiter(Vector3 q)
         {
-            var p = PositionSalle;
-            var q = p;
-            if (limiteRayon > 0f)
-            {
-                var v = Vector2.ClampMagnitude(new Vector2(p.x, p.z) - limiteCentre, limiteRayon) + limiteCentre;
-                q.x = v.x; q.z = v.y;
-            }
-            q.x = Mathf.Clamp(q.x, -Largeur / 2 + .2f, Largeur / 2 - .2f);
-            q.z = Mathf.Clamp(q.z, -Longueur / 2 + .2f, Longueur / 2 - .2f);
-            if ((q - p).sqrMagnitude > 1e-6f) transform.position += Origine.TransformVector(q - p);
+            if (limiteRayon > 0f) { var v = Vector2.ClampMagnitude(new Vector2(q.x, q.z) - limiteCentre, limiteRayon) + limiteCentre; q.x = v.x; q.z = v.y; }
+            q.x = Mathf.Clamp(q.x, -Largeur / 2 + .2f, Largeur / 2 - .2f); q.z = Mathf.Clamp(q.z, -Longueur / 2 + .2f, Longueur / 2 - .2f); return q;
         }
 
         // ---------------------------------------------------------------- Fondu
 
-        IEnumerator Fondu(float de, float a)
+        IEnumerator Fondu(float a)
         {
+            float de = noir;
             for (float t = 0f; t < 1f; t += Mathf.Min(Time.unscaledDeltaTime, .05f) / dureeFondu)
             {
                 Fondre(Mathf.Lerp(de, a, t));
@@ -204,11 +214,46 @@ namespace Eva
             Fondre(a);
         }
 
-        void Fondre(float v)
+        /// <summary>Le noir tombe lentement : derniere image d'une fin.</summary>
+        public IEnumerator Eteindre(float duree) { for (float t = 0f; t < duree; t += Time.deltaTime) { if (EnTransition) yield break; Fondre(Mathf.SmoothStep(0f, 1f, t / duree)); yield return null; } Fondre(1f); }
+
+        void Fondre(float v) { noir = v; Afficher(); }
+
+        /// <summary>Noir complet ou non, sans fondu. Sert a l'introduction.</summary>
+        public void Noir(bool v) => Fondre(v ? 1f : 0f);
+        /// <summary>Paupieres du reveil : ouverture de 0 a 1, voile au bord de l'image de 0 a 1.</summary>
+        public void Paupieres(float o, float v) { ouverture = o; voile = v; Afficher(); }
+        /// <summary>Noir quand la tete traverse une paroi, de 0 a 1.</summary>
+        public void Dehors(float v) { if (Mathf.Approximately(v, sortie)) return; sortie = v; Afficher(); }
+        /// <summary>Blanc doux devant les yeux, de 0 a 1. A faire monter lentement, jamais d'un coup : au casque, un flash fait mal.</summary>
+        public void Eblouir(float v) { if (Mathf.Approximately(v, blanc)) return; blanc = v; Afficher(); }
+        public float Blancheur => blanc;
+        public float Obscurite => Mathf.Max(noir, sortie, 1f - ouverture);
+
+        void Afficher()
         {
-            ecranFondu.enabled = v > .001f;
-            bloc.SetFloat(Intensite, v);
-            ecranFondu.SetPropertyBlock(bloc);
+            float v = Mathf.Max(noir, sortie); ecranFondu.enabled = v > .001f || ouverture < .999f || voile > .001f || blanc > .001f;
+            bloc.SetFloat(Intensite, v); bloc.SetFloat(Ouverture, ouverture); bloc.SetFloat(Voile, voile); bloc.SetFloat(IdBlanc, blanc); ecranFondu.SetPropertyBlock(bloc);
         }
+
+        /// <summary>Nouvelle partie, depuis n'importe quelle scene : la scene 1 est rechargee, tout repart de zero.</summary>
+        public void Recommencer()
+        {
+            if (EnTransition) return;
+            if (Introduction.Instance) Introduction.Instance.Arreter();
+            if (Textes.Instance) Textes.Instance.ToutEffacer();
+            Introduction.debut = Introduction.Etape.Attente; Introduction.sauter = false; Partir(SceneDepart, 0, false);
+        }
+
+        /// <summary>Scene choisie dans le menu. La scene 1 commence dans la capsule, sans revoir la video.</summary>
+        public void Choisir(string scene)
+        {
+            var intro = Introduction.Instance;
+            if (EnTransition) { if (intro && !intro.Lancee) intro.Choisir(scene); return; }
+            if (intro) intro.Arreter(); if (Textes.Instance) Textes.Instance.ToutEffacer();
+            if (scene == SceneDepart) { Introduction.debut = Introduction.Etape.Capsule; Introduction.sauter = false; }
+            Partir(scene, 0, false);
+        }
+        public const string SceneDepart = "S1_TempleTerre";
     }
 }

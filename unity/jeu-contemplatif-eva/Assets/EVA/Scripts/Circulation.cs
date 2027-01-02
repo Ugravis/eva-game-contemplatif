@@ -13,6 +13,8 @@ namespace Eva
             public Vector3[] points;
             [Tooltip("Boucle fermee. Sinon : aller et retour.")]
             public bool boucle;
+            [Tooltip("Toujours dans le meme sens : on apparait au debut et on disparait a la fin.")]
+            public bool sensUnique;
         }
 
         [Serializable]
@@ -75,12 +77,18 @@ namespace Eva
             return .5f * (2f * b + (e - a) * f + (2f * a - 5f * b + 4f * e - g) * f2 + (3f * b - a - 3f * e + g) * f3);
         }
 
+        /// <summary>Presence sur un trajet a sens unique : nulle aux deux bouts. Ailleurs, toujours 1.</summary>
+        public float Presence(int k, float d)
+        {
+            if (!trajets[k].sensUnique) return 1f; float total = cumuls[k][cumuls[k].Length - 1]; d = Mathf.Repeat(d, total); return Mathf.Clamp01(Mathf.Min(d, total - d) / 3f);
+        }
+
         /// <summary>Position et direction sur un trajet, avec un ecart lateral qui reste du meme cote a l'aller et au retour.</summary>
         public void Lire(int k, float d, float ecart, out Vector3 pos, out Vector3 dir)
         {
             var c = cumuls[k]; var p = trajets[k].points; float total = c[c.Length - 1];
             float sens = 1f;
-            if (trajets[k].boucle) d = Mathf.Repeat(d, total);
+            if (trajets[k].boucle || trajets[k].sensUnique) d = Mathf.Repeat(d, total);
             else
             {
                 float r = Mathf.Repeat(d, 2f * total);

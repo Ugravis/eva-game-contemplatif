@@ -4,10 +4,10 @@ using UnityEngine.XR;
 
 namespace Eva
 {
-    /// <summary>Reglages du casque au lancement : rendu fovee, qui allege les bords de l'image.</summary>
+    /// <summary>Reglages du casque au lancement : rendu fovee, qui allege les bords de l'image. Au niveau le plus fort, les textes du bas devenaient flous.</summary>
     public class ReglagesCasque : MonoBehaviour
     {
-        [Range(0f, 1f)] public float fovee = .7f;
+        [Range(0f, 1f)] public float fovee = .34f;
 
         System.Collections.IEnumerator Start()
         {

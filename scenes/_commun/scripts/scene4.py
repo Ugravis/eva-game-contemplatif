@@ -129,15 +129,21 @@ for x, y in ((-4.5, 21.4), (4.6, 23.4), (-4.7, 12), (4.7, 12), (-4.7, 0), (4.7, 
 for x, y, rz, l in ((-2.4, 18.4, 0, 2.2),): m = O @ T(x, y, 0, rz); p.box(0, 0, .38, l, .55, .13, IV, "Marbre", M=m); [p.box(s * l * .34, 0, 0, .32, .42, .38, CR, "Marbre", M=m) for s in (-1, 1)]
 m = O @ T(4.3, 25.0, 0, -pi / 2 - .1); p.box(0, 0, 0, 1.9, .5, .25, CR, "Marbre", M=m); p.box(0, 0, .25, 1.75, .22, 1.0, IV, "Marbre", M=m); p.quad(m @ T(0, -.114, .34), 1.6, .8, (.5, .75, 1, 1), "Details"); m = O @ T(4.5, 21.9, 0, -pi / 2 + .1); p.box(0, 0, 0, 1.9, .5, .25, CR, "Marbre", M=m); p.box(0, 0, .25, 1.75, .22, 1.0, IV, "Marbre", M=m); p.quad(m @ T(0, -.114, .34), 1.6, .8, (.5, .5, 1, .75), "Details"); p.done(); pl.done()
 
+p = Part(S, "Socles_Lanternes", cq)      # trois socles au bord du passage : les lanternes posees dessus, creees dans Unity, se prennent en main
+for x, y, rz in ((-3.45, 25.6, .1), (-3.55, 23.2, -.15), (2.35, 25.3, .2)): m = O @ T(x, y, 0, rz); p.box(0, 0, 0, .46, .46, .10, CR, "Marbre", M=m, bottom=False); p.box(0, 0, .10, .34, .34, .68, IV, "Marbre", M=m, top=.88, bottom=False); p.box(0, 0, .78, .42, .42, .07, CR, "Marbre", M=m)
+p.done()
 # le cortege : tout un peuple marche vers l'anneau, lanternes en main ; certains se prosternent
 tone = lambda g: (IV, CR, WA, (.80, .66, .72))[g.randrange(4)]
 def crowd(p, pl, q, h, g, kind, seg=7, lod=False):
-    """kind : walk, lantern, offer, raise, pray (a genoux), bow (prosterne). q regarde vers -Y local"""
-    if kind == 'bow': p.prostrate(q, h, tone(g), "Marbre", seg); return
-    if kind == 'pray': p.kneeler(q, h, tone(g), "Marbre", seg); return
-    if kind == 'stand': p.person(q, h, tone(g), "Marbre", 'up', seg=seg); return
-    hand = p.walker(q, h, tone(g), "Marbre", kind, seg, g.choice([-1, 1]), lod)
-    if kind == 'lantern': c = q @ T(0, -.33 * h, .80 * h); p.lathe([(.07, -.25), (.07, -.22)], 5, GO, "Metal", c) if not lod else None; pl.lathe([(0, -.22), (.075, -.14), (0, -.04)], 4, (1., .84, .52), "Lampe", c, cap=False)
+    """les personnes sont des images plates dessinees par Unity ; seuls les tirages au hasard restent, pour ne rien changer d'autre au decor"""
+    tone(g)
+    if kind in ('walk', 'lantern', 'offer', 'raise'): g.choice([-1, 1])
+NC = 0
+def figure(col, x, y, z, a, code):
+    """une personne immobile. code : 0 se prosterne, 1 debout avec lanterne, 2 debout, 3 debout avec lanterne, 4 offrande ; 5, 6, 7 : Naem, Ilvane, Teour. +Y de l'empty : le regard"""
+    global NC
+    NC += 1; return S.empty(f"Figure_{NC:02d}_{code}", col, (x, y, z), a)
+def trajet(nom, pts): [S.empty(f"Trajet_Cortege_{nom}_{i + 1:02d}", cm, q, 0, 'SPHERE', .4) for i, q in enumerate(pts)]
 g = random.Random(6); p = Part(S, "Cortege_Nef", cq); pl = Part(S, "Cortege_Lanternes", cq)
 for r in range(15):      # deux files serrees dans la nef
     y = -17.5 + r * 2.5
@@ -146,8 +152,9 @@ for r in range(15):      # deux files serrees dans la nef
             if g.random() < .10: continue
             crowd(p, pl, O @ T(s * (x + g.uniform(-.25, .25)), y + g.uniform(-.5, .5), 0, pi + g.uniform(-.10, .10)), g.uniform(1.6, 1.85), g, g.choice(['walk', 'lantern', 'lantern', 'offer', 'walk']), 6, y < 13)
 for x, y, k in ((-4.9, 17.9, 'lantern'), (4.2, 19.6, 'walk'), (-5.9, 25.0, 'offer'), (5.9, 22.4, 'lantern'), (-1.0, 16.2, 'offer'), (-6.4, 22.4, 'lantern'), (6.7, 24.0, 'offer'), (-6.9, 26.6, 'walk'), (3.4, 16.9, 'lantern'), (.9, 17.2, 'walk')): crowd(p, pl, O @ T(x, y, 0, pi + (.12 if x < 0 else -.12)), g.uniform(1.65, 1.85), g, k)
-for x, y, a in ((-7.2, 28.0, 0), (-8.6, 27.2, .1), (-10.0, 28.1, -.1), (7.3, 28.1, 0), (8.7, 27.3, -.1), (10.1, 28.0, .1), (-9.4, 25.2, 0), (9.3, 25.4, 0), (-6.6, 20.0, 0), (6.9, 18.2, 0)): crowd(p, pl, O @ T(x, y, 0, pi + a), 1.75, g, 'bow' if (int(abs(x) * 10) % 3) else 'pray')
-p.done(); pl.done()
+for x, y, a in ((-7.2, 28.0, 0), (-8.6, 27.2, .1), (-10.0, 28.1, -.1), (7.3, 28.1, 0), (8.7, 27.3, -.1), (10.1, 28.0, .1), (-9.4, 25.2, 0), (9.3, 25.4, 0), (-6.6, 20.0, 0), (6.9, 18.2, 0)): crowd(p, pl, O @ T(x, y, 0, pi + a), 1.75, g, 'bow' if (int(abs(x) * 10) % 3) else 'pray'); figure(cq, x, PY + y, PZ, a, 0)
+for x, y, k in ((-5.9, 25.0, 4), (5.9, 22.4, 1), (-6.4, 22.4, 3), (6.7, 24.0, 4), (-6.9, 26.6, 2), (5.3, 19.4, 3), (-5.6, 18.2, 1)): figure(cq, x, PY + y, PZ, .12 if x < 0 else -.12, k)
+for x, y, k in ((-1.62, 28.2, 5), (1.62, 28.2, 6), (-3.6, 24.3, 7)): figure(cq, x, PY + y, PZ, pi, k)      # les trois figures, autour du medaillon : elles n'apparaissent que pour le joueur
 p = Part(S, "Cortege_Marches", cm); pl = Part(S, "Cortege_Marches_Lanternes", cm)
 for i in range(13):      # ils montent vers l'anneau, de plus en plus clairsemes
     t = (.03 + .92 * (i / 12) ** .9); t = round(t * 25) / 25; y, z, w = stp(t); crowd(p, pl, T(((-1) ** i) * w * g.uniform(.05, .22), y, z + .02, pi + g.uniform(-.08, .08)), g.uniform(1.65, 1.9), g, 'raise' if i in (9, 11, 12) else g.choice(['lantern', 'walk', 'offer']), 6, i > 1)
@@ -158,7 +165,12 @@ for s in (-1, 1):
     for i in range(9):
         q = side(i / 8); a = s * .5 * (1 - .3 * i / 8); p.box(0, 0, -.4, 3.0, 1.5, .4, (IV, CR)[i % 2], "Marbre", M=T(*q, a, g.uniform(-.03, .03), g.uniform(-.03, .03)))
         if i % 2 == 0 or i == 5: crowd(p, pl, T(q.x + g.uniform(-.5, .5), q.y, q.z + .02, pi + a * .8), g.uniform(1.65, 1.85), g, ('lantern', 'walk', 'lantern', 'offer', 'raise')[i % 5], 6, i > 3)
-p.done(); pl.done()
+p.done()
+for s, nom in ((-1, "Gauche"), (1, "Droite")):
+    P = [way(i / 12) + Vector((s * .7, 0, .02)) for i in range(13)] + [Vector((s * x, PY + y, PZ + z)) for x, y, z in ((1.6, -23.2, -.9), (2.2, -20.4, -.42), (2.7, -18.0, 0), (2.9, -6, 0), (2.9, 8, 0), (2.4 if s > 0 else 1.6, 15.5, 0), (1.3 if s > 0 else .8, 19.5, 0), (.75, 25, 0), (.7, 32, 0), (.7, 36.2, .02))]
+    for i in range(7): t = round(i / 6 * 25) / 25; y, z, w = stp(t); P.append(Vector((s * w * .2, y, z + .02)))
+    trajet(nom, P + [Vector((s * .3, AY - 2, P[-1].z + 1.5))])
+    side = lambda t: Vector((s * (11.0 - 7.6 * t ** 1.4), PY + 30.6 + 15 * t, PZ - .3 + 2.0 * t)); y, z, w = stp(.24); trajet("Volee_" + nom, [side(i / 8) + Vector((0, 0, .02)) for i in range(9)] + [Vector((s * w * .32, y, z + .02))] + [Vector((s * w * .32, *stp(t)[:2])) for t in (.48, .72, 1.)])
 # ames : des lueurs s'elevent du temple et filent dans l'anneau
 for k in range(3):
     p = Part(S, f"Ames_{k + 1}", cm)
@@ -194,11 +206,7 @@ for i, (y, l) in enumerate(((-6.4, 1.6), (6.5, 1.5))): p.box(4.28, y, min(Z(4.28
 for i, (x, y, s) in enumerate(((-4.6, -7.0, .5), (-5.0, 4.9, .4), (1.4, 8.4, .36), (.9, -8.2, .3))): p.box(x, y, Z(x, y, s * .6) - .01, s * 1.5, s, s * .8, (IV, WA)[i % 2], "Marbre", rz=i * 1.4, top=.84)
 m = T(-3.9, -.6, Z(-3.9, -.6, .8), pi / 2 + .1); p.box(0, 0, .38, 2.3, .55, .13, IV, "Marbre", M=m); [p.box(s * .78, 0, 0, .32, .42, .38, CR, "Marbre", M=m) for s in (-1, 1)]
 m = T(-3.9, -4.0, Z(-3.9, -4.0, .7), pi / 2 - .2); p.box(0, 0, 0, 1.7, .5, .22, CR, "Marbre", M=m); p.box(0, 0, .22, 1.55, .22, .92, IV, "Marbre", M=m); p.quad(m @ T(0, -.114, .3), 1.42, .71, (.5, .75, 1, 1), "Details"); ebrecher(p.done(), .5, (.04, .15), 7, lambda c: c.z < 1.2)
-p = Part(S, "Promontoire_Statues", ce)
-g = random.Random(8); pl = Part(S, "Promontoire_Statues_Lanternes", ce)      # ils regardent le temple, se prosternent ou s'engagent sur le chemin
-for x, y, a, k in ((3.6, 6.9, .0, 'pray'), (3.7, 5.3, -.05, 'bow'), (3.6, -7.0, .1, 'bow'), (-4.8, 1.0, -.1, 'offer'), (-5.0, -5.8, .1, 'lantern'), (-3.9, 7.4, -.1, 'walk')): crowd(p, pl, T(x, y, Z(x, y, .25), pi / 2 + a), 1.8, g, k, 8)
-pl.done()
-p.done()
+for x, y, a, k in ((3.6, 6.9, .0, 0), (3.7, 5.3, -.05, 0), (3.6, -7.0, .1, 0), (-4.8, 1.0, -.1, 4), (-5.0, -5.8, .1, 1), (-3.9, 7.4, -.1, 3)): figure(ce, x, y, Z(x, y, .25), a - pi / 2, k)      # ils regardent le temple ou se prosternent
 p = Part(S, "Promontoire_Mobilier", ce); pl = Part(S, "Promontoire_Lueurs", ce); brazier(p, pl, T(-4.4, 3.4, Z(-4.4, 3.4, .3))); brazier(p, pl, T(1.6, -7.6, Z(1.6, -7.6, .3))); p.done(); pl.done()
 p = Part(S, "Herbes", ce); g = random.Random(2)
 def tuft(x, y, z, s):
@@ -259,4 +267,4 @@ S.cam("1_Arrivee", L1(2.4, -4.9, 1.7), (0, PY + 6, PZ + 8)); S.cam("2_Centre", L
 S.cam("6_Temple_Arrivee", (2.4, ZY - 6.2, PZ + 1.7), (-.6, PY + 60, PZ + 8)); S.cam("7_Portails", (0, ZY - 5.6, PZ + 1.7), (0, ZY, PZ + 1.7)); S.cam("8_Chemin", (.1, ZY - .6, PZ + 1.7), (0, PY + 60, PZ + 5)); S.cam("9_Vide", (.4, ZY + 5.6, PZ + 1.7), (-14, ZY + 16, PZ - 8), 16); S.cam("10_Cortege", (.4, ZY - 1.6, PZ + 1.7), (0, PY - 30, PZ + 3)); S.cam("11_Temple_Ouest", (3.0, ZY - 5.0, PZ + 1.7), (-14, ZY - 3, PZ + 3))
 # fusion des objets fixes ; restent a part ce qui bouge : cercles du passage, ames, modeles flottants
 S.merge("Promontoire_Fixe", ["Promontoire", "Teleporteur_Promontoire"]); S.merge("Temple_Fixe", ["Temple", "Decor_Temple", "Teleporteur_Temple"], skip=("Flottant",)); S.merge("Lointain_Fixe", ["Pics", "Nuages", "Anneau_Et_Marches"], skip=("Anneau_Passage", "Ames"))
-S.finish(os.path.join(DIR, "temple-air_v6.blend"))
+S.finish(os.path.join(DIR, "temple-air_v7.blend"))

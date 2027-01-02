@@ -35,7 +35,7 @@ p = Part(S, "Rochers", cd, uv=.3)
 for i in range(46):
     a, r = R.uniform(0, TAU), R.uniform(11, 95) if i < 34 else R.uniform(6.5, 11); x, y = r * math.cos(a), r * math.sin(a) + (0 if i % 3 else 90)
     if abs(x) < 6 and -9.5 < y < 150 or math.hypot(x, y - PY) < 25: continue
-    s = R.uniform(.25, .8) if r < 14 else R.uniform(.7, 3.4); p.rock(x, y, H(x, y) + s * .1, s, s * R.uniform(.7, 1.2), s * R.uniform(.5, .9), mul(GR, R.uniform(.7, .95)), "Regolithe", i)
+    s = R.uniform(.25, .8) if r < 14 else R.uniform(.7, 3.4); p.rock(x, y, min(zt(x + u * s * .7, y + w * s * .7) for u in (-1, 0, 1) for w in (-1, 0, 1)) + s * .1, s, s * R.uniform(.7, 1.2), s * R.uniform(.5, .9), mul(GR, R.uniform(.7, .95)), "Regolithe", i)
 p.done()
 
 # ------------------------------------------------------------------ la machine : anneau immense, rompu vers la planete
@@ -226,11 +226,14 @@ def refuge(x, y, rz, r, k):
     pb.add(vs, fs, (.63, .62, .66), "Regolithe", keep=True)
 for k, (x, y, rz, r) in enumerate(((-14.5, -16, 2.45, 4.0), (13, -20, -2.62, 4.6), (-17.5, 11.5, 2.1, 4.2), (1.5, -30, 3.1, 5.2))): refuge(x, y, rz, r, k)
 p.done(); pl.done(); pb.done(False)
-# silhouettes figees, tournees vers la planete
-def ash(p, x, y, h, pose, dz=0, dr=0): p.person(T(x, y, Z(x, y, .16) + dz, pi - math.atan2(.30, .86) + dr, .0), h, mul((.60, .57, .60), R.uniform(.90, 1.08)), "Pierre", pose)
-p = Part(S, "Silhouettes_Esplanade", ce)
+# silhouettes figees, tournees vers la planete : des images plates (passants.py, planche S3_Figes), dessinees par Unity. Ici, une empty par personne : nom S3_Figure_numero_rangee
+RANG = dict(down=0, up=1, shade=2, pray=3, reach=4, coeur=5, genoux=6, console=7); nf = 0
+def figure(col, x, y, z, pose, dr=0.):
+    global nf
+    nf += 1; S.empty(f"Figure_{nf:02d}_{RANG[pose]}", col, (x, y, z), -math.atan2(.30, .86) + dr)      # +Y : le regard
+def ash(p, x, y, h, pose, dz=0, dr=0): R.uniform(.90, 1.08); figure(ce, x, y, Z(x, y, .16) + dz, {6: 'genoux', 8: 'coeur', 11: 'coeur', 12: 'genoux'}.get(nf + 1, pose), dr)
+p = None
 for q in ((-1.7, 9.6, 1.74, 'down'), (-.95, 9.45, 1.16, 'reach', 0, .7), (1.7, 10.4, 1.80, 'shade'), (-5.6, 5.0, 1.70, 'up'), (5.7, 7.2, 1.66, 'pray'), (-7.4, 11.5, 1.76, 'down'), (4.2, 15.0, 1.75, 'shade'), (-3.8, 17.5, 1.70, 'down'), (7.8, 19.5, 1.78, 'up'), (-9.5, 24, 1.72, 'down'), (2.6, 25, 1.70, 'pray'), (-6.8, -9.5, 1.74, 'down'), (6.2, -11.8, 1.68, 'shade'), (-1.2, -14.5, 1.76, 'up')): ash(p, *q[:4], *(q[4:] or (-.015,)))
-p.done()
 
 # ------------------------------------------------------------------ Z2 : salle de controle, rotonde eventree au pied de la machine
 O = T(PX, PY, PZ); NW = 14; RW = 16.; am = lambda i: -pi / 2 + TAU * i / NW      # i = 0 au sud
@@ -331,9 +334,7 @@ p = Part(S, "Debris_En_Suspension", cq)          # la pesanteur a lache
 for i in range(30):
     a, r = R.uniform(0, TAU), R.uniform(3, 14); s = R.uniform(.15, .7) * (1 + (r > 9) * .8); z = R.uniform(4.4, 13) if r < 9 else R.uniform(9.5, 16); p.box(0, 0, -s / 2, s * 1.4, s, s, (PA, P2_, B2, GO)[i % 4 if i % 8 != 3 else 3], ("Pierre", "Pierre", "Monolithe", "Metal")[i % 4 if i % 8 != 3 else 3], M=O @ T(r * math.cos(a), r * math.sin(a), z, a * 3, a * 5, a * 2), top=.8)
 p.done()
-p = Part(S, "Silhouettes_Salle", cq); zf = lambda x, y: PZ
-for x, y, h, pose, dr in ((1.15, 4.75, 1.75, 'reach', .15), (2.9, 4.55, 1.70, 'shade', -.2), (-1.4, 7.0, 1.78, 'down', 0), (-4.3, -7.9, 1.66, 'pray', 2.4)): p.person(T(PX + x, PY + y, PZ, pi - math.atan2(.30, .86) + dr), h, mul((.60, .57, .60), R.uniform(.90, 1.08)), "Pierre", pose)
-p.done()
+for x, y, h, pose, dr in ((1.15, 4.75, 1.75, 'console', .15), (2.9, 4.55, 1.70, 'console', -.2), (-1.4, 7.0, 1.78, 'down', 0), (-4.3, -7.9, 1.66, 'genoux', 2.4)): R.uniform(.90, 1.08); figure(cq, PX + x, PY + y, PZ, pose, dr)
 p = Part(S, "Appliques", cq)
 for i in (0, 2, 3, 10, 11, 13): a = am(i) + pi / NW if i not in (13,) else am(13) - pi / NW; m = O @ T((RW - 1.35) * math.cos(a), (RW - 1.35) * math.sin(a), 3.6, a - pi / 2); p.lathe([(0, -.55), (.16, -.2), (.16, .2), (0, .55)], 6, (1., .80, .52), "Lampe", m, cap=False)
 p.done()
@@ -344,7 +345,7 @@ P1 = (-2.5, 5.6, 0); P2 = (PX + 2.5, PY - 5.6, PZ); P3 = (PX - 2.4, PY + 4.9, PZ
 TT = {"Pierre": ((.20, .19, .25), (.52, .50, .60)), "Pierre_Gravee": ((.24, .22, .30), (.60, .57, .68)), "Metal": ((.52, .36, .16), (.90, .68, .34))}; [teinter(q, TT) for n, q in o.items() if n.endswith("Pierre")]      # pierre sombre et or, comme la machine
 for k in ("Pierre", "Lueur"): S.place(o["S1_TP_Mineur_Parvis_" + k], "TP_Mineur_Esplanade_" + k, ct1, P1); S.place(o["S1_TP_Mineur_Parvis_" + k], "TP_Mineur_Salle_" + k, ct2, P2, pi); S.place(o["S1_TP_Majeur_Scene2_" + k], "TP_Majeur_Scene4_" + k, ct2, P3)
 p = Part(S, "Dalle_Arrivee", ce); p.lathe([(1.0, 0), (1.0, .03), (.86, .04), (0, .04)], 20, (.60, .57, .62), "Pierre", T(2.3, -4.9, 0), cap=False); p.ring(.78, .05, .012, 28, GO, "Metal", T(2.3, -4.9, .041, 0, pi / 2)); p.done()
-S.world(os.path.join(DIR, "360", "S3_ciel_360_v2.jpg"), (.34, .31, .52), .62); S.light("Soleil_TempsReel", C0, 'SUN', (-60, 40, 80), 4.2, (1, .95, .90), .006, to=tuple(Vector((-60, 40, 80)) - sun))
+S.world(os.path.join(DIR, "360", "S3_ciel_360_v3.jpg"), (.34, .31, .52), .62); S.light("Soleil_TempsReel", C0, 'SUN', (-60, 40, 80), 4.2, (1, .95, .90), .006, to=tuple(Vector((-60, 40, 80)) - sun))
 S.light("Machine_Precalcule", C0, 'POINT', (0, MY - 20, MZ), 90000, (.42, .20, 1), 8, False); S.light("Pupitre_Precalcule", cl1, 'POINT', (2.9, 1.5, 1.5), 9, (.55, .35, 1), .3, False); S.light("TP_Esplanade_Precalcule", cl1, 'POINT', (-2.5, 5.3, .7), 16, (.32, .11, 1), .4, False); S.light("Planete_Rebond_Precalcule", cl1, 'AREA', (6, 22, 16), 1500, (.45, .55, 1), 10, False, to=(0, 0, 0))
 S.light("Salle_Nord_Precalcule", cl2, 'AREA', (PX + 4, PY + 19, PZ + 11), 2000, (.72, .70, 1), 10, False, to=(PX, PY - 2, PZ)); S.light("Consoles_Precalcule", cl2, 'POINT', (PX + 1.9, PY + 4.9, PZ + 1.7), 14, (.55, .35, 1), .4, False); S.light("TP_Majeur_Precalcule", cl2, 'POINT', (PX - 2.4, PY + 4.3, PZ + 1.6), 40, (.32, .11, 1), .5, False); S.light("TP_Salle_Precalcule", cl2, 'POINT', (PX + 2.5, PY - 5.4, PZ + .7), 14, (.32, .11, 1), .4, False); S.light("Faille_Precalcule", cl2, 'AREA', (PX, PY, PZ - 4), 180, (.42, .16, 1), 14, False, to=(PX, PY, PZ + 10))
 for k, i in enumerate((2, 10, 0)): a = am(i) + pi / NW; S.light(f"Applique_{k + 1}_Precalcule", cl2, 'POINT', (PX + 13.6 * math.cos(a), PY + 13.6 * math.sin(a), PZ + 3.6), 260, (1, .62, .32), .4)
@@ -356,4 +357,4 @@ S.cam("6_Salle_Arrivee", (PX + 2.3, PY - 6.0, PZ + 1.7), (PX - .4, PY + 14, PZ +
 S.merge("Esplanade_Fixe", ["Esplanade", "Teleporteur_Esplanade"], zone=1); S.merge("Salle_Fixe", ["Decor_Salle", "Teleporteurs_Salle"], skip=("Planetaire_Orbite", "Planetaire_Soleils"), zone=2); S.merge("Palais_Fixe", ["Palais"])
 for o in S.cols["S3_Decor_Salle"].objects: o["zone"] = 2
 S.merge("Lune_Secteur", ["Terrain", "Machine_Anneau", "Obelisques"], skip=("Machine_Rai",), key=lambda q: "_Nord" if q.y > 60 else "_Sud")
-S.finish(os.path.join(DIR, "lune_v4.blend"))
+S.finish(os.path.join(DIR, "lune_v6.blend"))

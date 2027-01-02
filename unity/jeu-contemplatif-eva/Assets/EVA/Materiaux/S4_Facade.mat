@@ -44,6 +44,7 @@ Material:
     - _Cutoff: 0.5
     - _Decoupe: 0
     - _Emet: 1
+    - _Fondu: 0
     - _Metal: 0
     - _Reflets: 0
     - _Relief: 1

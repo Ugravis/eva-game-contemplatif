@@ -3,6 +3,7 @@ import sys, math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "textures")
+FILM = os.path.join(OUT, "..", "..", "temple-terre_scene-1", "film", "images")
 N = 1024
 
 def noise(n, beta=2.0, seed=0, ax=1.0, ay=1.0, lo=0):
@@ -119,14 +120,13 @@ def capsule():
     p = to_img(a); d = ImageDraw.Draw(p)
     for y in (0, 64, 128, 192): d.rectangle([0, y, 255, y + 5], fill=(120, 116, 110)); [d.line([x, y + 11, x + 9, y + 11], fill=(236, 232, 222), width=2) for x in range(3, 256, 16)]
     im.paste(p, (768, 256))
-    p = fond(256, 256, (.93, .90, .80), 9); d = ImageDraw.Draw(p); d.rectangle([0, 0, 255, 40], fill=(210, 90, 50)); mid(d, 128, 20, "AVANT DÉPART", 26, bl)      # liste
-    for k, t in enumerate(("sas fermé", "air", "siège bloqué", "cap", "année", "retour ?")):
-        y = 66 + k * 32; d.rectangle([18, y - 9, 36, y + 9], outline=no, width=3); d.text((48, y - 11), t, font=F(19), fill=no)
-        if k < 5: d.line([20, y, 27, y + 8, 42, y - 13], fill=(40, 90, 170), width=4)
-    im.paste(p, (0, 512))
-    p = Image.new("RGB", (256, 256), (240, 236, 224)); d = ImageDraw.Draw(p)      # photographie : une maison pres d'un lac
-    d.rectangle([14, 14, 241, 200], fill=(150, 190, 215)); d.ellipse([170, 30, 210, 70], fill=(250, 225, 160)); d.polygon([(14, 130), (80, 60), (140, 125), (180, 85), (241, 130)], fill=(110, 130, 150)); d.rectangle([14, 130, 241, 200], fill=(90, 140, 160)); d.polygon([(14, 150), (130, 140), (170, 200), (14, 200)], fill=(110, 150, 90))
-    d.rectangle([56, 118, 104, 158], fill=(225, 205, 175)); d.polygon([(48, 120), (80, 92), (112, 120)], fill=(180, 80, 55)); d.rectangle([74, 134, 86, 158], fill=(110, 70, 50)); mid(d, 128, 226, "à bientôt", 28, (60, 60, 90)); im.paste(p, (256, 512))
+    # Fiche « Avant depart » : la meme que dans le film du crash (film_images.py).
+    im.paste(Image.open(os.path.join(FILM, "Film_Fiche.png")).convert("RGB").resize((256, 256), Image.LANCZOS), (0, 512))
+    # Support de la photo : la photo elle-meme est un objet a saisir, avec sa propre image (S1_Photo, voir interface.py).
+    p = fond(256, 256, (.34, .34, .37), 10); d = ImageDraw.Draw(p); d.rounded_rectangle([6, 6, 249, 249], 10, outline=(150, 148, 144), width=4); d.rectangle([30, 30, 225, 225], fill=(116, 114, 112), outline=(74, 74, 78), width=2)
+    for x in (30, 225):
+        for y in (30, 225): d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(196, 192, 182)); d.line([x - 5, y, x + 5, y], fill=no, width=2)
+    im.paste(p, (256, 512))
     p = fond(256, 256, (.93, .92, .89), 11, .05); d = ImageDraw.Draw(p); d.rounded_rectangle([14, 14, 241, 241], 16, outline=(190, 186, 178), width=4); d.rectangle([104, 50, 152, 178], fill=(200, 50, 36)); d.rectangle([64, 90, 192, 138], fill=(200, 50, 36)); mid(d, 128, 210, "SECOURS", 32, (200, 50, 36)); im.paste(p, (512, 512))
     p = fond(256, 256, (.80, .20, .13), 12, .06); d = ImageDraw.Draw(p); d.rectangle([0, 70, 255, 190], fill=bl); mid(d, 128, 106, "EXTINCTEUR", 34, no); mid(d, 128, 150, "tirer, viser, presser", 21, no); im.paste(p, (768, 512))
     p = fond(512, 128, (.93, .55, .22), 13); d = ImageDraw.Draw(p)      # bande de danger

@@ -30,7 +30,63 @@ def zone(o):
     return 0
 
 # Ce qui bouge ou sera manipule reste un objet a part ; le reste est fige.
-MOBILE = re.compile(r"Bouton_Ejection|Porte_|Ecran_\d|Passant_|Geste_|Vaisseau_|Planetaire_Orbite|Anneau_Passage|Ames_|Flottant_|Miroir")
+MOBILE = re.compile(r"Bouton_Ejection|Porte_|Ecran_\d|Passant_|Geste_|Vaisseau_|Planetaire_Orbite|Anneau_Passage|Ames_|Flottant_|Miroir|Prise_|Fragment_Anneau_Lueur|Eclats_|Colosse_Anneau_Lueur|Colosse_Tete|Machine_Coeur|Barque$|_Tournant_|_Coulissant_")
+
+# ---- Scene 1 : morceaux a detacher, pour les saisir ou les tourner. Le .blend les garde dans leur ensemble.
+# nom : (objet d'origine, centre, rayon, taille maximale d'un morceau). Un morceau part si son centre est dans le rayon.
+def console(s, x, y, z): return Matrix.Translation((s * 1.525, -6.995, 0)) @ Matrix.Rotation(-s * 1.87274, 4, 'Z') @ Vector((x, y, z))
+PRISES = {
+    "Tasse": ("Capsule_Amenagement", console(-1, .10, -.40, .88), .075, .2), "Fiche": ("Capsule_Amenagement", Vector((-1.1325, -6.6385, .8496)), .08, .38),
+    "Plante": ("Capsule_Amenagement", console(1, -.57, -.02, 1.60), .11, .2), "Extincteur": ("Capsule_Amenagement", None, .33, .6),
+    "Pierre_Sable_1": ("Capsule_Debris", Vector((1.3, -2.4, -.03)), .05, .4), "Pierre_Sable_2": ("Capsule_Debris", Vector((2.6, -.6, .04)), .05, .4), "Pierre_Sable_3": ("Capsule_Debris", Vector((1.5, .6, .03)), .05, .4),
+    # Offrandes : detachees puis retirees, l'autel ne garde que ses coupes.
+    "Offrande_1": ("Autel_Offrandes", Vector((3.55, 147.42, 1.)), .04, .4), "Offrande_2": ("Autel_Offrandes", Vector((3.37, 147.24, .97)), .04, .3), "Offrande_3": ("Autel_Offrandes", Vector((3.57, 147.1, .96)), .04, .3),
+    "Coupe_1": ("Autel_Offrandes", Vector((3.5, 147.92, .97)), .05, .6), "Coupe_2": ("Autel_Offrandes", Vector((3.5, 146.7, .97)), .05, .5),
+}
+def morceaux(o):
+    """indices des sommets de chaque morceau d'un seul tenant, avec son centre et sa taille"""
+    me, p = o.data, list(range(len(o.data.vertices)))
+    def f(a):
+        while p[a] != a: p[a] = p[p[a]]; a = p[a]
+        return a
+    for e in me.edges: p[f(e.vertices[0])] = f(e.vertices[1])
+    g = {}
+    for v in me.vertices: g.setdefault(f(v.index), []).append(v.index)
+    for l in g.values():
+        c = [o.matrix_world @ me.vertices[i].co for i in l]; a, b = (Vector([k(q[i] for q in c) for i in range(3)]) for k in (min, max)); yield l, (a + b) / 2, (b - a).length
+def detacher(o, choix, nom, pivot=None):
+    """separe des sommets dans un nouvel objet, dont l'origine est au centre"""
+    ici = set(choix); n = o.copy(); n.data = o.data.copy(); n.name = nom; o.users_collection[0].objects.link(n)
+    for x, garder in ((o, False), (n, True)):
+        bm = bmesh.new(); bm.from_mesh(x.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.index in ici) != garder], context='VERTS'); bm.to_mesh(x.data); bm.free()
+    m = n.matrix_world.copy(); c = [m @ v.co for v in n.data.vertices]; q = pivot or (Vector([min(v[i] for v in c) for i in range(3)]) + Vector([max(v[i] for v in c) for i in range(3)])) / 2
+    n.data.transform(Matrix.Translation(-q) @ m); n.matrix_world = Matrix.Translation(q); print("DETACHE", nom, len(n.data.polygons), "faces", [round(x, 2) for x in q], "taille", [round(max(v[i] for v in c) - min(v[i] for v in c), 2) for i in range(3)])
+if PRE == "S1":
+    for nom, (src, c, r, t) in PRISES.items():
+        o = bpy.data.objects["S1_" + src]; o.data = o.data.copy(); l = list(morceaux(o))
+        if c is None: c = min((x for x in l if .42 < x[2] < .6 and x[1].z < .45 and x[1].x < -1), key=lambda x: x[1].z)[1]      # le corps de l'extincteur
+        pris = [i for m, q, d in l if (q - c).length < r and d < t for i in m]
+        if pris and "Offrande" in nom: detacher(o, pris, "Retire"); bpy.data.objects.remove(bpy.data.objects["Retire"])
+        elif pris: detacher(o, pris, "S1_Prise_" + nom)
+        else: print("ABSENT", nom, sorted(((q - c).length, d) for m, q, d in l)[:3])
+    for k in (1, 2, 3):      # la fourche tourne avec le miroir, le socle reste
+        o = bpy.data.objects[f"S1_Miroir_0{k}_Pied"]; o.data = o.data.copy(); c = o.matrix_world.translation; detacher(o, [i for m, q, d in morceaux(o) if q.z > .6 for i in m], f"S1_Miroir_0{k}_Fourche", c.copy())
+    # La tete du colosse suit le joueur : visage, crane et voile, tournes autour du cou.
+    o = bpy.data.objects["S1_Colosse"]; o.data = o.data.copy(); detacher(o, [i for m, q, d in morceaux(o) if q.z > 19.5 for i in m], "S1_Colosse_Tete", Vector((0, 174.1, 19.6)))
+    for k in (1, 2, 3): bpy.data.objects.remove(bpy.data.objects[f"S1_Faisceau_0{k}"])      # calcules dans Unity, selon les miroirs
+    bpy.context.view_layer.update()
+# ---- Scenes 2 et 3 : memes principes. nom : (objet d'origine, test sur le centre et la taille d'un morceau)
+DETACHES = {
+    "S2": {"Tournant_Globe": ("Piece_Fixe_Avant", lambda c, d: (c - Vector((5.55, -.7, .95))).length < .03 and 1.0 < d < 1.3),
+           "Prise_Livre": ("Balcon_Details", lambda c, d: abs(c.x + 3.825) < .06 and abs(c.y - 4.07) < .08 and c.z > .912 and d < .6),
+           "Coulissant_Livre": ("Piece_Fixe_Avant", lambda c, d: c.x > 6 and -.87 < c.y < -.80 and .7 < c.z < 1.3 and d < .6)},
+    "S3": {f"Prise_Cristal_{k + 1}": ("Salle_Fixe", lambda c, d, y=150 - 1.0 + .62 - .25 * i, z=3 + zz: abs(c.y - y) < .06 and abs(c.x - 4.33) < .12 and 0 < c.z - z < .38 and d < .5) for k, (i, zz) in enumerate(((1, .67), (2, .67), (0, 1.21), (4, 1.21)))},
+}
+for nom, (src, test) in DETACHES.get(PRE, {}).items():
+    o = bpy.data.objects[f"{PRE}_{src}"]; o.data = o.data.copy(); pris = [i for m, q, d in morceaux(o) if test(q, d) for i in m]
+    if pris: detacher(o, pris, f"{PRE}_{nom}")
+    else: print("ABSENT", nom)
+bpy.context.view_layer.update()
 data = dict(prefixe=PRE, reperes=[], cameras=[], lumieres=[], materiaux=[], objets=[], ciel={})
 groupes, porte = {}, {}
 dg = bpy.context.evaluated_depsgraph_get()
@@ -48,6 +104,7 @@ for o in list(bpy.data.objects):
             print("IGNORE", o.name); continue
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
         mob = bool(MOBILE.search(o.name)); q = p if mob else Vector((0, 0, 0))
+        if o.name == "S1_Barque": pts = [m @ v.co for v in me.vertices]; q = Vector([(min(v[i] for v in pts) + max(v[i] for v in pts)) / 2 for i in range(3)])      # elle roule autour de son centre
         if "_Porte_" in o.name:     # une seule porte dans Unity : fermee, puis animee jusqu'a la pose ejectee
             pts = [m @ v.co for v in me.vertices]; porte[o.name] = pts
             if "Ejectee" in o.name: continue

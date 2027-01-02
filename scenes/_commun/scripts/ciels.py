@@ -74,17 +74,8 @@ def s3():
         img[max(0, y):y + r, x:x + w] += (.18 + .8 * s) * np.array([.9 + .1 * g.random(), .88, 1.0], np.float32)
     # nebuleuse d'or en anneau : la ou fuient les arches, annonce la scene 4
     nd = nrm(-.52, .62, .60); X, Y, r = disc(nd, .17); q = np.exp(-((r - .75) / .22) ** 2) * ss(.25, .75, fbm(D * 9, 82, 5)); img = img + q[..., None] * C(.62, .42, .16) + (np.exp(-(r / .55) ** 2) * .22)[..., None] * C(.8, .6, .9)
-    # planete d'origine, percee par la machine : la fissure part du point d'impact
-    X, Y, r = disc(PD, PR); nz = np.sqrt(np.clip(1 - r * r, 0, 1)); P3 = np.stack([X, Y, nz], -1); land = fbm(P3 * 2.2 + 4, 90, 6); cl = fbm(P3 * np.array([2.2, 5, 2.2]) + 9, 95, 5)
-    pc = mix(np.broadcast_to(C(.16, .30, .47), img.shape), C(.52, .46, .36), ss(.52, .54, land)); pc = mix(pc, C(.86, .88, .92), np.round(ss(.52, .70, cl) * 4) / 4 * .9)
-    li = np.clip(X * -.62 + Y * .30 + nz * .72, 0, 1); pc = pc * (.05 + 1.0 * np.round(li * 9) / 9)[..., None]
-    dc = np.full(X.shape, 99., np.float32); K = r < 1.3; ix, iy = IMPACT
-    for a, n_, amp, w0, w1, sd in (((.34, 1.03), 9, .10, .075, .085, 3), ((-.05, -1.02), 7, .10, .060, .016, 5), ((-.62, .30), 5, .16, .034, .003, 7), ((.80, -.42), 6, .13, .038, .003, 8), ((-.55, -.55), 5, .14, .026, .003, 11), ((.72, .38), 5, .14, .024, .003, 13)): dc[K] = np.minimum(dc[K], poly(X[K], Y[K], zig((ix, iy), a, n_, amp, sd), w0, w1))
-    pc = mix(pc, C(.36, .16, .74), .75 * np.exp(-dc * .35)); pc = mix(pc, C(.86, .74, 1.), ss(1.05, .75, dc)); di = np.hypot(X - ix, Y - iy); pc = mix(pc, C(.10, .06, .16), .55 * ss(.30, .16, di) * ss(.75, 1.2, dc)); pc = mix(pc, C(.97, .92, 1.), ss(.13, .10, di + .035 * (fbm(D * 60, 98, 3) - .5)))
-    img = mix(img, pc, ss(1.0, .993, r)); img = img + (np.exp(-np.maximum(r - 1, 0) * 11) * (r >= .993) * .5)[..., None] * C(.30, .36, .66); img = img + (.55 * np.exp(-(di / .20) ** 2) + .25 * np.exp(-(di / .42) ** 2))[..., None] * C(.62, .40, 1.)
-    for i in range(60):   # eclats arraches a la planete, au sommet de la fissure
-        yy = g.uniform(.80, 1.75); xx = .34 + g.normal(0, .05 + .24 * max(0, yy - .85)); s = g.uniform(.008, .040) * (1.5 - .55 * yy); a = g.uniform(0, 3.1); qx = (X - xx) * np.cos(a) + (Y - yy) * np.sin(a); qy = -(X - xx) * np.sin(a) + (Y - yy) * np.cos(a)
-        img = mix(img, C(.42, .38, .46) * g.uniform(.6, 1.3), ((np.abs(qx) + np.abs(qy) * .7) < s) * (r < 5) * 1.)
+    # La planete d'origine n'est plus peinte : elle est en volume dans Unity (ConstruirePlanete.cs). Ses tirages restent, pour que les arches ne bougent pas.
+    for i in range(60): yy = g.uniform(.80, 1.75); g.normal(0, .05 + .24 * max(0, yy - .85)); g.uniform(.008, .040); g.uniform(0, 3.1); g.uniform(.6, 1.3)
     def dot(d, rad, col, k):
         d = d / np.linalg.norm(d); x = int((.5 - np.arctan2(d[1], d[0]) / (2 * np.pi)) * W); y = int((.5 - np.arcsin(d[2]) / np.pi) * H); m = 14; ys = slice(max(0, y - m), y + m); xs = slice(max(0, x - m), x + m); q = np.arccos(np.clip(D[ys, xs] @ d.astype(np.float32), -1, 1)); img[ys, xs] += (k * np.exp(-(q / rad) ** 2))[..., None] * col
     ex, ey = frame(PD); p0 = PD - ex * PR * .98 + ey * .10 * PR      # les arches : un fil de lumieres, de la planete a la nebuleuse
@@ -106,7 +97,7 @@ def s3():
     for i in range(70): t = g.uniform(0, 1); dot(nrm(.24 + .55 * t, -.88 + .06 * t, .60 + .02 * np.sin(t * 3)) + g.normal(0, .004 + .010 * t, 3), g.uniform(.0008, .0024) * (1.3 - t), C(.66, .62, .70), .8)
     for j, (h, f, col) in enumerate([(.075, 4.0, (.17, .165, .20)), (.045, 7.0, (.25, .245, .27))]):
         p = (.15 + az(100 + j * 7, f)) * h; lit = ss(-.6, .9, D @ sun); img = mix(img, C(*col) * (.6 + .7 * lit)[..., None], ss(-.0006, .0006, p[None, :] - E))
-    save("lune_scene-3", "S3_ciel_360_v2.jpg", img)
+    save("lune_scene-3", "S3_ciel_360_v3.jpg", img)
 
 def s4():
     """crepuscule d'or et de violet : gloire concentrique derriere l'anneau (+Y), etoiles en plein jour, mer de nuages doree"""

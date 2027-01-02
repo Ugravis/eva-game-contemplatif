@@ -446,6 +446,9 @@ def etal(x, y, k, genre, L=2.6):
     caisse(m, L / 2 + .45, .25, 0, .55, .5, .5, .3); caisse(m, L / 2 + .42, .28, .5, .42, .38, .36, .8); tonneau(m, -L / 2 - .45, .3)
     q = T(x, y, 0, face_c(x, y)) @ T(-.2, 1.02, 0); GENS.append(("vendeur", *q.translation.xy, 0, 0))
 etal(-7.6, 12.8, 1, "tissus"); etal(7.8, 12.6, 0, "fruits"); etal(9.2, -11.6, 3, "lampes"); etal(-8.6, -11.8, 4, "pots"); etal(4.4, -12.4, 5, "pain", 2.2)
+# petit comptoir au bord de la zone de marche : ses marchandises, creees dans Unity, se prennent en main
+m = O2 @ T(-3.62, 2.3, 0, pi / 2); p.box(0, 0, .80, 1.5, .62, .05, (.56, .38, .25), "Bois", M=m); p.box(0, 0, .74, 1.56, .68, .06, BO, "Bois", M=m, bottom=False); [p.box(u, v, 0, .08, .08, .74, BO, "Bois", M=m, bottom=False) for u in (-.68, .68) for v in (-.26, .26)]; p.box(0, 0, .22, 1.36, .50, .04, BO, "Bois", M=m); caisse(m, -.34, 0, .26, .44, .38, .28); caisse(m, .30, .02, .26, .40, .36, .24, .2)
+p.box(0, .0, .852, .62, .64, .004, (.62, .20, .22), "Pierre", M=m, bottom=False)
 for x, y in ((-12.6, 5.4), (13.4, 5.8), (12.9, -5.4)): tonneau(O2, x, y); tonneau(O2, x + .55, y + .35, .7); caisse(O2, x - .5, y + .6, 0, .6, .55, .5, x)
 # echoppes : six maisons d'un etage au bord du canal
 def echoppe(deg, k, genre):
@@ -473,7 +476,7 @@ def guirlande(a, b, n=6, creux=.9):
     for i in range(1, n): q = f(i / n); pl.lathe([(0, -.24), (.10, -.13), (0, -.02)], 5, (LA, (1., .52, .30), (1., .82, .50))[i % 3], "Lampe", T(*q), cap=False)
 for a, b in (((-6.2, 7.4, 4.1), (-5.6, 14.4, 4.1)), ((6.2, 7.4, 4.1), (5.6, 14.4, 4.1)), ((-6.2, -7.6, 4.1), (-5.6, -14.4, 4.1)), ((6.2, -7.6, 4.1), (5.6, -14.4, 4.1)), ((6.2, 7.4, 4.1), (7.0, 4.5, 3.2)), ((6.2, -7.6, 4.1), (7.0, -3.0, 3.2)), ((-5.6, -14.4, 4.1), (5.6, -14.4, 4.1)), ((-6.2, 7.4, 4.1), (-6.2, -7.6, 4.1))): guirlande(a, b, 8 if abs(a[1] - b[1]) > 12 or abs(a[0] - b[0]) > 9 else 5)
 p.done(); pl.done()
-GENS += [("parle", -7.4, -4.6, -9.0, -4.4), ("ecoute", -8.9, -4.3, -7.4, -4.6), ("musicien", -7.6, 5.7, -4, 3), ("enfant", -9.0, 4.4, -7.6, 5.7), ("ecoute", -9.4, 6.0, -7.6, 5.7), ("enfant", -6.9, -2.2, -9.4, .4), ("graines", 1.9, -10.6, 3.5, -10.2), ("parle", 7.2, 10.8, 8.2, 12.6), ("parle", 12.6, 9.8 - 3, 14, 8), ("ecoute", 14.0, 7.8, 12.6, 6.8), ("ecoute", 9.8, -9.9, 9.2, -11.6), ("parle", -13.6, -3.2, -12.2, -4.2), ("ecoute", -12.3, -4.2, -13.6, -3.2)]
+GENS += [("parle", -7.4, -4.6, -9.0, -4.4), ("ecoute", -8.9, -4.3, -7.4, -4.6), ("musicien", -7.6, 5.7, -4, 3), ("enfant", -9.0, 4.4, -7.6, 5.7), ("ecoute", -9.4, 6.0, -7.6, 5.7), ("enfant", -6.9, -2.2, -9.4, .4), ("graines", 1.9, -10.6, 3.5, -10.2), ("parle", 7.2, 10.8, 8.2, 12.6), ("parle", 12.6, 9.8 - 3, 14, 8), ("ecoute", 14.0, 7.8, 12.6, 6.8), ("ecoute", 9.8, -9.9, 9.2, -11.6), ("parle", -13.6, -3.2, -12.2, -4.2), ("ecoute", -12.3, -4.2, -13.6, -3.2), ("vendeur", -4.75, 2.3, -3.4, 2.3)]
 def tree(p, x, y, s, seed):
     M = O2 @ T(x, y, 0, seed); g = random.Random(seed); p.lathe([(1.5, 0), (1.5, .45), (1.25, .45), (1.25, .3)], 10, SA, "Pierre", M, cap=False); p.lathe([(1.25, .3), (0, .3)], 10, (.34, .25, .19), "Pierre", M, cap=False); top = [(-1.0, .3, 3.6), (1.1, -.2, 3.9), (.1, .9, 4.6)]
     p.tube([(0, 0, .2), (.12, .05, 1.4), (0, 0, 2.6 * s)], .22, 6, BO, "Bois", M, r1=.13)
@@ -558,4 +561,4 @@ S.merge("Piece_Fixe", ["Piece"], key=lambda q: ("_Fond_Est" if q.x > 0 else "_Fo
 S.merge("Balcon_Details", ["Balcon", "Teleporteur_Balcon"], skip=("Balcon_Dalle", "Tour_Ingenieur"), zone=1); S.merge("Tour_Fixe", ["Balcon"], skip=("Balcon_Details",))
 S.merge("Place_Details", ["Decor_Place", "Teleporteurs_Place"], only=("Place_Mobilier", "Place_Terrasse", "Place_Marche", "Place_Fontaine", "Statues_Place", "Bannieres_Place", "Lampadaires", "TP_"), skip=("Lampadaires_Lueur",), zone=2); S.merge("Place_Fixe", ["Decor_Place"], skip=("Place_Details",))
 S.merge("Ville_Secteur", ["Batiments", "Sol_Canal", "Monument_Anneau", "Eaux_Cascades"], skip=("Immeubles_Plats",), key=lambda q: "_" + ("Est" if q.x > CX else "Ouest") + ("_Nord" if q.y > CY + 45 else "_Sud"))
-S.finish(os.path.join(DIR, "cite_v6.blend"))
+S.finish(os.path.join(DIR, "cite_v7.blend"))

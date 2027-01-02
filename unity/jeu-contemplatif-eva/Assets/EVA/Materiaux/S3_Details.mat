@@ -42,7 +42,9 @@ Material:
     - _Cutoff: 0.5
     - _Decoupe: 0
     - _Emet: 0
+    - _Fondu: 0
     - _Metal: 0
+    - _Pochoir: 0
     - _Reflets: 0
     - _Relief: 0
     - _Rugosite: 0.8
@@ -52,5 +54,6 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Defilement: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _NormaleFixe: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

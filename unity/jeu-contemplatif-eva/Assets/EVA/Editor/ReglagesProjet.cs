@@ -31,7 +31,7 @@ namespace Eva.Outils
             Bool("m_MainLightShadowsSupported", false); Bool("m_AdditionalLightShadowsSupported", false); Bool("m_AnyShadowsSupported", false); Bool("m_MixedLightingSupported", true);
             Bool("m_ReflectionProbeBlending", false); Bool("m_ReflectionProbeBoxProjection", false); Bool("m_UseSRPBatcher", true); Bool("m_UseAdaptivePerformance", false);
             Bool("m_SupportsLightCookies", false); Bool("m_SupportsLightLayers", false);
-            o.FindProperty("m_MSAA").intValue = 4; o.FindProperty("m_RenderScale").floatValue = 1f; o.FindProperty("m_AdditionalLightsRenderingMode").intValue = 0;
+            o.FindProperty("m_MSAA").intValue = 4; o.FindProperty("m_RenderScale").floatValue = 1.2f; o.FindProperty("m_AdditionalLightsRenderingMode").intValue = 0;
             o.ApplyModifiedPropertiesWithoutUndo();
             GraphicsSettings.defaultRenderPipeline = urp;
             int actuel = QualitySettings.GetQualityLevel();
@@ -43,9 +43,15 @@ namespace Eva.Outils
             }
             QualitySettings.SetQualityLevel(actuel, false);
 
+            // Son : 16 voix au plus, delai court pour que la reponse a un geste soit immediate.
+            var son = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/AudioManager.asset")[0]);
+            son.FindProperty("m_RealVoiceCount").intValue = 16; son.FindProperty("m_VirtualVoiceCount").intValue = 32; son.FindProperty("m_DSPBufferSize").intValue = 512; son.ApplyModifiedPropertiesWithoutUndo();
+
             // Android
             var a = NamedBuildTarget.Android;
             PlayerSettings.colorSpace = ColorSpace.Linear;
+            PlayerSettings.productName = "Outrevoix"; var icone = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/EVA/Textures/Icone_Jeu.png");
+            if (icone) { PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icone }, IconKind.Any); PlayerSettings.SetIcons(a, Enumerable.Repeat(icone, PlayerSettings.GetIconSizes(a, IconKind.Any).Length).ToArray(), IconKind.Any); }
             PlayerSettings.SetScriptingBackend(a, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)32;
