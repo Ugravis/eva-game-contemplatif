@@ -67,6 +67,7 @@ namespace Eva
         /// <summary>Ecran de fin : le titre, plus pres qu'a l'ouverture mais au meme endroit dans la vue ; dessous, un panneau de menu, un peu plus petit, incline vers les yeux. Derriere eux, un seul champ d'etoiles.</summary>
         const float LoinFin = 4.6f, LoinEtoiles = 7f, HautTitre = 7.5f, BasPanneau = .262f, PenteFin = 12.5f, EchelleFin = 1.42f;
         bool Nu => Actuelle == Page.Fin || Actuelle == Page.Titre;
+        readonly List<Renderer> ciel = new List<Renderer>();
         bool signe; AudioSource orchestre; float butMusique, penteMusique = 1f, apparu;
 
         /// <summary>Musique des menus et de la fin, sur sa propre source : elle joue aussi quand le jeu est arrete.</summary>
@@ -117,6 +118,17 @@ namespace Eva
             for (float t = 1f; t > 0f; t -= Pas / 1.4f) { titre.alpha = t; message.alpha = Mathf.Min(message.alpha, t); Voiler(t); yield return null; }
             Fermer(); direct = true;
         }
+        /// <summary>Ecran de fin : six copies du semis tout autour du premier, en quinconce. Le ciel depasse alors la vue et son bord ne se voit jamais.</summary>
+        void Border(bool oui)
+        {
+            if (oui && ciel.Count == 0)
+            {
+                var m = etoiles.GetComponent<MeshFilter>().sharedMesh; var t = m.bounds.size * .8f;
+                for (int k = 0; k < 6; k++) { var g = new GameObject("Etoiles_" + k) { layer = etoiles.gameObject.layer }; g.transform.SetParent(etoiles.transform, false); float a = k * Mathf.PI / 3f; g.transform.SetLocalPositionAndRotation(new Vector3(Mathf.Cos(a) * t.x, Mathf.Sin(a) * t.y, 0f), Quaternion.Euler(0f, 0f, k % 2 == 0 ? 180f : 0f)); g.AddComponent<MeshFilter>().sharedMesh = m; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = etoiles.sharedMaterial; var b = new MaterialPropertyBlock(); etoiles.GetPropertyBlock(b); r.SetPropertyBlock(b); ciel.Add(r); }
+            }
+            foreach (var r in ciel) r.enabled = oui;
+        }
+
         /// <summary>Presence du panneau de fin, de 0 a 1 : fond, orbites, bouton ; les etoiles, elles, sont la des le titre.</summary>
         void Voiler(float v)
         {
@@ -160,13 +172,13 @@ namespace Eva
                 bool fin = recit == recits.Length - 1; if (recit > 0) A("Précédent", () => { recit--; Page_(Page.Histoire); }); if (!fin) A("Retour", Quitter); if (fin) A("Fermer", Quitter); else A(recit == 0 ? "Tout révéler" : "Suivant", () => { recit++; Page_(Page.Histoire); });
             }
             else if (p == Page.Site) { titre.text = "Site internet"; message.text = site; A("Retour", Quitter); }
-            else if (p == Page.Credits) { titre.text = "Crédits"; message.text = credits; message.richText = true; message.lineSpacing = 2f; A("Retour", Quitter); }
+            else if (p == Page.Credits) { titre.text = "Crédits"; message.text = credits[nom]; message.richText = true; note.text = $"{nom + 1} / {credits.Length}"; if (nom == 0) { A("Retour", Quitter); A("Suite", () => { nom = 1; Page_(Page.Credits); }); } else { A("Précédent", () => { nom = 0; Page_(Page.Credits); }); A("Fermer", Quitter); } }
             else if (p == Page.Scenes) { titre.text = "Choisir une scène"; foreach (var s in scenes) { var x = s; A(s.texte, () => { Fermer(); j.Choisir(x.scene); }); } A("Retour", () => Page_(retour)); }
             else if (p == Page.Titre) titre.text = "Outrevoix";
             else if (p == Page.Fin) { titre.text = "Outrevoix"; message.text = generique[vers]; message.richText = true; if (signe) { note.text = $"{vers + 1} / {generique.Length}"; A("Continuer", () => signe = false); } }
             else if (p == Page.Sortie) { titre.text = "Quitter le jeu ?"; A("Non, rester", () => Page_(retour)); A("Oui, quitter", Sortir); }
             else { titre.text = "Tout recommencer ?"; A("Non, continuer", () => Page_(retour)); A("Oui, depuis le début", () => { Fermer(); j.Recommencer(); }); }
-            void Annexes() { A("L'histoire", () => { recit = 0; Page_(Page.Histoire); }); A("Site internet", () => Page_(Page.Site)); A("Crédits", () => Page_(Page.Credits)); }
+            void Annexes() { A("L'histoire", () => { recit = 0; Page_(Page.Histoire); }); A("Site internet", () => Page_(Page.Site)); A("Crédits", () => { nom = 0; Page_(Page.Credits); }); }
             void Quitter() => Page_(retour == Page.Jeu ? Page.APropos : retour);
             for (int k = 0; k < lignes.Length; k++) { bool oui = k < choix.Count; lignes[k].racine.gameObject.SetActive(oui); if (oui) lignes[k].texte.text = choix[k].texte; } Disposer();
             vise = -1; clavier = 0; arme = false; sens[0] = sens[1] = Vector3.zero; panneau.gameObject.SetActive(true); Eclairer();
@@ -187,7 +199,7 @@ namespace Eva
         void Disposer()
         {
             bool texte = message.text != "", liste = !texte && Actuelle != Page.Scenes; int ciel = liste ? 0 : texte ? 2 : 1; Image(fond, ciels[ciel], new Vector4(1, 1, 0, 0)); Image(orbites, traits[ciel], new Vector4(1, 1, 0, 0)); int n = choix.Count; float pas = n <= 3 ? 98f : n == 4 ? 86f : n < 7 ? 70f : 59f; 
-            bool fini = Actuelle == Page.Fin; fond.enabled = orbites.enabled = !Nu; etoiles.enabled = Actuelle != Page.Titre;
+            bool fini = Actuelle == Page.Fin; fond.enabled = orbites.enabled = !Nu; etoiles.enabled = Actuelle != Page.Titre; Border(fini);
             etoiles.transform.SetLocalPositionAndRotation(Vector3.forward * ZEtoiles, Quaternion.identity); etoiles.transform.localScale = Vector3.one * Compenser(ZEtoiles, Distance, Echelle); titre.transform.localRotation = Quaternion.identity; titre.alpha = message.alpha = 1f; titre.characterSpacing = 0f; titre.enableVertexGradient = Nu; if (Nu) titre.colorGradient = new VertexGradient(Color.white, Color.white, new Color(.66f, .50f, 1f), new Color(.66f, .50f, 1f));
             titre.transform.localScale = Vector3.one * (Actuelle == Page.Depart ? 1.45f : 1f); message.transform.localScale = Vector3.one; note.transform.localPosition = fini ? Lieu(0f, 196f, ZTexte) : Lieu(liste ? 205f : 0f, liste ? -222f : -272f, ZTexte);
             titre.transform.localPosition = Lieu(0f, Actuelle == Page.Scenes ? 262f : texte ? 232f : 247f, ZTexte * 1.6f); message.transform.localPosition = Lieu(0f, 32f, ZTexte);
@@ -195,7 +207,7 @@ namespace Eva
             {
                 // Le titre et les etoiles sont places depuis les yeux, puis ramenes dans le repere du panneau, qui est plus bas et incline.
                 var r = Quaternion.Inverse(Quaternion.Euler(PenteFin, 0f, 0f)); Vector3 Vu(float angle, float loin) => r * (new Vector3(0f, Mathf.Tan(angle * Mathf.Deg2Rad) * loin + BasPanneau, loin - Distance)) / EchelleFin;
-                titre.transform.SetLocalPositionAndRotation(Vu(HautTitre, LoinFin), r); etoiles.transform.SetLocalPositionAndRotation(Vu(-1f, LoinEtoiles), r); etoiles.transform.localScale = Vector3.one * (LoinEtoiles * 1.35f / (Distance * EchelleFin)); Dresser(1f, 99f);
+                titre.transform.SetLocalPositionAndRotation(Vu(HautTitre, LoinFin), r); etoiles.transform.SetLocalPositionAndRotation(Vu(-1f, LoinEtoiles), r); etoiles.transform.localScale = Vector3.one * (LoinEtoiles * 2.6f / (Distance * EchelleFin)); Dresser(1f, 99f);
             }
             else if (Nu)
             {
@@ -206,7 +218,7 @@ namespace Eva
             {
                 if (Actuelle == Page.Scenes && k < 4) { float x = new[] { -330f, -120f, 125f, 330f }[k]; places[k] = new Vector2(x, -525f + 560f * Mathf.Sqrt(1f - x * x / (760f * 760f))); rayons[k] = 88f; Nom(k, new Vector2(places[k].x, places[k].y - 136f), true, .0186f); zones[k] = new Rect(places[k].x - 103f, places[k].y - 165f, 206f, 275f); }
                 else if (Actuelle == Page.Scenes) { places[k] = new Vector2(-66f, -252f); rayons[k] = 15f; Nom(k, new Vector2(-38f, -252f), false, .0205f); zones[k] = new Rect(-130f, -290f, 260f, 76f); }
-                else if (texte) { float L = 250f, yb = Actuelle == Page.Credits ? -216f : -196f; int m = Actuelle == Page.Histoire ? 3 : n, c = m > n && k == n - 1 ? m - 1 : k; float x = (c - (m - 1) * .5f) * L; places[k] = new Vector2(x - 92f, yb); rayons[k] = 20f; Nom(k, new Vector2(x - 58f, yb), false, n == 1 ? .0245f : .0215f); zones[k] = new Rect(x - L * .5f, yb - 50f, L, 100f); }
+                else if (texte) { float L = 250f, yb = -196f; int m = Actuelle == Page.Histoire ? 3 : n, c = m > n && k == n - 1 ? m - 1 : k; float x = (c - (m - 1) * .5f) * L; places[k] = new Vector2(x - 92f, yb); rayons[k] = 20f; Nom(k, new Vector2(x - 58f, yb), false, n == 1 ? .0245f : .0215f); zones[k] = new Rect(x - L * .5f, yb - 50f, L, 100f); }
                 else { float y = ((n - 1) * .5f - k) * pas; places[k] = new Vector2(-210f + Mathf.Sqrt(212f * 212f - y * y), y - 15f); rayons[k] = n > 4 ? 19f : 22f; Nom(k, new Vector2(60f, y - 15f), false, .0245f); zones[k] = new Rect(-60f, y - 15f - pas * .5f, 520f, pas); }
                 tailles[k] = 1f; lignes[k].astre.transform.localPosition = Lieu(places[k].x, places[k].y, ZAstre); lignes[k].astre.transform.localScale = Vector3.one * (rayons[k] * 2f / .94f * U);
             }
@@ -301,7 +313,7 @@ namespace Eva
         }
         // ---------------------------------------------------------------- Textes des annexes
 
-        int recit;
+        int recit, nom;      // pages de l'histoire et des credits
         /// <summary>L'histoire en bref, fins comprises. La premiere page previent le joueur.</summary>
         static readonly (string titre, string texte)[] recits =
         {
@@ -315,10 +327,15 @@ namespace Eva
             ("Le dernier veilleur", "Quelques survivants s'abritent sous les dômes\nde la lune. L'air manque.\n\nTéour reste le dernier. Il grave les murs,\npour que quelqu'un sache.\n\nCe peuple a disparu parce qu'il a voulu\nvous répondre."),
             ("Le temple des airs", "Leurs âmes marchent vers une lumière,\nau-dessus des nuages. Elles attendaient\nencore celui qui avait appelé.\n\nNaëm, Ilvane et Téour vous accueillent.\nPersonne ne vous en veut : vous cherchiez\nquelqu'un, et il y avait quelqu'un."),
             ("Rentrer, ou rester", "Rentrer : la capsule est réparée, il pleut.\nLa radio s'allume : « Il y a quelqu'un ? »\nCe sont vos mots. Cette fois, vous répondez.\n\nRester : l'aube se lève sur la cité.\nCeux qui ne vous voyaient pas sont tous\ntournés vers vous, et vous saluent."),
-            ("La boucle", "Sans votre appel, pas d'anneau. Et votre\ncapsule voyage grâce à un anneau.\n\nSans anneau, pas de capsule,\net donc pas d'appel.\n\nPersonne ne sait qui a commencé.\n\nPour en apprendre davantage :\noutrevoix.ulysse.host"),
+            ("La boucle", "Sans votre appel, pas d'anneau.\nSans anneau, pas de capsule,\net donc pas d'appel.\n\nPersonne ne sait qui a commencé.\n\nPour en apprendre davantage :\noutrevoix.ulysse.host"),
         };
         const string site = "outrevoix.ulysse.host\n\nDonnez votre avis sur le jeu,\net découvrez-en plus : l'histoire,\nles lieux et les coulisses.";
-        const string credits = "<size=73%><size=86%>Ulysse Pennetier</size>\nScénario, narration, interactions,\neffets sonores, site web\n<size=32%>\n</size><size=86%>Valentin Babic</size>\nConception des scènes, musiques\n<size=32%>\n</size>Merci à EVA Games à Troyes, à l'IUT de Troyes,\ndépartement MMI, et aux testeurs.\n<size=32%>\n</size><size=70%>Créé avec Unity et Blender\nPolice Forum, de Denis Masharov. Icônes Phosphor Icons.</size>\n<size=32%>\n</size>À ceux qui écoutent encore.</size>";
+        /// <summary>Deux pages : tout sur une seule touchait le titre et les bords.</summary>
+        static readonly string[] credits =
+        {
+            "<size=118%>Ulysse Pennetier</size>\nScénario, narration, interactions,\neffets sonores, site web\n\n<size=118%>Valentin Babic</size>\nConception des scènes, musiques",
+            "Merci à EVA Games à Troyes,\nà l'IUT de Troyes, département MMI,\net aux testeurs.\n<size=50%>\n</size><size=84%>Créé avec Unity et Blender\nPolice Forum, de Denis Masharov\nIcônes Phosphor Icons</size>\n<size=50%>\n</size>À ceux qui écoutent encore.",
+        };
         /// <summary>Ecran de fin : une page apres l'autre, sous le titre ; la derniere reste, avec le bouton.</summary>
         static readonly string[] generique =
         {
