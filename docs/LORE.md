@@ -61,3 +61,8 @@ Noms proposés, modifiables. Les statues du temple représentent les bâtisseurs
 - Qui est exactement le joueur, et à qui il a promis de revenir.
 - Ce qu'il y a derrière la lumière du temple air.
 - S'il existe une première fois, ou si la boucle a toujours tourné.
+
+## La version longue
+**[Demandé, 02/01/2027]** Un essai, « De l'art de répondre », est publié sur le site ([../site/pages/essai.html](../site/pages/essai.html)). Edrin, l'apprenti d'Ilvane, l'écrit depuis le temple des airs. Le jeu reste la référence en cas de contradiction.
+
+Détails inventés pour l'essai, **à valider** : Naëm met neuf ans à comprendre le dernier mot et pose un couvert de plus le soir où elle sait ; on construit le temple parce qu'il pleuvait sur l'anneau ; les quarante cahiers d'Edrin, son âge (vingt ans) et sa honte d'avoir tourné la page ; Ilvane reste trois jours au bord du temple des airs avant d'entrer.

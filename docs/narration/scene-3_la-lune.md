@@ -12,7 +12,7 @@ Règles communes, voix et musique : [global.md](global.md). Histoire : [../LORE.
 Les lignes marquées ● viennent seules, même si le joueur ne touche à rien **[Demandé]**.
 
 1. **Arrivée sur l'esplanade.** Annonce « Scène 3/4 : La lune, zone 1 : l'esplanade ». Trois secondes et demie de silence, avec seulement des vibrations graves. ● **L-01** Joueur : « Non… La ville. »
-2. **Les silhouettes.** Elles regardent toutes la planète. **[Demandé, 01/01/2027]** La planète et l'énergie qui la détruit sont en **3D** et bougent sans arrêt, très lentement : les plaques s'écartent, l'énergie monte dans la fissure, les débris dérivent. Chacune refait sans fin son dernier geste.
+2. **Les silhouettes.** Elles regardent toutes la planète. **[Demandé, 01/01/2027]** La planète et l'énergie qui la détruit sont en **3D** et bougent sans arrêt, très lentement : les plaques s'écartent, l'énergie monte dans la fissure, les débris dérivent. Chacune refait sans fin son dernier geste. **[Demandé, 02/01/2027]** Les morceaux de la planète vont et viennent très légèrement : on ne le voit que si l'on fait attention.
    - ● **G-01** Téour, à 13 s : « Je suis Téour. J'ai veillé sur ce qui restait. »
    - ● **G-02** Joueur : « Ces gens n'ont pas bougé depuis ce jour-là. »
 3. **La salle des commandes** **[Demandé, 01/01/2027 : nom de la zone]**.
@@ -30,6 +30,8 @@ Les lignes marquées ● viennent seules, même si le joueur ne touche à rien *
    | 14,5 s | Un blanc doux monte |
    | 16 s | Choc sourd, acouphène léger qui baisse en 6 s, cœur et souffle du joueur |
    | 17,5 s | L'image revient : planète brisée, morceaux qui s'éloignent, salle presque noire |
+
+   **[Demandé, 02/01/2027]** Moment plus dramatique et jamais sans son : musique dédiée (`Musique_Instant`), rupture, tremblement de la salle, poussière, onde de choc et vibrations des manettes. À la fin, la planète **garde sa version la plus brisée**. Elle ne se referme que si le joueur relance la console.
    | 23 s | Une seule voix, celle du joueur |
    | 26 à 31 s | La salle revient |
 

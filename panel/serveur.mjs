@@ -33,7 +33,7 @@ let passes = null;
 function voyages() {
   if (passes) return passes; passes = [];
   for (const n of fs.readdirSync(VOYAGES).filter(n => n.endsWith('.jsonl')).sort().slice(-400)) {
-    try { const l = fs.readFileSync(path.join(VOYAGES, n), 'utf8').split('\n').filter(Boolean).map(x => JSON.parse(x)); const r = resumer(l); if (r.duree > 20) passes.push({ fichier: n, ...r }); } catch { /* fichier coupe : ignore */ }
+    try { const l = fs.readFileSync(path.join(VOYAGES, n), 'utf8').split('\n').filter(Boolean).map(x => JSON.parse(x)); const r = resumer(l); if (r.duree > 20 && (r.appareil !== 'editeur' || process.env.ESSAIS)) passes.push({ fichier: n, ...r }); } catch { /* fichier coupe : ignore */ }
   }
   return passes;
 }

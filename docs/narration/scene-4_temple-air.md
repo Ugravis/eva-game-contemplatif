@@ -18,6 +18,7 @@ Les lignes marquées ● viennent seules, même si le joueur ne touche à rien *
    - ● **J-02** Joueur : « Le temple, la cité, la lune… Ils sont venus jusqu'ici. »
 2. **Le temple.** Le cortège monte vers l'anneau, de chaque côté. D'autres âmes se prosternent.
 3. **Moment fort : la rencontre.** Quand le joueur atteint le grand médaillon (ou après 45 s), la musique et le murmure se taisent, puis une musique bien plus grandiose monte (**[Demandé, 01/01/2027]**, `Revelation`, 24 s, sommet à 7 s). Le cortège continue sans le voir. Les trois figures apparaissent et le regardent.
+   - **[Demandé, 02/01/2027]** Plus aucun trou de musique : après le sommet, `Musique_Rencontre` prend le relais en boucle sous tout le dialogue.
    - ● **V-02** Naëm : « Te voilà. »
    - ● **V-03** Ilvane : « Nous avons mis longtemps à te répondre. »
    - ● **J-03** Téour : « Tu n'y es pour rien. Tu cherchais quelqu'un. »
@@ -46,7 +47,7 @@ Les lignes marquées ● viennent seules, même si le joueur ne touche à rien *
 | Partout | Quatre vasques | Passer la main au-dessus de la flamme | La flamme devient violette. **[Demandé, 01/01/2027]** La flamme violette entoure la jaune, sans la traverser. **J-06** « Elle ne brûle pas. » |
 | Promontoire | Bord du vide | Regarder en bas | Le vent monte, des lueurs s'élèvent des nuages. **J-07** « C'est haut. Et pourtant, je n'ai pas peur. » |
 | Promontoire | Longue-vue **[Demandé]** | Prendre, porter à l'œil | Le temple en bas, tel qu'il est, sans image ajoutée. **J-09** « Tout en bas… Un autre temple. » |
-| Promontoire | « Registre des arrivées », sur un pupitre de pierre près de la longue-vue **[Demandé, 01/01/2027]** | Saisir, feuilleter | Ce que chacun portait en arrivant. **J-11** « Un registre. Il reste une ligne vide. » |
+| Promontoire | « Registre des arrivées », sur un pupitre de pierre près de la longue-vue **[Demandé, 01/01/2027]** | Saisir, feuilleter | Ce que chacun portait en arrivant. **J-11** « Un registre. Il reste une ligne vide. » **[Demandé, 02/01/2027]** Pupitre déplacé à côté du téléporteur |
 | Temple | « Lettres sans adresse », sur le premier socle du chemin **[Demandé]** | Saisir, feuilleter | Six lettres courtes adressées à la voix qui appelait. La dernière page est blanche : « Elle est à toi. » |
 
 ## Ambiance sonore

@@ -16,6 +16,7 @@ L'histoire complète : [../LORE.md](../LORE.md). Décors et passage dans Unity :
 - Le joueur vit un film : cinématiques, dialogues à déclencher, pensées du personnage.
 - Le crash est une **vidéo vue de l'extérieur** : la capsule se perd dans l'espace-temps et s'écrase. Le joueur se réveille ensuite en première personne.
 - Le film du crash dure **50 s** au plus (30 s au départ). C'est une vidéo enregistrée. Ton **dramatique**, pas enfantin.
+- **[Demandé, 02/01/2027]** La maquette du film est jugée suffisante : c'est la version définitive, aucun nouveau rendu n'est prévu.
 - Les personnages présents dans les scènes **ne voient pas le joueur** et ne réagissent jamais à lui. Lui seul les voit.
 - Tous les personnages deviennent de la **2D animée**, comme dans la scène 2, au fur et à mesure.
 - Un petit **point d'interaction** en 2D, discret et identique partout, signale ce qui est utilisable.
@@ -118,6 +119,7 @@ Une figure illustre par époque, pour que le joueur s'y attache :
 - Durée d'une boucle : 2 à 3 min, sans mélodie trop marquée, pour ne pas lasser.
 - Raccord de boucle inaudible, avec un fondu de 4 s si besoin. Fondu de 4 s d'un lieu à l'autre.
 - La musique baisse pendant une réplique ou un moment fort, puis remonte.
+- **[Demandé, 02/01/2027]** De la musique **dès l'ouverture du jeu**, sur l'écran titre et dans le menu (`Musique_Titre`), en fondu vers le premier lieu.
 
 ### Génération
 - Base commune à chaque demande : « instrumental, ambient, D minor, 60 BPM, sparse, cinematic, no drums, no vocals with lyrics, seamless loop », puis la couleur du tableau. Retirer « no drums » pour la place.
@@ -130,7 +132,7 @@ Une figure illustre par époque, pour que le joueur s'y attache :
 
 ### Confort et sécurité en VR
 - En jeu, la caméra n'est **jamais** déplacée, tournée ni secouée. Ce sont les objets, la lumière et le son qui bougent.
-- Une cinématique passe sur un **grand écran fixe dans le noir**, posé devant le joueur, jamais collé à sa tête. La caméra du film peut alors bouger sans rendre malade.
+- Une cinématique passe sur un **grand écran fixe dans le noir**, posé devant le joueur, jamais collé à sa tête. La caméra du film peut alors bouger sans rendre malade. **[Demandé, 02/01/2027]** Écran plus grand, courbé (rayon de 6,2 m), bords fondus dans le noir : aucun cadre visible.
 - Le joueur est debout et marche vraiment : aucune scène ne le montre assis ou couché.
 - Clignotements sous 3 Hz, jamais sur tout le champ de vision. Pas de flash blanc brutal.
 - Un objet projeté part toujours à l'opposé du joueur.
@@ -200,6 +202,7 @@ Une figure illustre par époque, pour que le joueur s'y attache :
 | Fin « rentrer » | La cité, pour mémoire | Caisse au milieu de la capsule |
 
 ### Longues-vues **[Demandé]**
+- **[Demandé, 02/01/2027]** Aucun texte ni panneau dans l'image grossie : la caméra de la longue-vue ignore la couche 28 (`LongueVue.HorsLunette`).
 - Elles remplacent les télescopes : on la prend sur son pied, à 1,10 m de haut, et on la porte à l'œil, debout, dans n'importe quelle direction. Plus besoin de se baisser.
 - La vue est **la vraie scène**, grossie. Dans les scènes 2 et 3, l'astre du ciel y est redessiné en haute définition, exactement à sa place. Dans la scène 4, rien n'est ajouté.
 - **[Demandé, 01/01/2027]** Un vrai grossissement, dans un **cercle entouré de noir**, avec un effet de lentille : image bombée, bords assombris, léger décalage des couleurs (`Shaders/Lunette.shader`).
@@ -243,6 +246,9 @@ Une figure illustre par époque, pour que le joueur s'y attache :
 - **[Demandé]** **Choisir** : au **pointeur**. Un rayon fin part de la main ; viser une ligne, puis gâchette ou pincement. Toucher le panneau ne fait rien. Le menu est à 1,15 m, agrandi d'autant. Un seul rayon : celui de la dernière main qui a validé.
 - **[Demandé, 01/01/2027]** **À propos**, pendant la partie : Crédits, Site internet (outrevoix.ulysse.host, pour donner son avis et en découvrir plus) et L'histoire. Cette dernière commence par un résumé sans surprise, puis « Tout révéler » raconte la suite, avec un avertissement. **[Demandé, 01/01/2027]** L'histoire est bien plus longue (11 pages) ; « Suivant » est à droite. Crédits, validés : Ulysse Pennetier (scénario, narration, interactions, effets sonores, site web), Valentin Babic (conception des scènes, musiques), merci à EVA Games à Troyes, à l'IUT de Troyes (département MMI) et aux testeurs, outils et polices, puis « À ceux qui écoutent encore. »
 - **[Demandé, 01/01/2027]** **Écran de fin** : après chaque fin, noir, musique de fin (`Musique_Fin`), le nom du jeu **monumental**, à 8 m, sans panneau, puis les mêmes crédits, en cinq pages de 4,5 s ; la dernière reste. Seul le bouton « Revenir au menu », à viser, vient du style des menus. Il mène droit au menu « Jouer ». Rien ne passe tout seul.
+- **[Demandé, 02/01/2027]** **Écran de fin revu** : le nom du jeu se rapproche, à 4,6 m. Les crédits et le bouton « Continuer » sont dans un panneau de menu, sous le titre. Le champ d'étoiles est assez large pour que son bord ne se voie jamais.
+- **[Demandé, 02/01/2027]** **Crédits** du menu sur deux pages, avec de vraies marges. La dernière page de L'histoire renvoie à outrevoix.ulysse.host.
+- **[Demandé, 02/01/2027]** **Liaison avec un PC** : le jeu envoie en direct la position, le lieu, les gestes et les répliques au panneau (`Direct.cs`, dossier `panel/`). Le panneau affiche seulement. Sans PC, rien ne change pour le joueur.
 - **[Demandé, 01/01/2027]** **Relief** : le ciel, les orbites, les planètes et les textes sont à des profondeurs réelles différentes. En bougeant la tête, les plans glissent les uns devant les autres.
 - **[Demandé, 01/01/2027]** **Écran de titre**, avant le tout premier menu : « Outrevoix » en grand, seul sur le noir, avec une petite planète qui tourne sur son anneau pendant 2 s (faux chargement). Le nom du jeu est aussi le titre du menu principal. La consigne « Placez-vous sur le repère » n'apparaît qu'ensuite, sous le panneau.
 - La scène 1 choisie commence dans la capsule, sans revoir le film. Changer de scène par le menu ne dit aucune réplique de départ.

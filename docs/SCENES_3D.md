@@ -169,6 +169,8 @@ Projet : `unity/jeu-contemplatif-eva` (Unity 6000.3.23f1, URP). Tout ce qui est 
 - Test sur PC au clavier et à la souris, sans casque.
 
 ### Fonctionnement
+- **[Demandé, 02/01/2027]** Menu « EVA », « Panoramas pour le site » : photographie onze lieux à 360° pour le site (`site/outils/panoramas.py` les assemble).
+- **[Demandé, 02/01/2027]** Le site (`site/`) et le panneau du joueur (`panel/`) ont chacun leur README.
 - Export : `blender -b scene.blend -P scenes/_commun/scripts/export_unity.py -- S1 dossier` écrit un FBX et un JSON (repères, lumières, matériaux) dans `Assets/EVA/Modeles/S1`. Le `.blend` n'est jamais modifié.
 - Menu `EVA` dans Unity : reconstruire les scènes, précalculer les lumières, appliquer les réglages Quest, construire l'APK.
 - Mesures dans Unity le 01/01/2027, après les modifications, tout ce qui est actif dans une zone (espace 1, puis espace 2), en triangles : scène 1, 36 000 puis 29 700 ; scène 2, 58 700 puis 54 000 ; scène 3, 42 700 puis 28 200 ; scène 4, 25 300 puis 26 400. Ajouter 5 400 triangles pour les deux mains. Toujours sous la limite de 70 000. Fins : 13 800 et 49 100 triangles, sans les personnages. Le balcon de la scène 2 reste le point à surveiller en premier sur le casque. Lots de rendu à mesurer de nouveau.

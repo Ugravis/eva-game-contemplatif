@@ -38,7 +38,7 @@ Les lignes marquées ● viennent seules, même si le joueur ne touche à rien *
 | Pièce | Plan des lampes **[Demandé, 01/01/2027]** | Toucher | Un dessin violet s'y allume. **D-02** Ilvane : « Une lampe par fenêtre. C'est moi qui les ai demandées. » |
 | Pièce | Note du bureau **[Demandé, 01/01/2027]** | Toucher | Un dessin violet s'y allume. **D-03** « Une note : « Ne pas déranger. Même pour manger. » » |
 | Balcon | Trait vers la lune **[Demandé, 01/01/2027]** | Toucher | Un dessin violet s'y allume. **D-04** « Un trait, de la ville à la lune. Et un seul mot : « Demain. » » |
-| Pièce | Rouleaux (hors de portée) **[Demandé, 01/01/2027]** | Regarder | **D-05** « Un anneau dessiné sur une nappe. Même la tache de vin est recopiée. » |
+| Pièce | Plan roulé, sur le bureau **[Demandé, 02/01/2027]** | Saisir, puis tirer pour dérouler (`Rouleau.cs`) | Le dessin du premier Grand Anneau apparaît, tache de vin comprise. **D-05** Ilvane : « Mon premier anneau, dessiné sur une nappe de noce. Même la tache est recopiée. » Remplace les rouleaux que l'on regardait de loin, jugés sans aucun sens |
 | Balcon | « L'architecte du balcon », sur le banc de pierre **[Demandé, 01/01/2027]** | Saisir, feuilleter | Ilvane au travail, racontée par Edrin, qui apprend le métier à ses côtés |
 | Balcon | Livre ouvert | Poser la main | Ses signes s'allument. **B-04** Ilvane : « Depuis mille ans, une phrase. Et personne pour la signer. » |
 | Balcon | Livre de la table | Saisir | **B-15** « Des calculs. Et dans la marge, un dessin d'enfant. » |

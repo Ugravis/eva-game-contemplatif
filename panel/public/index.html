@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outrevoix, en direct</title><link rel="icon" href="logo.png"><link rel="preload" href="Forum.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css">
+</head>
+<body data-vue="observatoire" data-etat="attente">
+<main id="scene">
+  <section id="ecran" aria-label="Ce que voit le joueur">
+    <video id="image" muted playsinline autoplay></video>
+    <div id="sansimage"><p>L'image du casque n'est pas encore là.</p><button id="capter">Choisir la fenêtre du casque</button><small>Lancer scrcpy d'abord, puis choisir sa fenêtre. Elle peut rester derrière celle-ci, mais pas réduite.</small></div>
+    <div id="parole" aria-live="polite"><b></b><p></p></div>
+  </section>
+  <header id="lieu"><small id="lieu-rang"></small><h1 id="lieu-nom"></h1><p id="lieu-zone"></p></header>
+  <section id="route" aria-label="Avancée dans le voyage"></section>
+  <section id="salle" aria-label="Le joueur dans la salle"><canvas></canvas><p id="geste"></p></section>
+  <section id="ciel" aria-label="La constellation de ce voyage"><canvas></canvas><p id="ciel-mot"></p></section>
+  <section id="tapis" aria-label="La tapisserie de ce voyage"><canvas></canvas></section>
+  <section id="ame"><h2></h2><p></p><ul></ul></section>
+  <section id="chiffres"></section>
+</main>
+<section id="veille"><video src="film.mp4" muted loop playsinline preload="none"></video><div><h1>Outrevoix</h1><p id="veille-mot"></p><div id="veille-cieux"></div></div></section>
+<nav id="barre" aria-label="Réglages du panneau">
+  <button data-vue="observatoire"><kbd>1</kbd> Observatoire</button><button data-vue="projection"><kbd>2</kbd> Projection</button><button data-vue="tapisserie"><kbd>3</kbd> Tapisserie</button>
+  <i></i><button id="b-capter"><kbd>C</kbd> Image du casque</button><button id="b-cadrer"><kbd>R</kbd> Recadrer</button><button id="b-plein"><kbd>F</kbd> Plein écran</button><button id="b-garder"><kbd>S</kbd> Garder la constellation</button>
+  <span id="liaison"></span>
+</nav>
+<dialog id="cadrage"><form method="dialog"><h2>Recadrer l'image</h2><p>Le casque envoie parfois les deux yeux, ou une image inclinée.</p>
+  <label>Zoom <input type="range" name="z" min="1" max="3" step=".01"></label><label>Horizontal <input type="range" name="x" min="-50" max="50" step=".5"></label><label>Vertical <input type="range" name="y" min="-50" max="50" step=".5"></label><label>Inclinaison <input type="range" name="a" min="-30" max="30" step=".5"></label>
+  <div><button value="zero" id="zero" type="button">Remettre à zéro</button><button>Fermer</button></div></form></dialog>
+<script type="module" src="main.js"></script>
+</body></html>

@@ -17,6 +17,8 @@ Projet Unity : `unity/jeu-contemplatif-eva` (Unity 6000.3.23f1).
 
 - `scenes/` : sources Blender, scripts et captures
 - `unity/` : projet Unity
+- `site/` : site du jeu, outrevoix.ulysse.host ([README](site/README.md))
+- `panel/` : panneau qui montre en direct la partie du joueur ([README](panel/README.md))
 - `archive/` : fichiers d'avant la reprise
 - `docs/images/` : logo
 - `docs/SCENES_3D.md` : demandes et décisions sur les scènes 3D et Unity
