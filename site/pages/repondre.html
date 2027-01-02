@@ -1,0 +1,15 @@
+<!--{"titre":"Répondre","description":"Vous avez joué à Outrevoix ? Laissez votre voix. Elle devient une étoile."}-->
+<header class="ouverture"><h1>Répondre</h1><p class="chapeau">Ils ont attendu mille ans que quelqu'un réponde. Vous avez traversé leur histoire. À vous.</p></header>
+<section class="ciel" aria-label="Le ciel des voix"><canvas aria-hidden="true"></canvas></section>
+<section class="cale"><div class="voix-lue" aria-live="polite"></div></section>
+<section class="cale bloc"><h2 style="margin-bottom:2rem">Laisser sa voix</h2><form>
+<div><label for="texte">Que diriez-vous à celui qui appelle ?</label><textarea id="texte" name="texte" maxlength="400" aria-describedby="public"></textarea><p class="compte"></p><p class="petit" id="public">Ce message sera public, après relecture. Une étoile par voix.</p></div>
+<div><label for="nom">Votre nom, ou celui que vous voulez (facultatif)</label><input id="nom" name="nom" type="text" maxlength="40" autocomplete="nickname"></div>
+<fieldset><legend>À la fin, vous êtes…</legend><div class="options"><label><input type="radio" name="fin" value="rentrer">rentré·e</label><label><input type="radio" name="fin" value="rester">resté·e</label><label><input type="radio" name="fin" value="aucune">pas allé·e jusqu'au bout</label></div></fieldset>
+<details><summary>Aider l'équipe à améliorer le jeu</summary><div><p class="petit">Cette partie n'est jamais publiée.</p>
+<div><label for="lieu">Le lieu qui vous a le plus marqué</label><select id="lieu" name="lieu"><option value="">Aucun en particulier</option><option value="temple">Le temple ancien</option><option value="cite">La cité</option><option value="lune">La lune</option><option value="airs">Le temple des airs</option></select></div>
+<fieldset><legend>Confort dans le casque</legend><div class="options"><label><input type="radio" name="confort" value="1">1, pénible</label><label><input type="radio" name="confort" value="2">2</label><label><input type="radio" name="confort" value="3">3</label><label><input type="radio" name="confort" value="4">4</label><label><input type="radio" name="confort" value="5">5, parfait</label></div></fieldset>
+<div><label for="prive">Ce qui vous a gêné, perdu, ou ce qui manquait</label><textarea id="prive" name="prive" maxlength="2000"></textarea></div></div></details>
+<div class="leurre" aria-hidden="true"><label>Ne pas remplir<input name="site" type="text" tabindex="-1" autocomplete="off"></label></div>
+<div><button class="bouton" type="submit">Envoyer ma voix</button><p class="etat" role="status"></p></div>
+<p class="petit">Nous gardons seulement ce que vous écrivez ici. Pas d'adresse, pas de traceur.</p></form></section>
